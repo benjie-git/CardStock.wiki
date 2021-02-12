@@ -30,7 +30,7 @@ in CardStock.
 
 ------------------------------------------------------------------------
 
-<a name="#globalVars"></a>
+<a name="globalVars"></a>
 
 ## Global Variables
 
@@ -48,7 +48,7 @@ code.
 
 ------------------------------------------------------------------------
 
-<a name="#globalFuncs"></a>
+<a name="globalFuncs"></a>
 
 ## Global Functions
 
@@ -172,7 +172,7 @@ These global functions are available in all of your event code.
 
 ------------------------------------------------------------------------
 
-<a name="#object"></a>
+<a name="object"></a>
 
 ## All Objects
 
@@ -182,7 +182,7 @@ methods as, for example, objectName.size or objectName.Focus()
 
   
   
-<a name="#object.props"></a>
+<a name="object.props"></a>
 
 ### Properties
 
@@ -201,7 +201,7 @@ methods as, for example, objectName.size or objectName.Focus()
 
   
   
-<a name="#object.methods"></a>
+<a name="object.methods"></a>
 
 ### Methods
 
@@ -316,7 +316,7 @@ methods as, for example, objectName.size or objectName.Focus()
 
   
   
-<a name="#object.events"></a>
+<a name="object.events"></a>
 
 ### Events
 
@@ -389,7 +389,7 @@ methods as, for example, objectName.size or objectName.Focus()
 
 ------------------------------------------------------------------------
 
-<a name="#card"></a>
+<a name="card"></a>
 
 ## Cards
 
@@ -402,7 +402,7 @@ object of this card as card.objectName.
 
   
   
-<a name="#card.props"></a>
+<a name="card.props"></a>
 
 ### Properties
 
@@ -415,7 +415,7 @@ object of this card as card.objectName.
 
   
   
-<a name="#card.methods"></a>
+<a name="card.methods"></a>
 
 ### Methods
 
@@ -449,7 +449,7 @@ object of this card as card.objectName.
 
   
   
-<a name="#card.events"></a>
+<a name="card.events"></a>
 
 ### Events
 
@@ -497,7 +497,7 @@ object of this card as card.objectName.
 
 ------------------------------------------------------------------------
 
-<a name="#button"></a>
+<a name="button"></a>
 
 ## Buttons
 
@@ -509,7 +509,7 @@ objectName.Focus()
 
   
   
-<a name="#button.props"></a>
+<a name="button.props"></a>
 
 ### Properties
 
@@ -520,7 +520,7 @@ objectName.Focus()
 
   
   
-<a name="#button.methods"></a>
+<a name="button.methods"></a>
 
 ### Methods
 
@@ -530,7 +530,7 @@ objectName.Focus()
 
   
   
-<a name="#button.events"></a>
+<a name="button.events"></a>
 
 ### Events
 
@@ -543,7 +543,7 @@ objectName.Focus()
 
 ------------------------------------------------------------------------
 
-<a name="#textfield"></a>
+<a name="textfield"></a>
 
 ## Text Fields
 
@@ -555,7 +555,7 @@ objectName.Focus()
 
   
   
-<a name="#textfield.props"></a>
+<a name="textfield.props"></a>
 
 ### Properties
 
@@ -568,7 +568,7 @@ objectName.Focus()
 
   
   
-<a name="#textfield.methods"></a>
+<a name="textfield.methods"></a>
 
 ### Methods
 
@@ -579,7 +579,7 @@ objectName.Focus()
 
   
   
-<a name="#textfield.events"></a>
+<a name="textfield.events"></a>
 
 ### Events
 
@@ -593,7 +593,7 @@ objectName.Focus()
 
 ------------------------------------------------------------------------
 
-<a name="#textlabel"></a>
+<a name="textlabel"></a>
 
 ## Text Labels
 
@@ -605,7 +605,7 @@ objectName.Focus()
 
   
   
-<a name="#textlabel.props"></a>
+<a name="textlabel.props"></a>
 
 ### Properties
 
@@ -619,7 +619,7 @@ objectName.Focus()
 
   
   
-<a name="#textlabel.methods"></a>
+<a name="textlabel.methods"></a>
 
 ### Methods
 
@@ -653,7 +653,7 @@ objectName.Focus()
 
   
   
-<a name="#textlabel.events"></a>
+<a name="textlabel.events"></a>
 
 ### Events
 
@@ -664,7 +664,7 @@ No additional events for this object type.
 
 ------------------------------------------------------------------------
 
-<a name="#image"></a>
+<a name="image"></a>
 
 ## Images
 
@@ -675,7 +675,7 @@ or methods as, for example, objectName.size or objectName.Focus()
 
   
   
-<a name="#image.props"></a>
+<a name="image.props"></a>
 
 ### Properties
 
@@ -687,7 +687,7 @@ or methods as, for example, objectName.size or objectName.Focus()
 
   
   
-<a name="#image.methods"></a>
+<a name="image.methods"></a>
 
 ### Methods
 
@@ -721,7 +721,7 @@ or methods as, for example, objectName.size or objectName.Focus()
 
   
   
-<a name="#image.events"></a>
+<a name="image.events"></a>
 
 ### Events
 
@@ -732,7 +732,7 @@ No additional events for this object type.
 
 ------------------------------------------------------------------------
 
-<a name="#group"></a>
+<a name="group"></a>
 
 ## Groups
 
@@ -748,7 +748,7 @@ child object of this group as groupName.objectName
 
   
   
-<a name="#group.props"></a>
+<a name="group.props"></a>
 
 ### Properties
 
@@ -756,7 +756,7 @@ No additional properties for this object type.
 
   
   
-<a name="#group.methods"></a>
+<a name="group.methods"></a>
 
 ### Methods
 
@@ -764,7 +764,7 @@ No additional methods for this object type.
 
   
   
-<a name="#group.events"></a>
+<a name="group.events"></a>
 
 ### Events
 
@@ -775,7 +775,7 @@ No additional events for this object type.
 
 ------------------------------------------------------------------------
 
-<a name="#line"></a>
+<a name="line"></a>
 
 ## Shapes - Line and Pen
 
@@ -786,7 +786,7 @@ to those in the All Objects section, apply to these shape objects.
 
   
   
-<a name="#line.props"></a>
+<a name="line.props"></a>
 
 ### Properties
 
@@ -797,7 +797,7 @@ to those in the All Objects section, apply to these shape objects.
 
   
   
-<a name="#line.methods"></a>
+<a name="line.methods"></a>
 
 ### Methods
 
@@ -840,7 +840,7 @@ to those in the All Objects section, apply to these shape objects.
 
   
   
-<a name="#line.events"></a>
+<a name="line.events"></a>
 
 ### Events
 
@@ -851,7 +851,7 @@ No additional events for this object type.
 
 ------------------------------------------------------------------------
 
-<a name="#shape"></a>
+<a name="shape"></a>
 
 ## Shapes - Oval and Rectangle
 
@@ -862,7 +862,7 @@ these shape objects.
 
   
   
-<a name="#shape.props"></a>
+<a name="shape.props"></a>
 
 ### Properties
 
@@ -874,7 +874,7 @@ these shape objects.
 
   
   
-<a name="#shape.methods"></a>
+<a name="shape.methods"></a>
 
 ### Methods
 
@@ -926,7 +926,7 @@ these shape objects.
 
   
   
-<a name="#shape.events"></a>
+<a name="shape.events"></a>
 
 ### Events
 
@@ -937,7 +937,7 @@ No additional events for this object type.
 
 ------------------------------------------------------------------------
 
-<a name="#round_rect"></a>
+<a name="round_rect"></a>
 
 ## Shapes - Round Rectangle
 
@@ -948,7 +948,7 @@ rectangle objects.
 
   
   
-<a name="#round_rect.props"></a>
+<a name="round_rect.props"></a>
 
 ### Properties
 
@@ -961,7 +961,7 @@ rectangle objects.
 
   
   
-<a name="#round_rect.methods"></a>
+<a name="round_rect.methods"></a>
 
 ### Methods
 
@@ -1022,7 +1022,7 @@ rectangle objects.
 
   
   
-<a name="#round_rect.events"></a>
+<a name="round_rect.events"></a>
 
 ### Events
 
