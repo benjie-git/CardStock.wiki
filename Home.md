@@ -2,13 +2,13 @@
 
 **CardStock** is a cross-platform tool for quickly and easily building graphical desktop applications, called **stacks**, which can be made up of multiple pages called **cards**.  It provides a drawing-program-like editor for building Graphical User Interfaces, and a code editor for adding event-driven python code, all within a live, GUI editor/IDE called the **Designer**.
 
-![Pong example](https://github.com/benjie-git/CardStock/wiki/images/pong.png?raw=true)
+![Pong example](images/pong.png?raw=true)
 
 There have been many open source projects in the past that tried to capture the fun and simplicity of building programs in HyperCard, but in my opinion, none of them offered the open-ended possibilities and ease of use that made HyperCard such a magical-feeling tool.  So in the grand open source tradition, I built my own.
 
 The guiding principles behind my vision for CardStock are the following, in order of importance:
-1. Keep it understandable, simple, and easy to use, for python beginners, through the most salty Senior Software Engineers.
-1. Make it as capable as possible, without interfering with the previous priority.
+1.Keep it understandable, simple, and easy to use, for python beginners, through the most salty Senior Software Engineers.
++ Make it as capable as possible, without interfering with the previous priority.
 
 ## Features
 
