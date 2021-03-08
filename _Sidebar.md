@@ -1,6 +1,7 @@
 ## CardStock
 * [Wiki Home](https://github.com/benjie-git/CardStock/wiki)
 * [Manual](https://github.com/benjie-git/CardStock/wiki/Manual)
+* [Tutorial](https://github.com/benjie-git/CardStock/wiki/Tutorial)
 * [Reference Guide](https://github.com/benjie-git/CardStock/wiki/Reference)
     -   [Data Types](Reference#user-content-dataTypes)
     -   [Global Variables](Reference#user-content-globalVars)
