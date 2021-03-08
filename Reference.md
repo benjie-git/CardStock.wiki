@@ -1,6 +1,6 @@
 <span id="#top"></span>
 
-#CardStock v0.8 Reference
+# CardStock v0.8 Reference
 
 
 Below is a full listing of the CardStock-specific variables, functions,

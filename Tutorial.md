@@ -1,4 +1,4 @@
-#CardStock v0.8 Tutorial
+# CardStock v0.8 Tutorial
 
 **CardStock** comes with a bunch of example stacks that each show off various **CardStock** features.  One of these examples is the Tutorial, which shows off how to use the basics, and how to find more info.  Here are screenshots of the main Tutorial cards.
 
