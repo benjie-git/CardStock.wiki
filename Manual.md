@@ -1,22 +1,133 @@
-# CardStock Manual
+#CardStock v0.8 Manual
 
+**CardStock** is a cross-platform tool for quickly and easily building
+and running graphical desktop applications. It provides a
+drawing-program-like editor for building Graphical User Interfaces, and
+a code editor for adding event-driven python code. It is inspired by the
+simplicity and power of Apple's old HyperCard tool.
+
+  
+  
 
 ## The Basics
 
-**CardStock** is a cross-platform tool for quickly and easily building and running graphical desktop applications.  It provides a drawing-program-like editor for building Graphical User Interfaces, and a code editor for adding event-driven python code, all within a live, GUI editor.
+A program that you create in CardStock is called a stack. It can have
+multiple pages, each called a card. On each card, you can draw out your
+user interface, as you would in a drawing program -- laying out objects
+like buttons, text fields (user-editable), text labels (just static text
+drawn on the screen), images, and drawings, using lines, shapes, and a
+pen tool. You can group objects together if you want to be able to move
+them as one piece, and that group becomes a new object itself.
 
-A program that you create in CardStock is called a stack. It can have multiple pages, each called a card. On each card, you can draw out your user interface, as you would in a drawing program -- laying out objects like buttons, text fields (user-editable), text labels (just static text drawn on the screen), images, and drawings, using lines, shapes, and a pen tool. You can group objects together if you want to be able to move them as one piece, and that group becomes a new object itself.
+  
+  
 
-The CardStock Designer application is where you design, build, draw, and code your CardStock programs. The Designer window is split into two main parts. On the left is your stack, that shows the currently selected card. On the right is the control panel. The top of the control panel lets you choose an editing tool. The first is the hand tool, which lets you select, move, and resize objects. The next four are the button, text field, text label, and image tools. These each let you create that object by using it to draw out the new object's shape on the card on the left. The next five tools are the drawing tools, which let you draw with a pen, drag out an oval, a rectangle, a rounded rectangle, and a line. The area in the control panel below the tools changes depending on which tool you're using, and which objects are selected in the card. When a drawing tool is selected, the control panel offers you settings to choose the pen color, pen thickness, and fill color of the shapes you draw next. When the hand tool is enabled, and you select one object in your card, the control panel will show the two main object editing areas. The property editor shows, and lets you edit, a list of the selected object's properties, like name, size, position on the card, colors, etc. Below the property editor is the code editor. The code editor lets you choose an event for the selected object that you want to edit, and gives you space to write your code that runs when that event is triggered. For example, if you select a button object, you could edit the code for its OnClicked event, which runs when that button is clicked. In between the two editors is the Context Help box. This shows information about the most recently selected property or event. You can hide the Context Help box in CardStock's Help Menu.
+## Designer Layout
 
-Each object in your stack, including each card, button, text field, shape, group, etc., has properties that you can change in the property editor when that object is selected. You can change things like the object's position and size. And many types of objects also have their own specific properties. For example, a button has a title, and a card has a background color. Each object also has a name, which is how you control it from your python code. CardStock makes sure that these names are unique within each card. See the CardStock Reference for a description of each property, for each kind of object.
+The CardStock Designer application is where you design, build, draw, and
+code your CardStock programs. The Designer window is split into two main
+parts. On the left is your stack, that shows the currently selected card
+and its objects. On the right is the control panel. The top of the
+control panel lets you choose an editing tool.
 
-The real fun begins when you start adding python code into your objects! Your CardStock program works by running certain parts of your program when different kinds of events happen. For example, you can add some code to one of your button object's OnClicked event, that gets run when that button is clicked. Just add your code into the button's OnClicked event in the code editor, and whenever that button is clicked, your code will run. See the CardStock Reference for a description of each kind of event, and when they each get run.
+The first is the hand tool, which lets you select, move, and resize
+objects, and edit their properties and code. Select an object by
+clicking it, and add more objects to the selection by Shift-clicking
+them. You can also drag out a selection rectangle to select all objects
+whose centers it contains. While objects are selected, you can use the
+Object menu items to group them, or re-order them to adjust which
+objects are in front of, or behind which others. But note that buttons,
+text fields, and text labels always stay in front of shapes and images.
+When an object is selected, you can resize it by dragging the blue
+resize knob in the bottom right corner of the selected object.
 
-In your python event-handling code, you have access to all of the objects in the current card, and some global variables and functions that are always available. You can always access a special variable called self, that refers to the object who's event is being run. (So in a button's OnClick code, self is that button. In a card's OnShowCard code, self is that card.) There is also a variable for each object's name. So if your button is called yes_button, you could write yes_button.SetTitle("Done") to change your button's title to Done. See the CardStock Reference for a list of all variables that are automatically provided to your code. You can of course also create your own variables as well. It is suggested that when you do this (likely often!), you set up the starting value of your variable in one of your objects' OnStart events, to make sure that it will always have a value, from the very start of your program running.
+The next four tools are the button, text field, text label, and image
+tools. These each let you create that type of object, by drawing out the
+new object's shape on the card on the left. You can double-click a text
+field or text label to edit its text in-place on the card.
 
-When you want to try out your stack from the Designer app, and see how it works, you can use the Run Stack menu item in the File menu. Then just close your running stack window to return to the Designer to continue editing.
+The next five tools are the drawing tools, which let you draw with a
+pen, drag out an oval, a rectangle, a rounded rectangle, and a line.
 
-There are lots of example stacks that come with CardStock. Try playing with some of them, and then dig in deeper to figure out how they work, and make some changes to see if you can make things work the way you want them to.
+The area in the control panel below the tools changes depending on which
+tool you're using, and which objects are selected in the card. When a
+drawing tool is selected, the control panel offers you settings to
+choose the pen color, pen thickness, and fill color for the shapes you
+draw next. Then click and drag out the shape you want to add to the
+card. While creating a shape, you can hold down the Shift key to
+constrain ovals and rectangles to being circles and squares, and to make
+new lines stay perfectly horizontal, vertical, or 45° diagonal.
 
-Later, once you've built a stack that you want to let other people try, you can run it in the CardStock Viewer program (instead of in the Designer). which lets a user run the program, but not edit it.
+When you select a single object in your card, the control panel will
+show the two main object editing areas. The property editor shows, and
+lets you edit, a list of the selected object's properties, like name,
+size, position on the card, colors, etc. Below the property editor is
+the code editor. The code editor lets you choose an event for the
+selected object that you want to edit, and gives you space to write your
+code that runs when that event is triggered. For example, if you select
+a button object, you could edit the code for its OnClicked event, which
+runs when that button is clicked. In between the two editors is the
+Context Help box. This shows information about the most recently
+selected property or event. You can hide the Context Help box in
+CardStock's Help Menu if you already know the info it's telling you, you
+want the space back, or it offends your sensibilities.
+
+  
+  
+
+## Property Editor
+
+Each object in your stack, including each card, button, text field,
+shape, group, etc., has properties that you can change in the property
+editor when that object is selected. You can change things like the
+object's position and size. And many types of objects also have their
+own specific properties. For example, a button has a title, and a card
+has a background color. Each object also has a name, which is how you
+control it from your python code. CardStock makes sure that these names
+are unique within each card. See the CardStock Reference for a
+description of each property, for each kind of object.
+
+  
+  
+
+## Code Editor
+
+The real fun begins when you start adding python code into your objects!
+Your CardStock program works by running certain parts of your program
+when different types of events happen. For example, you can add some
+code to a button object's OnClicked event, that gets run when that
+button is clicked. Just choose the OnClicked() event in the event picker
+at the top of the code editor, and then add your code into the button's
+OnClicked event in the code editor, and whenever that button is clicked,
+your code will run. See the CardStock Reference for a description of
+each type of event, and when they each get run.
+
+In your python event-handling code, you have access to all of the
+objects in the current card, including their properties and methods, and
+some global variables and functions that are always available. You can
+always access a special variable called self, which refers to the object
+who's event is being run. (So in a button's OnClick code, self refers to
+that button object. In a card's OnShowCard code, self is that card
+object.) There is also a variable for each object's name. So if your
+button is called yes\_button, you could write
+yes\_button.SetTitle("Done") to change your button's title to Done. See
+the CardStock Reference for a list of all variables that are
+automatically provided to your code. You can of course also create your
+own variables as well. It is suggested that when you do, you set up the
+starting value of each variable in one of your objects' OnStart events,
+to make sure that it will always have a value, from the very start of
+your program running.
+
+When you want to try running your stack from within the Designer app,
+and see how it works, you can use the Run Stack menu item in the File
+menu. Then just close your running stack window to return to the
+Designer to continue editing.
+
+There are lots of example stacks that come with CardStock. Try playing
+with some of them, and then dig in deeper to figure out how they work,
+and make some changes to see if you can make things work the way you
+want them to.
+
+Later, once you've built a stack that you want to let other people try,
+you can run it in the CardStock Viewer program (instead of in the
+Designer). which lets a user run the stack, but not edit it.
