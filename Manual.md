@@ -1,4 +1,4 @@
-# CardStock v0.8.4 Manual
+# CardStock v0.8.6 Manual
 
 **CardStock** is a cross-platform tool for quickly and easily building
 and running graphical desktop applications. It provides a

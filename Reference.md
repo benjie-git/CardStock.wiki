@@ -1,6 +1,6 @@
 <span id="#top"></span>
 
-# CardStock v0.8.4 Reference
+# CardStock v0.8.6 Reference
 
 Below is a full listing of the CardStock-specific variables, functions,
 objects, methods and events available to you in your CardStock code.
