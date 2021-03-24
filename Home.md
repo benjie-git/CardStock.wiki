@@ -41,7 +41,11 @@ The guiding principles behind my vision for CardStock are the following, in orde
 * Visual selection indicators (the blue dotted outlines) are drawn behind native views, and so can hide behind overlapping native views.
 
 ## Requirements
-CardStock requires Python 3.7 or newer, and wxPython 4.0 or newer.  And for more responsive Sound playing, you can optionally install the python module simpleaudio.
+The prebuilt applications for Mac and Windows have no external dependencies.
+
+Running CardStock from source requires Python 3.7 or newer (3.9+ recommended), and wxPython 4.0 or newer (4.1+ recommended).
+For more responsive Sound playing on Windows, and for any sound playing on Linux, you can optionally install the 
+python module simpleaudio.  To export standalone applications, install the python module pyinstaller.
 
 ## Installation
 You can either, run it from source:
@@ -51,6 +55,7 @@ You can either, run it from source:
 3. pip install pyinstaller (optional, but required for exporting stacks)
 4. download or clone this repository
 5. run designer.py and viewer.py as desired
+6. or run build.py to create your own standalone applications for the Designer and Viewer applications.
 
 Or download the ready-to-go CardStock application for Mac or Windows here:
 https://github.com/benjie-git/CardStock/releases/latest
