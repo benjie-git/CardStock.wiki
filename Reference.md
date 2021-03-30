@@ -1,6 +1,6 @@
 <span id="#top"></span>
 
-# CardStock v0.8.6 Reference
+# CardStock v0.8.8 Reference
 
 Below is a full listing of the CardStock-specific variables, functions,
 objects, methods and events available to you in your CardStock code.
@@ -333,50 +333,56 @@ methods as, for example, objectName.size or objectName.Focus()
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Returns <strong>None</strong> if this object is not touching any edges of the <strong>other</strong> object passed into this function. If this object is touching any edges of the other object, the return value will be 'Top', 'Bottom', 'Left', or 'Right', accordingly.</td>
 </tr>
 <tr class="even">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">IsTouchingPoint(point)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>point</strong>:<em>point</em> - Checks whether this point is inside the object.<br />
+</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>bool</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Returns <strong>True</strong> if this object is touching the <strong>point</strong> passed into this function, otherwise returns <strong>False</strong>.</td>
+</tr><tr class="odd">
 <th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">OrderBackward()</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Moves this object one position closer to the back of the card or group it is contained in. But note that all buttons, text fields, and text labels will remain in front of all other objects.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">OrderForward()</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Moves this object one position closer to the front of the card or group it is contained in. But note that all buttons, text fields, and text labels will remain in front of all other objects.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">OrderToBack()</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Moves this object to the back of the card or group it is contained in, behind all other objects. But note that all buttons, text fields, and text labels will remain in front of all other objects.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">OrderToFront()</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Moves this object to the front of the card or group it is contained in, in front of all other objects. But note that all buttons, text fields, and text labels will remain in front of all other objects.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">OrderToIndex(toIndex)</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>toIndex</strong>:<em>int</em> - The index to move this object to, in the list of the card or group's children. Index 0 is at the back.<br />
 </td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Moves this object to the given index, in the list of its parent's children, with 0 being at the back. But note that all buttons, text fields, and text labels will remain in front of all other objects.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">SendMessage(message)</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>message</strong>:<em>string</em> - The message being sent to this object.<br />
 </td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Sends a <strong>message</strong> to this object, that the object can handle in its OnMessage event code. For example, you could send the message 'reset' to an object, and in its OnMessage code, it could check for whether <strong>message</strong> == 'reset', and then set some variables back to their initial values.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Show()</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Shows this object if it was not visible.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">StopAnimations()</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
