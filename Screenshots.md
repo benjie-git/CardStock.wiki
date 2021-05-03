@@ -4,11 +4,11 @@
 
 ![Asteroids - Designer](https://github.com/benjie-git/CardStock/wiki/images/asteroids-designer.png?raw=true)
 
-![Asteroids - Running](https://github.com/benjie-git/CardStock/wiki/images/asteroids-designer.png?raw=true)
+![Asteroids - Running](https://github.com/benjie-git/CardStock/wiki/images/asteroids-viewer.png?raw=true)
 
 ![Dice - Running](https://github.com/benjie-git/CardStock/wiki/images/dice-designer.png?raw=true)
 
-![Dice - Running](https://github.com/benjie-git/CardStock/wiki/images/dice-designer.png?raw=true)
+![Dice - Running](https://github.com/benjie-git/CardStock/wiki/images/dice-viewer.png?raw=true)
 
 ![Guess](https://github.com/benjie-git/CardStock/wiki/images/guess.png?raw=true)
 
