@@ -1,4 +1,4 @@
-# CardStock v0.8.8 Manual
+# CardStock v0.9 Manual
 
 **CardStock** is a cross-platform tool for quickly and easily building
 and running graphical desktop applications. It provides a
@@ -38,8 +38,8 @@ select all objects whose centers it contains. You can also cycle
 forwards and backwards through objects on the current card using Tab and
 Shift-Tab. While objects are selected, you can use the Object menu items
 to group them, flip them, or re-order them to adjust which objects are
-in front of, or behind which others. But note that buttons, text fields,
-and text labels always stay in front of shapes and images. When an
+in front of, or behind which others. But note that buttons and text
+fields always stay in front of shapes, images, and text labels. When an
 object is selected, you can resize it by dragging the blue resize knob
 in the bottom right corner of the selected object. Holding down the
 Shift key while resizing will keep the object's aspect ratio stable. You
@@ -52,16 +52,16 @@ tools. These each let you create that type of object, by drawing out the
 new object's shape on the card on the left. You can double-click a text
 field or text label to edit its text in-place on the card.
 
-The next five tools are the drawing tools, which let you draw with a
-pen, drag out an oval, a rectangle, a rounded rectangle, and a line.
-While creating a shape, you can hold down the Shift key to constrain
-ovals and rectangles to being circles and squares, and to make new lines
-stay perfectly horizontal, vertical, or 45° diagonal. After creating an
-object, CardStock will switch back to the Hand tool. Pressing Escape in
-the Designer will also always return you to the Hand tool. Additionally
-there are keyboard shortcuts for selecting all of the tools. Those
-shortcuts are shown when the mouse is over that tool's button in the
-control panel. They are:  
+The next six tools are the drawing tools, which let you draw with a pen,
+drag out an oval, a rectangle, a rounded rectangle, a polygon, and a
+line. While creating a shape, you can hold down the Shift key to
+constrain ovals and rectangles to being circles and squares, and to make
+new lines stay perfectly horizontal, vertical, or 45° diagonal. After
+creating an object, CardStock will switch back to the Hand tool.
+Pressing Escape in the Designer will also always return you to the Hand
+tool. Additionally there are keyboard shortcuts for selecting all of the
+tools. Those shortcuts are shown when the mouse is over that tool's
+button in the control panel. They are:  
 
 -   H or Escape for **H**and
 -   B for **B**utton
@@ -91,9 +91,11 @@ code that runs when that event is triggered. For example, if you select
 a button object, you could edit the code for its OnClicked event, which
 runs when that button is clicked. In between the two editors is the
 Context Help box. This shows information about the most recently
-selected property or event. You can hide the Context Help box in
+selected property or event, or the last autocompleted term in the code
+editor. You can resize the Context Help box by dragging the
+bottom-right, blue corner, and can hide it using the command in
 CardStock's Help Menu if you already know the info it's telling you, you
-want the space back, or it offends your sensibilities.
+want the space back, or it otherwise offends your sensibilities.
 
   
   
@@ -141,19 +143,70 @@ yes\_button.SetTitle("Done") to change your button's title to Done. See
 the CardStock Reference for a list of all variables that are
 automatically provided to your code. You can of course also create your
 own variables as well. It is suggested that when you do, you set up the
-starting value of each variable in one of your objects' OnStart events,
+starting value of each variable in one of your objects' OnSetup events,
 to make sure that it will always have a value, from the very start of
 your program running.
+
+When a stack first starts running, all of the cards and all objects on
+all of the cards will run their OnSetup() events. OnSetup() will also
+run for any new objects you create using any of the card.AddObject()
+methods. Then the first card's OnShowCard() event will run. Any time you
+Goto another card, the current card's OnHideCard() event will run,
+immediately followed by the next card's OnShowCard() event. After your
+stack is done starting up, all of the current card's objects (including
+the card itself) will start running their OnPeriodic() events,
+approximately every 1/30th of a second. This is a great place to run any
+periodic checks that need to keep happening often. The OnResize() event
+runs on a card object when the stack window is resized while that card
+is shown, to give your stack a chance to re-layout objects based on the
+new card size. The OnMessage() event runs on an object when any of your
+other code calls that object's object.SendMessage() method, or calls the
+BroadcastMessage() function, which sends the message to all objects in
+the stack. Other events happen in response to key presses, mouse
+movement, and mouse button presses, and you can read all the details in
+the CardStock Reference.
+
+You can also animate changes to many objects' properties. For example,
+you could animate the current card's background color from its current
+color to red, over a duration of 2 seconds, using the code:
+card.AnimateBgColor(2, 'red'). If you animate a property that is already
+animating, it will queue up the animation to start after the existing
+animations finish. So you could make a circle's size grow and shrink
+over 2 seconds total, using the code:  
+    circle.AnimateSize(1, \[300,300\])  
+    circle.AnimateSize(1, \[100,100\])  
+You can also animate multiple properties of the same object at the same
+time, since animations only queue up if they are animating the same
+property, otherwise they will animate in parallel. To stop or interrupt
+an animation on an object, you can call object.StopAnimating(), and can
+stop all animations running anywhere on a given card or group, including
+on its children, by calling containerObject.StopAllAnimating(). Both of
+these methods can optionally take a propertyName argument as well, to
+stop only animations on that property. For example:
+card.StopAllAnimating("position") will stop any animations of any
+objects' position properties on the current card.
+
+While editing your code, you'll notice that the editor uses syntax
+highlighting to help you better read your code. Keywords like 'if',
+'for', and 'return' are colored, as are numbers, strings, and comments.
+Also while you edit, whenever your code is not structurally correct, the
+spot where python gets confused by a Syntax Error is underlined in red,
+to help you spot problems before even running your code.
 
 When you want to try running your stack from within the Designer app,
 and see how it works, you can use the Run Stack menu item in the File
 menu. Then just close your running stack window to return to the
-Designer to continue editing.
+Designer to continue building and editing!
 
   
   
 
-## Tools
+## Other Features
+
+If your stack makes any print() calls, or otherwise causes any text to
+get written out to the console (to stdout or stderr), this will appear
+in the Viewer application's Output window, which will appear on the
+first non-error text written out.
 
 If any errors come up while running your stack, you will see them in the
 status bar at the bottom the running stack's window. Any errors will
@@ -165,8 +218,7 @@ editor.
 If you want to look at all of your code at once, instead of only at one
 object's code for one event at a time, you can open the All Code window
 from the Help menu. Clicking a line in the All Code editor will also
-take you to that line of the right object's event code in the code
-editor.
+take you to that line of that object's event code in the code editor.
 
 Note that CardStock has a full Find and Replace system, that lets you
 find, and optionally replace, strings in your code and properties
@@ -181,4 +233,10 @@ want them to.
 
 Later, once you've built a stack that you want to let other people try,
 you can run it in the CardStock Viewer program (instead of in the
-Designer). which lets a user run the stack, but not edit it.
+Designer). which lets a user run the stack, but not edit it. You can
+also run the Export Stack command from the File menu to export your
+stack as a stand-alone application, that you can send to other people,
+who can run it from their computers without installing CardStock. This
+will try to find and include any image and sound files that your stack
+uses, and will include any external python modules that you've imported
+from your stack.
