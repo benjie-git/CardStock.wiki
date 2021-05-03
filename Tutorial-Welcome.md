@@ -1,4 +1,4 @@
-# CardStock v0.9 Tutorial
+# CardStock v0.9 Tutorial - Welcome Stack
 
 **CardStock** comes with a bunch of example stacks that each show off various **CardStock** features.  One of these examples is the welcome stack, which shows off how to use the basics, and how to find more info.  Here are screenshots of its cards.
 
