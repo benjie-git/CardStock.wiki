@@ -1,6 +1,6 @@
 <span id="#top"></span>
 
-# CardStock v0.9 Reference
+# CardStock v0.9.2 Reference
 
 Below is a full listing of the CardStock-specific variables, functions,
 objects, methods and events available to you in your CardStock code.
@@ -108,89 +108,82 @@ These global functions are available in all of your event code.
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">GotoCard(card)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>card</strong>:<em>object or string</em> - The card object, or name of the card to go to.<br />
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>card</strong>:<em>(object, string, or int)</em> - A card object, a card name, or the number of a card to go to.<br />
 </td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Goes to the card passed in as <strong>card</strong>, or the card with the name passed in as <strong>card</strong>. This sends the OnHideCard event for the current card, and then the OnShowCard event for the new card, or does nothing if there is no card with that name.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Goes to the card passed in as <strong>card</strong>, the card with the name passed in as <strong>card</strong>, or the card number passed in as <strong>card</strong>. This sends the OnHideCard event for the current card, and then the OnShowCard event for the new card, or does nothing if there is no card with that name or number.</td>
 </tr>
 <tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">GotoCardIndex(cardIndex)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>cardIndex</strong>:<em>int</em> - The index number of the card to go to, with 0 meaning the first card.<br />
-</td>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">GotoNextCard()</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Goes to the card with the index passed in as <strong>cardIndex</strong>. This sends the OnHideCard event for the current card, and then the OnShowCard event for the new card, or raises an error if the given index is less than 0, or larger than the number of cards-1.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Goes to the next card in the stack. If we're already on the last card, then loop back to the first card. This sends the OnHideCard event for the current card, and then the OnShowCard event for the new card.</td>
 </tr>
 <tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">GotoNextCard()</th>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">GotoPreviousCard()</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Goes to the next card in the stack. If we're already on the last card, then loop back to the first card. This sends the OnHideCard event for the current card, and then the OnShowCard event for the new card.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Goes to the previous card in the stack. If we're already on the first card, then loop back to the last card. This sends the OnHideCard event for the current card, and then the OnShowCard event for the new card.</td>
 </tr>
 <tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">GotoPreviousCard()</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Goes to the previous card in the stack. If we're already on the first card, then loop back to the last card. This sends the OnHideCard event for the current card, and then the OnShowCard event for the new card.</td>
-</tr>
-<tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">IsKeyPressed(keyName)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>keyName</strong>:<em>string</em> - The name of the key to check.<br />
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">IsKeyPressed(keyName)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>keyName</strong>:<em>string</em> - The name of the key to check.<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>bool</em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Returns <strong>True</strong> if the named keyboard key is currently pressed down, otherwise returns <strong>False</strong>.</td>
-</tr>
-<tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">IsMouseDown()</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>bool</em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Returns <strong>True</strong> if the left mouse button is currently pressed down, otherwise returns <strong>False</strong>.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Returns <strong>True</strong> if the named keyboard key is currently pressed down, otherwise returns <strong>False</strong>.</td>
 </tr>
 <tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Paste()</th>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">IsMouseDown()</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>list</em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Pastes any CardStock objects in the clipboard from a previous Copy or Cut command onto the current card, and returns a list of these pasted objects.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>bool</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Returns <strong>True</strong> if the left mouse button is currently pressed down, otherwise returns <strong>False</strong>.</td>
 </tr>
 <tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Quit()</th>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Paste()</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Stops running the stack, closes the stack window, and exits the stack viewer program.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>list</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Pastes any CardStock objects in the clipboard from a previous Copy or Cut command onto the current card, and returns a list of these pasted objects.</td>
 </tr>
 <tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">RunAfterDelay(duration, func, *args)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>duration</strong>:<em>float</em> - Number of seconds to delay.<br />
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Quit()</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Stops running the stack, closes the stack window, and exits the stack viewer program.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">RunAfterDelay(duration, func, *args)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>duration</strong>:<em>float</em> - Number of seconds to delay.<br />
 <strong>func</strong>:<em>function</em> - A function to call after the delay.<br />
 <strong>*args</strong>:<em>any</em> - 0 or more arguments and/or keyword argumentss to pass into <strong>func</strong>.<br />
 </td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">This function lets your program continue running while a timer waits for <strong>duration</strong> seconds, and then runs the functions <strong>func</strong>, passing it any additional argumentss you add after <strong>func</strong>. Movements, animations, and user interaction will all continue during this time.</td>
+</tr>
+<tr class="odd">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">SoundPlay(file)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>file</strong>:<em>string</em> - This is the filename of the .wav format audio file to play, relative to where the stack file lives.<br />
+</td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">This function lets your program continue running while a timer waits for <strong>duration</strong> seconds, and then runs the functions <strong>func</strong>, passing it any additional argumentss you add after <strong>func</strong>. Movements, animations, and user interaction will all continue during this time.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Starts playing the .wav formatted sound file at location <strong>file</strong>.</td>
 </tr>
 <tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">SoundPlay(file)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>file</strong>:<em>string</em> - This is the filename of the .wav format audio file to play, relative to where the stack file lives.<br />
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">SoundStop()</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Stops all currently playing sounds.</td>
+</tr>
+<tr class="odd">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Time()</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>float</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Returns the time in seconds since 'The Unix Epoch', midnight UTC on January 1st, 1970. That date doesn't usually matter, since most often, you'll store the time at one point in your program, and then compare it to the new time somewhere else, to determine the difference.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Wait(duration)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>duration</strong>:<em>float</em> - Number of seconds to delay.<br />
 </td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Starts playing the .wav formatted sound file at location <strong>file</strong>.</td>
-</tr>
-<tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">SoundStop()</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Stops all currently playing sounds.</td>
-</tr>
-<tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Time()</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>float</em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Returns the time in seconds since 'The Unix Epoch', midnight UTC on January 1st, 1970. That date doesn't usually matter, since most often, you'll store the time at one point in your program, and then compare it to the new time somewhere else, to determine the difference.</td>
-</tr>
-<tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Wait(duration)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>duration</strong>:<em>float</em> - Number of seconds to delay.<br />
-</td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Delays the program from running for <strong>duration</strong> seconds. No movements or animations will happen during this time.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Delays the program from running for <strong>duration</strong> seconds. No movements or animations will happen during this time.</td>
 </tr>
 </tbody>
 </table>
@@ -494,10 +487,10 @@ any of the stack's cards as stack.cardName.
 
 ### Properties
 
-| Property    | Type     | Description                                                                                                                 |
-|:------------|:---------|:----------------------------------------------------------------------------------------------------------------------------|
-| currentCard | *object* | This is the card object that is currently visible. stack.**currentCard**.index will give you the index of the current card. |
-| numCards    | *int*    | This is the number of cards in this stack. You can read this value, but not set it.                                         |
+| Property    | Type     | Description                                                                                                                   |
+|:------------|:---------|:------------------------------------------------------------------------------------------------------------------------------|
+| currentCard | *object* | This is the card object that is currently visible. stack.**currentCard**.number will give you the number of the current card. |
+| numCards    | *int*    | This is the number of cards in this stack. You can read this value, but not set it.                                           |
 
   
   
@@ -522,12 +515,19 @@ any of the stack's cards as stack.cardName.
 </thead>
 <tbody>
 <tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">AddCard(name, atIndex)</th>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">AddCard(name, atNumber)</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>name</strong>:<em>string</em> - an optional argument giving the name to use for this new card object. If omitted, the name will be 'card_{N}'.<br />
-<strong>atIndex</strong>:<em>int</em> - an optional argument giving the positional index in the stack where the card should be added. Index 0 is at the beginning. If omitted, the card will be added at the end of the stack.<br />
+<strong>atNumber</strong>:<em>int</em> - an optional argument giving the card number in the stack where the card should be added. Number 1 is at the beginning. If omitted, the card will be added at the end of the stack.<br />
 </td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>object</em></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Adds a new empty card to the stack, and returns the card object.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">CardWithNumber(number)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>number</strong>:<em>int</em> - the card number of the card to get.<br />
+</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>object</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Returns the card at card <strong>number</strong>. The first card is <strong>number</strong> 1.</td>
 </tr>
 </tbody>
 </table>
@@ -567,7 +567,7 @@ object of this card as card.objectName.
 | bgColor   | *string* | The color used for the background of this card. This can be a color word like white, or an HTML color like \#EEEEEE for a light grey.                                   |
 | canResize | *bool*   | If **canResize** is **True**, the user can resize the stack window while running it. If it's **False**, the user can't resize the window while the stack runs.          |
 | canSave   | *bool*   | If **canSave** is **True**, the user can save the stack while running it. If it's **False**, the user can't save, so the stack will always start out in the same state. |
-| index     | *int*    | This is the card number of this card. The first card has **index** 0. You can read this value, but not set it.                                                          |
+| number    | *int*    | This is the card number of this card. The first card is **number** 1. You can read this value, but not set it.                                                          |
 
   
   
@@ -1357,4 +1357,3 @@ No additional properties for this object type.
 ### Events
 
 No additional events for this object type.
-
