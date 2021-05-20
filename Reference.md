@@ -1,6 +1,6 @@
 <span id="#top"></span>
 
-# CardStock v0.9.2 Reference
+# CardStock v0.9.3 Reference
 
 Below is a full listing of the CardStock-specific variables, functions,
 objects, methods and events available to you in your CardStock code.
@@ -21,17 +21,18 @@ use CardStock, see the CardStock Manual in the Help menu.
 These are the data types used by the properties, functions, and events
 in CardStock.
 
-| Type         | Description                                                                                                                                                                                                                                    |
-|:-------------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| *bool*       | A bool or boolean value holds a simple True or False                                                                                                                                                                                           |
-| *int*        | An int or integer value holds any whole number, positive or negative                                                                                                                                                                           |
-| *float*      | A float or floating point value holds any number, including with a decimal point                                                                                                                                                               |
-| *string*     | A string value holds text                                                                                                                                                                                                                      |
-| *object*     | An object value holds a CardStock object, like a button, card, or oval                                                                                                                                                                         |
-| *list*       | A list value is a container that holds a list of other values.                                                                                                                                                                                 |
-| *dictionary* | A dictionary value is a container that holds named items, as key, value pairs.                                                                                                                                                                 |
-| *point*      | A point value is like a list of two numbers, x and y, that describes a location in the card. For a point variable p, you can access the x value as p\[0\] or p.x, and the y value as either p\[1\] or p.y.                                     |
-| *size*       | A size value is like a list of two numbers, width and height, that describes the size of an object in the card. For a size variable s, you can access the width value as s\[0\] or s.width, and the height value as either s\[1\] or s.height. |
+| Type                                                                     | Description                                                                                                                                                                                                                                   |
+|:-------------------------------------------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *bool*                                                                   | A bool or boolean value holds a simple True or False.                                                                                                                                                                                         |
+| *int*                                                                    | An int or integer value holds any whole number, positive or negative.                                                                                                                                                                         |
+| *float*                                                                  | A float or floating point value holds any number, including with a decimal point.                                                                                                                                                             |
+| *string*                                                                 | A string value holds text.                                                                                                                                                                                                                    |
+| *list*                                                                   | A list value is a container that holds a list of other values.                                                                                                                                                                                |
+| *dictionary*                                                             | A dictionary value is a container that holds named items, as key, value pairs.                                                                                                                                                                |
+| *point*                                                                  | A point value is like a list of two numbers, x and y, that describes a location in the card. For a point variable p, you can access the x value as p\[0\] or p.x, and the y value as either p\[1\] or p.y.                                    |
+| *size*                                                                   | A size value is like a list of two numbers, width and height, that describes the size of an object in the card. For a size variable s, you can access the width value as s\[0\] or s.width, and the height value as either s\[1\] or s.height |
+| *object*                                                                 | An object value can hold any CardStock object, like a button, card, or oval.                                                                                                                                                                  |
+| *button, textfield, textlabel, image, oval, rect, roundrect, poly, line* | A value of any of these types holds a CardStock object of that specific type.                                                                                                                                                                 |
 
   
   
@@ -46,9 +47,9 @@ These global variables are available in all of your event code.
 
 | Variable | Type     | Description                                                                                                                                     |
 |:---------|:---------|:------------------------------------------------------------------------------------------------------------------------------------------------|
-| card     | *object* | The **card** is the object that represents the currently loaded card in your stack. You can access the objects on this card as card.objectName. |
+| card     | *card*   | The **card** is the object that represents the currently loaded card in your stack. You can access the objects on this card as card.objectName. |
 | self     | *object* | In any object's event code, **self** always refers to the object that contains this code.                                                       |
-| stack    | *object* | The **stack** is the object that represents your whole program. You can access cards in this stack as stack.cardName.                           |
+| stack    | *stack*  | The **stack** is the object that represents your whole program. You can access cards in this stack as stack.cardName.                           |
 
   
   
@@ -207,20 +208,19 @@ methods as, for example, objectName.size or objectName.Focus()
 
 ### Properties
 
-| Property      | Type         | Description                                                                                                                                                                                                                                                                                                                             |
-|:--------------|:-------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| center        | *point*      | The **center** property is a point value that describes where on the card this object's center point is. The first number, **x**, is how many pixels the object's center is from the left edge of the card. The second number, **y**, is how far up from the bottom. This value is not stored, but computed based on position and size. |
-| children      | *list*       | **children** is the list of objects that this object contains. A stack has children that are cards. A card and a group can both have children objects. Other objects have no children.                                                                                                                                                  |
-| data          | *dictionary* | Every object has a **data** property. It is a dictionary that allows you to persistently store arbitrary data in any object within a stack that has **canSave** set to True.                                                                                                                                                            |
-| eventHandlers | *dictionary* | **eventHandlers** is a dictionary of all of this object's event handling code. Each key in the dictionary is the event name, for example 'OnClick', and each value is a string holding the code.                                                                                                                                        |
-| hasFocus      | *bool*       | **True** if this object is focused (if it is selected for typing into), otherwise **False**. This value is not settable, but you can call the method Focus() to try to focus this object.                                                                                                                                               |
-| name          | *string*     | Every object has a **name** property. These are forced to be unique within each card, since these become the names of your object variables that you access from your code. From your code, you can get an object's name, but you can not set it.                                                                                       |
-| parent        | *object*     | **parent** is the object that contains this object. For most objects, it is the card, unless this object has been grouped, in which case its **parent** is the group object A card's **parent** is the stack. The stack has no **parent**, so stack.parent is **None**.                                                                 |
-| position      | *point*      | The **position** property is a point value that describes where on the card this object's bottom-left corner is'. The first number, **x**, is how many pixels the object is from the left edge of the card. The second number, **y**, is how far up from the bottom.                                                                    |
-| size          | *size*       | The **size** property is a size value that describes how big this object is on screen. The first number, **width**, is how wide the object is, and the second number, **height**, is how tall.                                                                                                                                          |
-| speed         | *point*      | This is a point value corresponding to the current speed of the object, in pixels/second in both the **x** and **y** directions.                                                                                                                                                                                                        |
-| type          | *string*     | Every object has a **type** property. It will be one of 'button', 'textfield', 'textlabel', 'image', 'line', 'oval', 'rect, 'roundrect', 'stack', 'card', 'group'.                                                                                                                                                                      |
-| visible       | *bool*       | **True** if this object is **visible**, or **False** if it is hidden. If this object is in a group that has been hidden, this object's **visible** property will be **False** as well.                                                                                                                                                  |
+| Property | Type         | Description                                                                                                                                                                                                                                                                                                                             |
+|:---------|:-------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| center   | *point*      | The **center** property is a point value that describes where on the card this object's center point is. The first number, **x**, is how many pixels the object's center is from the left edge of the card. The second number, **y**, is how far up from the bottom. This value is not stored, but computed based on position and size. |
+| children | *list*       | **children** is the list of objects that this object contains. A stack has children that are cards. A card and a group can both have children objects. Other objects have no children.                                                                                                                                                  |
+| data     | *dictionary* | Every object has a **data** property. It is a dictionary that allows you to persistently store arbitrary data in any object within a stack that has **canSave** set to True.                                                                                                                                                            |
+| hasFocus | *bool*       | **True** if this object is focused (if it is selected for typing into), otherwise **False**. This value is not settable, but you can call the method Focus() to try to focus this object.                                                                                                                                               |
+| name     | *string*     | Every object has a **name** property. These are forced to be unique within each card, since these become the names of your object variables that you access from your code. From your code, you can get an object's name, but you can not set it.                                                                                       |
+| parent   | *object*     | **parent** is the object that contains this object. For most objects, it is the card, unless this object has been grouped, in which case its **parent** is the group object A card's **parent** is the stack. The stack has no **parent**, so stack.parent is **None**.                                                                 |
+| position | *point*      | The **position** property is a point value that describes where on the card this object's bottom-left corner is'. The first number, **x**, is how many pixels the object is from the left edge of the card. The second number, **y**, is how far up from the bottom.                                                                    |
+| size     | *size*       | The **size** property is a size value that describes how big this object is on screen. The first number, **width**, is how wide the object is, and the second number, **height**, is how tall.                                                                                                                                          |
+| speed    | *point*      | This is a point value corresponding to the current speed of the object, in pixels/second in both the **x** and **y** directions.                                                                                                                                                                                                        |
+| type     | *string*     | Every object has a **type** property. It will be one of 'button', 'textfield', 'textlabel', 'image', 'line', 'oval', 'rect, 'roundrect', 'stack', 'card', 'group'.                                                                                                                                                                      |
+| visible  | *bool*       | **True** if this object is **visible**, or **False** if it is hidden. If this object is in a group that has been hidden, this object's **visible** property will be **False** as well.                                                                                                                                                  |
 
   
   
@@ -318,69 +318,84 @@ methods as, for example, objectName.size or objectName.Focus()
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Selects this object so that it will handle key presses. A focused button will appear selected, and typing Enter/Return will click it. Typed words will get entered into the currently focused TextField.</td>
 </tr>
 <tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Hide()</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Hides this object if it was visible.</td>
-</tr>
-<tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">IsTouching(other)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>other</strong>:<em>object</em> - The other object to compare to this one<br />
-</td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>bool</em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Returns <strong>True</strong> if this object is touching the <strong>other</strong> object passed into this function, otherwise returns <strong>False</strong>.</td>
-</tr>
-<tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">IsTouchingEdge(other)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>other</strong>:<em>object</em> - The other object to compare to this one<br />
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">GetEventHandler(eventName)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>eventName</strong>:<em>string</em> - The name of the event handler to look up.<br />
 </td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>string</em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Returns <strong>None</strong> if this object is not touching any edges of the <strong>other</strong> object passed into this function. If this object is touching any edges of the other object, the return value will be 'Top', 'Bottom', 'Left', or 'Right', accordingly.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Returns a string containing this object's event handling code for the given <strong>eventName</strong></td>
 </tr>
 <tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">IsTouchingPoint(point)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>point</strong>:<em>point</em> - Checks whether this point is inside the object.<br />
-</td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>bool</em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Returns <strong>True</strong> if this object is touching the <strong>point</strong> passed into this function, otherwise returns <strong>False</strong>.</td>
-</tr>
-<tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">OrderBackward()</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Moves this object one position closer to the back of the card or group it is contained in. But note that all buttons and text fields will remain in front of all other objects.</td>
-</tr>
-<tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">OrderForward()</th>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Hide()</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Moves this object one position closer to the front of the card or group it is contained in. But note that all buttons and text fields will remain in front of all other objects.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Hides this object if it was visible.</td>
 </tr>
 <tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">OrderToBack()</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Moves this object to the back of the card or group it is contained in, behind all other objects. But note that all buttons and text fields will remain in front of all other objects.</td>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">IsTouching(other)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>other</strong>:<em>object</em> - The other object to compare to this one<br />
+</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>bool</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Returns <strong>True</strong> if this object is touching the <strong>other</strong> object passed into this function, otherwise returns <strong>False</strong>.</td>
 </tr>
 <tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">OrderToFront()</th>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">IsTouchingEdge(other)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>other</strong>:<em>object</em> - The other object to compare to this one<br />
+</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>string</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Returns <strong>None</strong> if this object is not touching any edges of the <strong>other</strong> object passed into this function. If this object is touching any edges of the other object, the return value will be 'Top', 'Bottom', 'Left', or 'Right', accordingly.</td>
+</tr>
+<tr class="odd">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">IsTouchingPoint(point)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>point</strong>:<em>point</em> - Checks whether this point is inside the object.<br />
+</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>bool</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Returns <strong>True</strong> if this object is touching the <strong>point</strong> passed into this function, otherwise returns <strong>False</strong>.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">OrderBackward()</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Moves this object to the front of the card or group it is contained in, in front of all other objects. But note that all buttons and text fields will remain in front of all other objects.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Moves this object one position closer to the back of the card or group it is contained in. But note that all buttons and text fields will remain in front of all other objects.</td>
 </tr>
 <tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">OrderToIndex(toIndex)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>toIndex</strong>:<em>int</em> - The index to move this object to, in the list of the card or group's children. Index 0 is at the back.<br />
-</td>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">OrderForward()</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Moves this object to the given index, in the list of its parent's children, with 0 being at the back. But note that all buttons and text fields will remain in front of all other objects.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Moves this object one position closer to the front of the card or group it is contained in. But note that all buttons and text fields will remain in front of all other objects.</td>
 </tr>
 <tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">SendMessage(message)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>message</strong>:<em>string</em> - The message being sent to this object.<br />
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">OrderToBack()</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Moves this object to the back of the card or group it is contained in, behind all other objects. But note that all buttons and text fields will remain in front of all other objects.</td>
+</tr>
+<tr class="odd">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">OrderToFront()</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Moves this object to the front of the card or group it is contained in, in front of all other objects. But note that all buttons and text fields will remain in front of all other objects.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">OrderToIndex(toIndex)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>toIndex</strong>:<em>int</em> - The index to move this object to, in the list of the card or group's children. Index 0 is at the back.<br />
 </td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Sends a <strong>message</strong> to this object, that the object can handle in its OnMessage event code. For example, you could send the message 'reset' to an object, and in its OnMessage code, it could check for whether <strong>message</strong> == 'reset', and then set some variables back to their initial values.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Moves this object to the given index, in the list of its parent's children, with 0 being at the back. But note that all buttons and text fields will remain in front of all other objects.</td>
+</tr>
+<tr class="odd">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">SendMessage(message)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>message</strong>:<em>string</em> - The message being sent to this object.<br />
+</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Sends a <strong>message</strong> to this object, that the object can handle in its OnMessage event code. For example, you could send the message 'reset' to an object, and in its OnMessage code, it could check for whether <strong>message</strong> == 'reset', and then set some variables back to their initial values.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">SetEventHandler(eventName, code)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>eventName</strong>:<em>string</em> - The name of the event handler to set.<br />
+<strong>code</strong>:<em>string</em> - The code to run on this event.<br />
+</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Sets this object's event handling code for the given <strong>eventName</strong> to<strong>code</strong>.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Show()</th>
@@ -519,14 +534,14 @@ any of the stack's cards as stack.cardName.
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>name</strong>:<em>string</em> - an optional argument giving the name to use for this new card object. If omitted, the name will be 'card_{N}'.<br />
 <strong>atNumber</strong>:<em>int</em> - an optional argument giving the card number in the stack where the card should be added. Number 1 is at the beginning. If omitted, the card will be added at the end of the stack.<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>object</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>card</em></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Adds a new empty card to the stack, and returns the card object.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">CardWithNumber(number)</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>number</strong>:<em>int</em> - the card number of the card to get.<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>object</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>card</em></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Returns the card at card <strong>number</strong>. The first card is <strong>number</strong> 1.</td>
 </tr>
 </tbody>
@@ -596,7 +611,7 @@ object of this card as card.objectName.
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>name</strong>:<em>string</em> - an optional argument giving the name to use for this new Button object. If omitted, the name will be 'button_{N}'.<br />
 <strong>...</strong> - optionally set more properties here. For example, include position=(10,10)<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>object</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>button</em></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Adds a new Button to the card, and returns the new object.</td>
 </tr>
 <tr class="even">
@@ -604,7 +619,7 @@ object of this card as card.objectName.
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>objects</strong>:<em>list</em> - a list of object, all on the same card, to include in the new group object.<br />
 <strong>name</strong>:<em>string</em> - an optional argument giving the name to use for this new Group object. If omitted, the name will be 'group_{N}'.<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>object</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>group</em></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Adds a new Group to the card, and returns the new object.</td>
 </tr>
 <tr class="odd">
@@ -612,7 +627,7 @@ object of this card as card.objectName.
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>name</strong>:<em>string</em> - an optional argument giving the name to use for this new Image object. If omitted, the name will be 'image_{N}'.<br />
 <strong>...</strong> - optionally set more properties here. For example, include position=(10,10)<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>object</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>image</em></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Adds a new Image to the card, and returns the new object.</td>
 </tr>
 <tr class="even">
@@ -621,7 +636,7 @@ object of this card as card.objectName.
 <strong>name</strong>:<em>string</em> - an optional argument giving the name to use for this new Line object. If omitted, the name will be 'shape_{N}'.<br />
 <strong>...</strong> - optionally set more properties here. For example, include position=(10,10)<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>object</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>line</em></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Adds a new Line to the card, and returns the new object.</td>
 </tr>
 <tr class="odd">
@@ -629,7 +644,7 @@ object of this card as card.objectName.
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>name</strong>:<em>string</em> - an optional argument giving the name to use for this new Oval object. If omitted, the name will be 'shape_{N}'.<br />
 <strong>...</strong> - optionally set more properties here. For example, include position=(10,10)<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>object</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>oval</em></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Adds a new Image to the card, and returns the new object.</td>
 </tr>
 <tr class="even">
@@ -638,7 +653,7 @@ object of this card as card.objectName.
 <strong>name</strong>:<em>string</em> - an optional argument giving the name to use for this new Line object. If omitted, the name will be 'shape_{N}'.<br />
 <strong>...</strong> - optionally set more properties here. For example, include position=(10,10)<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>object</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>poly</em></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Adds a new Polygon shape to the card, and returns the new object.</td>
 </tr>
 <tr class="odd">
@@ -646,7 +661,7 @@ object of this card as card.objectName.
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>name</strong>:<em>string</em> - an optional argument giving the name to use for this new Rectangle object. If omitted, the name will be 'shape_{N}'.<br />
 <strong>...</strong> - optionally set more properties here. For example, include position=(10,10)<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>object</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>rect</em></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Adds a new Rectangle to the card, and returns the new object.</td>
 </tr>
 <tr class="even">
@@ -654,7 +669,7 @@ object of this card as card.objectName.
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>name</strong>:<em>string</em> - an optional argument giving the name to use for this new Round Rectangle object. If omitted, the name will be 'shape_{N}'.<br />
 <strong>...</strong> - optionally set more properties here. For example, include position=(10,10)<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>object</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>roundrect</em></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Adds a new Round Rectangle to the card, and returns the new object.</td>
 </tr>
 <tr class="odd">
@@ -662,7 +677,7 @@ object of this card as card.objectName.
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>name</strong>:<em>string</em> - an optional argument giving the name to use for this new Text Field object. If omitted, the name will be 'field_{N}'.<br />
 <strong>...</strong> - optionally set more properties here. For example, include position=(10,10)<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>object</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>textfield</em></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Adds a new Text Field to the card, and returns the new object.</td>
 </tr>
 <tr class="even">
@@ -670,7 +685,7 @@ object of this card as card.objectName.
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>name</strong>:<em>string</em> - an optional argument giving the name to use for this new Text Label object. If omitted, the name will be 'label_{N}'.<br />
 <strong>...</strong> - optionally set more properties here. For example, include position=(10,10)<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>object</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>textlabel</em></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Adds a new Text Label to the card, and returns the new object.</td>
 </tr>
 <tr class="odd">
@@ -1038,10 +1053,11 @@ everything in the All Objects section, apply to these shape objects.
 
 ### Properties
 
-| Property     | Type     | Description                                                                                                                  |
-|:-------------|:---------|:-----------------------------------------------------------------------------------------------------------------------------|
-| penColor     | *string* | The color used for the line or shape border. This can be a color word like red, or an HTML color like \#FF0000 for pure red. |
-| penThickness | *int*    | The thickness of the line or shape border in pixels.                                                                         |
+| Property     | Type     | Description                                                                                                                         |
+|:-------------|:---------|:------------------------------------------------------------------------------------------------------------------------------------|
+| penColor     | *string* | The color used for the line or shape border. This can be a color word like red, or an HTML color like \#FF0000 for pure red.        |
+| penThickness | *int*    | The thickness of the line or shape border in pixels.                                                                                |
+| points       | *list*   | This is the list of points that define this line, pen, or polygon object. The other shape types do not provide access to this list. |
 
   
   
@@ -1121,6 +1137,7 @@ these shape objects.
 | fillColor    | *string* | The color used to fill the inside area of the shape. This can be a color word like red, or an HTML color like \#FF0000 for pure red. |
 | penColor     | *string* | The color used for the line or shape border. This can be a color word like red, or an HTML color like \#FF0000 for pure red.         |
 | penThickness | *int*    | The thickness of the line or shape border in pixels.                                                                                 |
+| points       | *list*   | This is the list of points that define this line, pen, or polygon object. The other shape types do not provide access to this list.  |
 
   
   
@@ -1211,6 +1228,7 @@ objects.
 | fillColor    | *string* | The color used to fill the inside area of the shape. This can be a color word like red, or an HTML color like \#FF0000 for pure red. |
 | penColor     | *string* | The color used for the line or shape border. This can be a color word like red, or an HTML color like \#FF0000 for pure red.         |
 | penThickness | *int*    | The thickness of the line or shape border in pixels.                                                                                 |
+| points       | *list*   | This is the list of points that define this line, pen, or polygon object. The other shape types do not provide access to this list.  |
 
   
   
