@@ -1,6 +1,6 @@
 <span id="#top"></span>
 
-# CardStock v0.9.3 Reference
+# CardStock v0.9.6 Reference
 
 Below is a full listing of the CardStock-specific variables, functions,
 objects, methods and events available to you in your CardStock code.
@@ -108,48 +108,61 @@ These global functions are available in all of your event code.
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Return the distance between <strong>pointA</strong> and <strong>pointB</strong>.</td>
 </tr>
 <tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">GotoCard(card)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>card</strong>:<em>(object, string, or int)</em> - A card object, a card name, or the number of a card to go to.<br />
-</td>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">GetStackSetupValue()</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Goes to the card passed in as <strong>card</strong>, the card with the name passed in as <strong>card</strong>, or the card number passed in as <strong>card</strong>. This sends the OnHideCard event for the current card, and then the OnShowCard event for the new card, or does nothing if there is no card with that name or number.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">If this stack was started by another stack calling RunStack() with a setupValue argument, you can call this <strong>GetStackSetupValue()</strong> function to get the setupValue that was passed in from the calling stack. Otherwise this will return None.</td>
 </tr>
 <tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">GotoNextCard()</th>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">GotoCard(card)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>card</strong>:<em>(object, string, or int)</em> - A card object, a card name, or the number of a card to go to.<br />
+</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Goes to the card passed in as <strong>card</strong>, the card with the name passed in as <strong>card</strong>, or the card number passed in as <strong>card</strong>. This sends the OnHideCard event for the current card, and then the OnShowCard event for the new card, or does nothing if there is no card with that name or number.</td>
+</tr>
+<tr class="odd">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">GotoNextCard()</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Goes to the next card in the stack. If we're already on the last card, then loop back to the first card. This sends the OnHideCard event for the current card, and then the OnShowCard event for the new card.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">GotoPreviousCard()</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Goes to the next card in the stack. If we're already on the last card, then loop back to the first card. This sends the OnHideCard event for the current card, and then the OnShowCard event for the new card.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Goes to the previous card in the stack. If we're already on the first card, then loop back to the last card. This sends the OnHideCard event for the current card, and then the OnShowCard event for the new card.</td>
 </tr>
 <tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">GotoPreviousCard()</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Goes to the previous card in the stack. If we're already on the first card, then loop back to the last card. This sends the OnHideCard event for the current card, and then the OnShowCard event for the new card.</td>
-</tr>
-<tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">IsKeyPressed(keyName)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>keyName</strong>:<em>string</em> - The name of the key to check.<br />
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">IsKeyPressed(keyName)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>keyName</strong>:<em>string</em> - The name of the key to check.<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>bool</em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Returns <strong>True</strong> if the named keyboard key is currently pressed down, otherwise returns <strong>False</strong>.</td>
-</tr>
-<tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">IsMouseDown()</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>bool</em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Returns <strong>True</strong> if the left mouse button is currently pressed down, otherwise returns <strong>False</strong>.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Returns <strong>True</strong> if the named keyboard key is currently pressed down, otherwise returns <strong>False</strong>.</td>
 </tr>
 <tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Paste()</th>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">IsMouseDown()</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>list</em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Pastes any CardStock objects in the clipboard from a previous Copy or Cut command onto the current card, and returns a list of these pasted objects.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>bool</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Returns <strong>True</strong> if the left mouse button is currently pressed down, otherwise returns <strong>False</strong>.</td>
 </tr>
 <tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Quit()</th>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Paste()</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>list</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Pastes any CardStock objects in the clipboard from a previous Copy or Cut command onto the current card, and returns a list of these pasted objects.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Quit()</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Stops running the stack, closes the stack window, and exits the stack viewer program.</td>
+</tr>
+<tr class="odd">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">ReturnFromStack(returnValue)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>returnValue</strong>:<em>any</em> - An optional value to pass back to the previous stack, that we are returning to.<br />
+</td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Stops running the stack, closes the stack window, and exits the stack viewer program.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">If this stack was started from within another stack, by calling <strong>RunStack()</strong>, this function will immediately stop the current event without returning, exit this stack, and return to the previous stack. If you include a <strong>returnValue</strong>, this value will be returned by the calling stack's <strong>RunStack()</strong> call, which will now finally return. If the current stack was not started by a <strong>RunStack()</strong> call, this function does nothing, and returns normally.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">RunAfterDelay(duration, func, *args)</th>
@@ -161,17 +174,32 @@ These global functions are available in all of your event code.
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">This function lets your program continue running while a timer waits for <strong>duration</strong> seconds, and then runs the functions <strong>func</strong>, passing it any additional argumentss you add after <strong>func</strong>. Movements, animations, and user interaction will all continue during this time.</td>
 </tr>
 <tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">SoundPlay(file)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>file</strong>:<em>string</em> - This is the filename of the .wav format audio file to play, relative to where the stack file lives.<br />
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">RunStack(filename, cardNumber, setupValue)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>filename</strong>:<em>string</em> - The path to a stack file to run<br />
+<strong>cardNumber</strong>:<em>int</em> - An optional card number of the new stack to start on. This defaults to card number 1, the first card.<br />
+<strong>setupValue</strong>:<em>any</em> - An optional value to pass into the new stack.<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Starts playing the .wav formatted sound file at location <strong>file</strong>.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>any</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Opens the stack at the path given by the <strong>filename</strong> argument, and optionally starts on the card number specified by the <strong>cardNumber</strong> argument. If you include a <strong>setupValue</strong> argument, this will be passed into the new stack, which can access it by calling the <strong>GetStackSetupValue()</strong> function. The <strong>RunStack()</strong> call waits until the new stack exits by calling the <strong>ReturnFromStack(returnVal)</strong> function, and then this <strong>RunStack()</strong> call returns that returnVal value, or None if no returnValue was given.</td>
 </tr>
 <tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">SoundStop()</th>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">SoundPlay(file)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>file</strong>:<em>string</em> - This is the filename of the .wav format audio file to play, relative to where the stack file lives.<br />
+</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Starts playing the .wav formatted sound file at location <strong>file</strong>.</td>
+</tr>
+<tr class="odd">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">SoundStop()</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Stops all currently playing sounds.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">StopHandlingMouseEvent()</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Stops all currently playing sounds.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">If you call this function from your event code for any OnMouseDown(), OnMouseMove(), or OnMouseUp() event, CardStock will skip running code for this event for any overlapping objects underneath this object, which would otherwise be run immediately after this object's event code finishes. Calling this function from any non-mouse event code does nothing.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Time()</th>
@@ -443,7 +471,7 @@ methods as, for example, objectName.size or objectName.Focus()
 <th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">OnMouseDown(mousePos):</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>mousePos</strong>:<em>point</em> - This is the current position of the mouse pointer on the card.<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">The <strong>OnMouseDown</strong> event is run when the mouse button gets clicked down inside of this object, and gives you the current mouse position as the point <strong>mousePos</strong>.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">The <strong>OnMouseDown</strong> event is run when the mouse button gets clicked down inside of this object, and gives you the current mouse position as the point <strong>mousePos</strong>. This event will be run for all objects underneath the mouse pointer, from the topmost object, down to the card itself, unless this propagation is stopped by calling StopHandlingMouseEvent() from your code.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">OnMouseEnter(mousePos):</th>
@@ -461,13 +489,13 @@ methods as, for example, objectName.size or objectName.Focus()
 <th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">OnMouseMove(mousePos):</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>mousePos</strong>:<em>point</em> - This is the current position of the mouse pointer on the card.<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">The <strong>OnMouseMove</strong> event is run every time the mouse moves, while over this object, whether or not the mouse button is down, and gives you the current mouse position as the point <strong>mousePos</strong>.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">The <strong>OnMouseMove</strong> event is run every time the mouse moves, while over this object, whether or not the mouse button is down, and gives you the current mouse position as the point <strong>mousePos</strong>. This event will be run for all objects underneath the mouse pointer, from the topmost object, down to the card itself, unless this propagation is stopped by calling StopHandlingMouseEvent() from your code.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">OnMouseUp(mousePos):</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>mousePos</strong>:<em>point</em> - This is the current position of the mouse pointer on the card.<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">The <strong>OnMouseUp</strong> event is run when the mouse button is released over this object, and gives you the current mouse position as the point <strong>mousePos</strong>.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">The <strong>OnMouseUp</strong> event is run when the mouse button is released over this object, and gives you the current mouse position as the point <strong>mousePos</strong>. This event will be run for all objects underneath the mouse pointer, from the topmost object, down to the card itself, unless this propagation is stopped by calling StopHandlingMouseEvent() from your code.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">OnPeriodic(elapsedTime):</th>
@@ -579,7 +607,7 @@ object of this card as card.objectName.
 
 | Property  | Type     | Description                                                                                                                                                             |
 |:----------|:---------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| bgColor   | *string* | The color used for the background of this card. This can be a color word like white, or an HTML color like \#EEEEEE for a light grey.                                   |
+| bgColor   | *string* | The color used for the background of this card. This can be a color word like white, or an HTML color like #EEEEEE for a light grey.                                    |
 | canResize | *bool*   | If **canResize** is **True**, the user can resize the stack window while running it. If it's **False**, the user can't resize the window while the stack runs.          |
 | canSave   | *bool*   | If **canSave** is **True**, the user can save the stack while running it. If it's **False**, the user can't save, so the stack will always start out in the same state. |
 | number    | *int*    | This is the card number of this card. The first card is **number** 1. You can read this value, but not set it.                                                          |
@@ -728,15 +756,27 @@ object of this card as card.objectName.
 </thead>
 <tbody>
 <tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">OnHideCard():</th>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">OnExitStack():</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">The <strong>OnHideCard</strong> event is run when a card is hidden, right before the new card's OnShowCard event is run, when going to another card.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">The <strong>OnExitStack</strong> event is run for all cards when the stack exits, whether from the File Close menu item, the Quit() function, the ReturnFromStack() function,or closing the stack viewer window. You can use this to clean up any external resources -- for example, closing files. This event needs to run quickly, so it's not able to call functions like Alert(), Ask(), RunStack(), etc.</td>
 </tr>
 <tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">OnKeyDown(keyName):</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>keyName</strong>:<em>string</em> - The name of the pressed key<br />
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">OnHideCard():</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">The <strong>OnHideCard</strong> event is run when a card is hidden, right before the new card's OnShowCard event is run, when going to another card.</td>
+</tr>
+<tr class="odd">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">OnKeyDown(keyName):</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>keyName</strong>:<em>string</em> - The name of the pressed key<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">The <strong>OnKeyDown</strong> event is run any time a keyboard key is pressed down. Regular keys are named as capital letters and digits, like 'A' or '1', and other keys have keyNames like 'Shift', 'Return', 'Escape', 'Left', and 'Right'.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">The <strong>OnKeyDown</strong> event is run any time a keyboard key is pressed down. Regular keys are named as capital letters and digits, like 'A' or '1', and other keys have keyNames like 'Shift', 'Return', 'Escape', 'Left', and 'Right'.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">OnKeyHold(keyName, elapsedTime):</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>keyName</strong>:<em>string</em> - The name of the key that is still being held down<br />
+<strong>elapsedTime</strong>:<em>float</em> - This is the number of seconds since the key press started, or since the last time this event was run, normally about 0.03.<br />
+</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">The <strong>OnKeyHold</strong> event is run repeatedly, while any keyboard key is pressed down. Regular keys are named as capital letters and digits, like 'A' or '1', and other keys have keyNames like 'Shift', 'Return', 'Escape', 'Left', and 'Right'.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">OnKeyUp(keyName):</th>
@@ -832,7 +872,7 @@ objectName.Focus()
 | fontSize  | *int*                                  | The point size for the font used for the text in this field.                                                                                        |
 | multiline | *bool*                                 | By default, text fields hold only one line of text. But you can set the **multiline** property to **True** to let them hold multiple lines of text. |
 | text      | *string*                               | The **text** property holds the contents of this field as a string.                                                                                 |
-| textColor | *string*                               | The color used for the text in this field. This can be a color word like red, or an HTML color like \#333333 for dark gray.                         |
+| textColor | *string*                               | The color used for the text in this field. This can be a color word like red, or an HTML color like #333333 for dark gray.                          |
 
   
   
@@ -913,13 +953,14 @@ objectName.Focus()
 
 ### Properties
 
-| Property  | Type                                   | Description                                                                                                                             |
-|:----------|:---------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------|
-| alignment | *\[Left, Center, Right\]*              | By default text fields start aligned to the left, but you can change this property to make your text centered, or aligned to the right. |
-| font      | *\[Default, Serif, Sans-Serif, Mono\]* | The **font** used for the text in this label.                                                                                           |
-| fontSize  | *int*                                  | The point size for the font used for the text in this label.                                                                            |
-| text      | *string*                               | The **text** property is the text contents of this label.                                                                               |
-| textColor | *string*                               | The color used for the text in this label. This can be a color word like red, or an HTML color like \#333333 for dark gray.             |
+| Property   | Type                                   | Description                                                                                                                                              |
+|:-----------|:---------------------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------|
+| alignment  | *\[Left, Center, Right\]*              | By default text fields start aligned to the left, but you can change this property to make your text centered, or aligned to the right.                  |
+| autoShrink | *bool*                                 | When the **autoShrink** property is True, the **fontSize** of the text in this label will shrink if needed, to fit into the label object's current size. |
+| font       | *\[Default, Serif, Sans-Serif, Mono\]* | The **font** used for the text in this label.                                                                                                            |
+| fontSize   | *int*                                  | The point size for the font used for the text in this label.                                                                                             |
+| text       | *string*                               | The **text** property is the text contents of this label.                                                                                                |
+| textColor  | *string*                               | The color used for the text in this label. This can be a color word like red, or an HTML color like #333333 for dark gray.                               |
 
   
   
@@ -1055,7 +1096,7 @@ everything in the All Objects section, apply to these shape objects.
 
 | Property     | Type     | Description                                                                                                                         |
 |:-------------|:---------|:------------------------------------------------------------------------------------------------------------------------------------|
-| penColor     | *string* | The color used for the line or shape border. This can be a color word like red, or an HTML color like \#FF0000 for pure red.        |
+| penColor     | *string* | The color used for the line or shape border. This can be a color word like red, or an HTML color like #FF0000 for pure red.         |
 | penThickness | *int*    | The thickness of the line or shape border in pixels.                                                                                |
 | points       | *list*   | This is the list of points that define this line, pen, or polygon object. The other shape types do not provide access to this list. |
 
@@ -1132,12 +1173,12 @@ these shape objects.
 
 ### Properties
 
-| Property     | Type     | Description                                                                                                                          |
-|:-------------|:---------|:-------------------------------------------------------------------------------------------------------------------------------------|
-| fillColor    | *string* | The color used to fill the inside area of the shape. This can be a color word like red, or an HTML color like \#FF0000 for pure red. |
-| penColor     | *string* | The color used for the line or shape border. This can be a color word like red, or an HTML color like \#FF0000 for pure red.         |
-| penThickness | *int*    | The thickness of the line or shape border in pixels.                                                                                 |
-| points       | *list*   | This is the list of points that define this line, pen, or polygon object. The other shape types do not provide access to this list.  |
+| Property     | Type     | Description                                                                                                                         |
+|:-------------|:---------|:------------------------------------------------------------------------------------------------------------------------------------|
+| fillColor    | *string* | The color used to fill the inside area of the shape. This can be a color word like red, or an HTML color like #FF0000 for pure red. |
+| penColor     | *string* | The color used for the line or shape border. This can be a color word like red, or an HTML color like #FF0000 for pure red.         |
+| penThickness | *int*    | The thickness of the line or shape border in pixels.                                                                                |
+| points       | *list*   | This is the list of points that define this line, pen, or polygon object. The other shape types do not provide access to this list. |
 
   
   
@@ -1222,13 +1263,13 @@ objects.
 
 ### Properties
 
-| Property     | Type     | Description                                                                                                                          |
-|:-------------|:---------|:-------------------------------------------------------------------------------------------------------------------------------------|
-| cornerRadius | *int*    | The radius used to draw this round rectangle's rounded corners.                                                                      |
-| fillColor    | *string* | The color used to fill the inside area of the shape. This can be a color word like red, or an HTML color like \#FF0000 for pure red. |
-| penColor     | *string* | The color used for the line or shape border. This can be a color word like red, or an HTML color like \#FF0000 for pure red.         |
-| penThickness | *int*    | The thickness of the line or shape border in pixels.                                                                                 |
-| points       | *list*   | This is the list of points that define this line, pen, or polygon object. The other shape types do not provide access to this list.  |
+| Property     | Type     | Description                                                                                                                         |
+|:-------------|:---------|:------------------------------------------------------------------------------------------------------------------------------------|
+| cornerRadius | *int*    | The radius used to draw this round rectangle's rounded corners.                                                                     |
+| fillColor    | *string* | The color used to fill the inside area of the shape. This can be a color word like red, or an HTML color like #FF0000 for pure red. |
+| penColor     | *string* | The color used for the line or shape border. This can be a color word like red, or an HTML color like #FF0000 for pure red.         |
+| penThickness | *int*    | The thickness of the line or shape border in pixels.                                                                                |
+| points       | *list*   | This is the list of points that define this line, pen, or polygon object. The other shape types do not provide access to this list. |
 
   
   
