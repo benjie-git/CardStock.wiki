@@ -1,6 +1,6 @@
 <span id="#top"></span>
 
-# CardStock v0.9.6 Reference
+# CardStock v0.9.7 Reference
 
 Below is a full listing of the CardStock-specific variables, functions,
 objects, methods and events available to you in your CardStock code.
@@ -80,70 +80,87 @@ These global functions are available in all of your event code.
 <tbody>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Alert(message)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>message</strong>:<em>string</em> - Text to show in the Alert dialog.<br />
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>message</strong>:<em>any</em> - Text to show in the Alert dialog.<br />
 </td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Shows an alert dialog to the user, with the <strong>message</strong> you provide, and offers an OK button.</td>
 </tr>
 <tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Ask(message)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>message</strong>:<em>string</em> - Text to show in the Ask dialog.<br />
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">AskText(message, defaultResponse)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>message</strong>:<em>any</em> - Alert text to show in the dialog.<br />
+<strong>defaultResponse</strong>:<em>any</em> - An optional default value to pre-fill the result field.<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>bool</em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Shows an alert dialog to the user, with the <strong>message</strong> you provide, and offers Yes and No buttons. Returns True if Yes is clicked, and False if No is clicked.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>string</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Shows an alert dialog to the user, with the <strong>message</strong> you provide, and a text field to enter a response, along with Ok and Cancel buttons. Returns the user-entered text in the response field if the Ok button is clicked, or None if Cancel is clicked.</td>
 </tr>
 <tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">BroadcastMessage(message)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>message</strong>:<em>string</em> - This is the message to send.<br />
-</td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Sends the <strong>message</strong> to this card, and all objects on this card, causing each of their OnMessage events to run with this <strong>message</strong>.</td>
-</tr>
-<tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Distance(pointA, pointB)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>pointA</strong>:<em>point</em> - One location on the card.<br />
-<strong>pointB</strong>:<em>point</em> - Another location on the card.<br />
-</td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>float</em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Return the distance between <strong>pointA</strong> and <strong>pointB</strong>.</td>
-</tr>
-<tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">GetStackSetupValue()</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">If this stack was started by another stack calling RunStack() with a setupValue argument, you can call this <strong>GetStackSetupValue()</strong> function to get the setupValue that was passed in from the calling stack. Otherwise this will return None.</td>
-</tr>
-<tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">GotoCard(card)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>card</strong>:<em>(object, string, or int)</em> - A card object, a card name, or the number of a card to go to.<br />
-</td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Goes to the card passed in as <strong>card</strong>, the card with the name passed in as <strong>card</strong>, or the card number passed in as <strong>card</strong>. This sends the OnHideCard event for the current card, and then the OnShowCard event for the new card, or does nothing if there is no card with that name or number.</td>
-</tr>
-<tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">GotoNextCard()</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Goes to the next card in the stack. If we're already on the last card, then loop back to the first card. This sends the OnHideCard event for the current card, and then the OnShowCard event for the new card.</td>
-</tr>
-<tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">GotoPreviousCard()</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Goes to the previous card in the stack. If we're already on the first card, then loop back to the last card. This sends the OnHideCard event for the current card, and then the OnShowCard event for the new card.</td>
-</tr>
-<tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">IsKeyPressed(keyName)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>keyName</strong>:<em>string</em> - The name of the key to check.<br />
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">AskYesNo(message)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>message</strong>:<em>any</em> - Text to show in the dialog.<br />
 </td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>bool</em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Returns <strong>True</strong> if the named keyboard key is currently pressed down, otherwise returns <strong>False</strong>.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Shows an alert dialog to the user, with the <strong>message</strong> you provide, and offers Yes and No buttons. Returns True if Yes is clicked, and False if No is clicked.</td>
 </tr>
 <tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">IsMouseDown()</th>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">BroadcastMessage(message)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>message</strong>:<em>string</em> - This is the message to send.<br />
+</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Sends the <strong>message</strong> to this card, and all objects on this card, causing each of their OnMessage events to run with this <strong>message</strong>.</td>
+</tr>
+<tr class="odd">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Distance(pointA, pointB)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>pointA</strong>:<em>point</em> - One location on the card.<br />
+<strong>pointB</strong>:<em>point</em> - Another location on the card.<br />
+</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>float</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Return the distance between <strong>pointA</strong> and <strong>pointB</strong>.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">GetStackSetupValue()</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">If this stack was started by another stack calling RunStack() with a setupValue argument, you can call this <strong>GetStackSetupValue()</strong> function to get the setupValue that was passed in from the calling stack. Otherwise this will return None.</td>
+</tr>
+<tr class="odd">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">GotoCard(card)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>card</strong>:<em>(object, string, or int)</em> - A card object, a card name, or the number of a card to go to.<br />
+</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Goes to the card passed in as <strong>card</strong>, the card with the name passed in as <strong>card</strong>, or the card number passed in as <strong>card</strong>. This sends the OnHideCard event for the current card, and then the OnShowCard event for the new card, or does nothing if there is no card with that name or number.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">GotoNextCard()</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Goes to the next card in the stack. If we're already on the last card, then loop back to the first card. This sends the OnHideCard event for the current card, and then the OnShowCard event for the new card.</td>
+</tr>
+<tr class="odd">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">GotoPreviousCard()</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Goes to the previous card in the stack. If we're already on the first card, then loop back to the last card. This sends the OnHideCard event for the current card, and then the OnShowCard event for the new card.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">IsKeyPressed(keyName)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>keyName</strong>:<em>string</em> - The name of the key to check.<br />
+</td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>bool</em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Returns <strong>True</strong> if the left mouse button is currently pressed down, otherwise returns <strong>False</strong>.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Returns <strong>True</strong> if the named keyboard key is currently pressed down, otherwise returns <strong>False</strong>.</td>
+</tr>
+<tr class="odd">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">IsMouseDown()</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>bool</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Returns <strong>True</strong> if the left mouse button is currently pressed down, otherwise returns <strong>False</strong>.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">MakeColor(r, g, b)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>r</strong>:<em>float</em> - The red component of the color as a number from 0 to 1.<br />
+<strong>g</strong>:<em>float</em> - The green component of the color as a number from 0 to 1.<br />
+<strong>b</strong>:<em>float</em> - The blue component of the color as a number from 0 to 1.<br />
+</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>string</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Returns an HTML color string of the form '#rrggbb'. For example <strong>MakeColor(1, 0, 0)</strong> returns '#FF0000' which is bright red.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Paste()</th>
@@ -152,54 +169,54 @@ These global functions are available in all of your event code.
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Pastes any CardStock objects in the clipboard from a previous Copy or Cut command onto the current card, and returns a list of these pasted objects.</td>
 </tr>
 <tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Quit()</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Stops running the stack, closes the stack window, and exits the stack viewer program.</td>
-</tr>
-<tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">ReturnFromStack(returnValue)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>returnValue</strong>:<em>any</em> - An optional value to pass back to the previous stack, that we are returning to.<br />
-</td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">If this stack was started from within another stack, by calling <strong>RunStack()</strong>, this function will immediately stop the current event without returning, exit this stack, and return to the previous stack. If you include a <strong>returnValue</strong>, this value will be returned by the calling stack's <strong>RunStack()</strong> call, which will now finally return. If the current stack was not started by a <strong>RunStack()</strong> call, this function does nothing, and returns normally.</td>
-</tr>
-<tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">RunAfterDelay(duration, func, *args)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>duration</strong>:<em>float</em> - Number of seconds to delay.<br />
-<strong>func</strong>:<em>function</em> - A function to call after the delay.<br />
-<strong>*args</strong>:<em>any</em> - 0 or more arguments and/or keyword argumentss to pass into <strong>func</strong>.<br />
-</td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">This function lets your program continue running while a timer waits for <strong>duration</strong> seconds, and then runs the functions <strong>func</strong>, passing it any additional argumentss you add after <strong>func</strong>. Movements, animations, and user interaction will all continue during this time.</td>
-</tr>
-<tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">RunStack(filename, cardNumber, setupValue)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>filename</strong>:<em>string</em> - The path to a stack file to run<br />
-<strong>cardNumber</strong>:<em>int</em> - An optional card number of the new stack to start on. This defaults to card number 1, the first card.<br />
-<strong>setupValue</strong>:<em>any</em> - An optional value to pass into the new stack.<br />
-</td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>any</em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Opens the stack at the path given by the <strong>filename</strong> argument, and optionally starts on the card number specified by the <strong>cardNumber</strong> argument. If you include a <strong>setupValue</strong> argument, this will be passed into the new stack, which can access it by calling the <strong>GetStackSetupValue()</strong> function. The <strong>RunStack()</strong> call waits until the new stack exits by calling the <strong>ReturnFromStack(returnVal)</strong> function, and then this <strong>RunStack()</strong> call returns that returnVal value, or None if no returnValue was given.</td>
-</tr>
-<tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">SoundPlay(file)</th>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">PlaySound(file)</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>file</strong>:<em>string</em> - This is the filename of the .wav format audio file to play, relative to where the stack file lives.<br />
 </td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Starts playing the .wav formatted sound file at location <strong>file</strong>.</td>
 </tr>
 <tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">SoundStop()</th>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Quit()</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Stops all currently playing sounds.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Stops running the stack, closes the stack window, and exits the stack viewer program.</td>
 </tr>
 <tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">StopHandlingMouseEvent()</th>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">ReturnFromStack(returnValue)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>returnValue</strong>:<em>any</em> - An optional value to pass back to the previous stack, that we are returning to.<br />
+</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">If this stack was started from within another stack, by calling <strong>RunStack()</strong>, this function will immediately stop the current event without returning, exit this stack, and return to the previous stack. If you include a <strong>returnValue</strong>, this value will be returned by the calling stack's <strong>RunStack()</strong> call, which will now finally return. If the current stack was not started by a <strong>RunStack()</strong> call, this function does nothing, and returns normally.</td>
+</tr>
+<tr class="odd">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">RunAfterDelay(duration, func, *args)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>duration</strong>:<em>float</em> - Number of seconds to delay.<br />
+<strong>func</strong>:<em>function</em> - A function to call after the delay.<br />
+<strong>*args</strong>:<em>any</em> - 0 or more arguments and/or keyword argumentss to pass into <strong>func</strong>.<br />
+</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">This function lets your program continue running while a timer waits for <strong>duration</strong> seconds, and then runs the functions <strong>func</strong>, passing it any additional argumentss you add after <strong>func</strong>. Movements, animations, and user interaction will all continue during this time.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">RunStack(filename, cardNumber, setupValue)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>filename</strong>:<em>string</em> - The path to a stack file to run<br />
+<strong>cardNumber</strong>:<em>int</em> - An optional card number of the new stack to start on. This defaults to card number 1, the first card.<br />
+<strong>setupValue</strong>:<em>any</em> - An optional value to pass into the new stack.<br />
+</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>any</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Opens the stack at the path given by the <strong>filename</strong> argument, and optionally starts on the card number specified by the <strong>cardNumber</strong> argument. If you include a <strong>setupValue</strong> argument, this will be passed into the new stack, which can access it by calling the <strong>GetStackSetupValue()</strong> function. The <strong>RunStack()</strong> call waits until the new stack exits by calling the <strong>ReturnFromStack(returnVal)</strong> function, and then this <strong>RunStack()</strong> call returns that returnVal value, or None if no returnValue was given.</td>
+</tr>
+<tr class="odd">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">StopHandlingMouseEvent()</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">If you call this function from your event code for any OnMouseDown(), OnMouseMove(), or OnMouseUp() event, CardStock will skip running code for this event for any overlapping objects underneath this object, which would otherwise be run immediately after this object's event code finishes. Calling this function from any non-mouse event code does nothing.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">StopSound()</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">If you call this function from your event code for any OnMouseDown(), OnMouseMove(), or OnMouseUp() event, CardStock will skip running code for this event for any overlapping objects underneath this object, which would otherwise be run immediately after this object's event code finishes. Calling this function from any non-mouse event code does nothing.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Stops all currently playing sounds.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Time()</th>
@@ -369,8 +386,8 @@ methods as, for example, objectName.size or objectName.Focus()
 <th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">IsTouchingEdge(other)</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>other</strong>:<em>object</em> - The other object to compare to this one<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>string</em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Returns <strong>None</strong> if this object is not touching any edges of the <strong>other</strong> object passed into this function. If this object is touching any edges of the other object, the return value will be 'Top', 'Bottom', 'Left', or 'Right', accordingly.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>list</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Returns <strong>None</strong> if this object is not touching any edges of the <strong>other</strong> object passed into this function. If this object is touching any edges of the other object, the return value will be a list including one or more of the strings: 'Top', 'Bottom', 'Left', or 'Right', accordingly.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">IsTouchingPoint(point)</th>
@@ -418,25 +435,32 @@ methods as, for example, objectName.size or objectName.Focus()
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Sends a <strong>message</strong> to this object, that the object can handle in its OnMessage event code. For example, you could send the message 'reset' to an object, and in its OnMessage code, it could check for whether <strong>message</strong> == 'reset', and then set some variables back to their initial values.</td>
 </tr>
 <tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">SetEventHandler(eventName, code)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>eventName</strong>:<em>string</em> - The name of the event handler to set.<br />
-<strong>code</strong>:<em>string</em> - The code to run on this event.<br />
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">SetBounceObjects(objects)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>objects</strong>:<em>list</em> - A list of objects that this object should bounce off of<br />
 </td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Sets this object's event handling code for the given <strong>eventName</strong> to<strong>code</strong>.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Sets up this object so that it will automatically bounce off of the given objects, if it intersects with an edge of any of the objects in the list, while this object's speed is non-zero. When an object bounces, its OnBounce() event will run.</td>
 </tr>
 <tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Show()</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">SetEventHandler(eventName, code)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>eventName</strong>:<em>string</em> - The name of the event handler to set.<br />
+<strong>code</strong>:<em>string</em> - The code to run on this event.<br />
+</td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Shows this object if it was not visible.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Sets this object's event handling code for the given <strong>eventName</strong> to<strong>code</strong>.</td>
 </tr>
 <tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">StopAnimating(propertyName)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>propertyName</strong>:<em>string</em> - optional name of the property to stop animating, for example: "size" or "position". If left blank, stops all animations of properties of this object.<br />
-</td>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Show()</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Stops the animation specified by <strong>propertyName</strong> from running on this object, or if no <strong>propertyName</strong> is specified, stops all running animations on this object. Any animated properties are left at their current, mid-animation values.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Shows this object if it was not visible.</td>
+</tr>
+<tr class="odd">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">StopAnimating(propertyName)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>propertyName</strong>:<em>string</em> - optional name of the property to stop animating, for example: "size" or "position". If left blank, stops all animations of properties of this object.<br />
+</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Stops the animation specified by <strong>propertyName</strong> from running on this object, or if no <strong>propertyName</strong> is specified, stops all running animations on this object. Any animated properties are left at their current, mid-animation values.</td>
 </tr>
 </tbody>
 </table>
@@ -462,51 +486,58 @@ methods as, for example, objectName.size or objectName.Focus()
 </thead>
 <tbody>
 <tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">OnMessage(message):</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>message</strong>:<em>string</em> - This is the message string that was passed into a SendMessage() or BroadcastMessage() call.<br />
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">OnBounce(otherObject, edge)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>otherObject</strong>:<em>object</em> - The other object that this object just bounced off of.<br />
+<strong>edge</strong>:<em>string</em> - The edge of the other object that we just bounced off of ('Left', 'Right', 'Top', or 'Bottom').<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">The <strong>OnMessage</strong> event is run when BroadcastMessage() is called, or SendMessage() is called on this object. The <strong>message</strong> string passed into SendMessage() or BroadcastMessage() is delivered here.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">The <strong>OnBounce</strong> event is run whenever this object collides with an object that it knows to bounce off of. Set up the list of objects that this object will bounce off of by calling object.SetBounceObjects(list) with that list of objects. For example, if you have called ball.SetBounceObjects([card]), then the ball object will bounce off of the edges of the card. And when the ball touches the top of the card, ball.speed.y will flip from positive to negative, so that the ball will start moving downwards, and the <strong>OnBounce(otherObject, edge)</strong> event will run with otherObject=card and edge='Top'.</td>
 </tr>
 <tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">OnMouseDown(mousePos):</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>mousePos</strong>:<em>point</em> - This is the current position of the mouse pointer on the card.<br />
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">OnMessage(message):</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>message</strong>:<em>string</em> - This is the message string that was passed into a SendMessage() or BroadcastMessage() call.<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">The <strong>OnMouseDown</strong> event is run when the mouse button gets clicked down inside of this object, and gives you the current mouse position as the point <strong>mousePos</strong>. This event will be run for all objects underneath the mouse pointer, from the topmost object, down to the card itself, unless this propagation is stopped by calling StopHandlingMouseEvent() from your code.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">The <strong>OnMessage</strong> event is run when BroadcastMessage() is called, or SendMessage() is called on this object. The <strong>message</strong> string passed into SendMessage() or BroadcastMessage() is delivered here.</td>
 </tr>
 <tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">OnMouseEnter(mousePos):</th>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">OnMouseDown(mousePos):</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>mousePos</strong>:<em>point</em> - This is the current position of the mouse pointer on the card.<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">The <strong>OnMouseEnter</strong> event is run when the mouse pointer moves onto this object.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">The <strong>OnMouseDown</strong> event is run when the mouse button gets clicked down inside of this object, and gives you the current mouse position as the point <strong>mousePos</strong>. This event will be run for all objects underneath the mouse pointer, from the topmost object, down to the card itself, unless this propagation is stopped by calling StopHandlingMouseEvent() from your code.</td>
 </tr>
 <tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">OnMouseExit(mousePos):</th>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">OnMouseEnter(mousePos):</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>mousePos</strong>:<em>point</em> - This is the current position of the mouse pointer on the card.<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">The <strong>OnMouseExit</strong> event is run when the mouse pointer moves back off of this object.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">The <strong>OnMouseEnter</strong> event is run when the mouse pointer moves onto this object.</td>
 </tr>
 <tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">OnMouseMove(mousePos):</th>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">OnMouseExit(mousePos):</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>mousePos</strong>:<em>point</em> - This is the current position of the mouse pointer on the card.<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">The <strong>OnMouseMove</strong> event is run every time the mouse moves, while over this object, whether or not the mouse button is down, and gives you the current mouse position as the point <strong>mousePos</strong>. This event will be run for all objects underneath the mouse pointer, from the topmost object, down to the card itself, unless this propagation is stopped by calling StopHandlingMouseEvent() from your code.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">The <strong>OnMouseExit</strong> event is run when the mouse pointer moves back off of this object.</td>
 </tr>
 <tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">OnMouseUp(mousePos):</th>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">OnMouseMove(mousePos):</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>mousePos</strong>:<em>point</em> - This is the current position of the mouse pointer on the card.<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">The <strong>OnMouseUp</strong> event is run when the mouse button is released over this object, and gives you the current mouse position as the point <strong>mousePos</strong>. This event will be run for all objects underneath the mouse pointer, from the topmost object, down to the card itself, unless this propagation is stopped by calling StopHandlingMouseEvent() from your code.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">The <strong>OnMouseMove</strong> event is run every time the mouse moves, while over this object, whether or not the mouse button is down, and gives you the current mouse position as the point <strong>mousePos</strong>. This event will be run for all objects underneath the mouse pointer, from the topmost object, down to the card itself, unless this propagation is stopped by calling StopHandlingMouseEvent() from your code.</td>
 </tr>
 <tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">OnPeriodic(elapsedTime):</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>elapsedTime</strong>:<em>float</em> - This is the number of seconds since the last time this event was run, normally about 0.03.<br />
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">OnMouseUp(mousePos):</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>mousePos</strong>:<em>point</em> - This is the current position of the mouse pointer on the card.<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">The <strong>OnPeriodic</strong> event is run approximately 30 times per second on every object on the current page, and gives your object a chance to run periodic checks, for example checking for collisions using IsTouching().</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">The <strong>OnMouseUp</strong> event is run when the mouse button is released over this object, and gives you the current mouse position as the point <strong>mousePos</strong>. This event will be run for all objects underneath the mouse pointer, from the topmost object, down to the card itself, unless this propagation is stopped by calling StopHandlingMouseEvent() from your code.</td>
 </tr>
 <tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">OnSetup():</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">The <strong>OnSetup</strong> event is run once for every object in your stack, immediately when the stack starts running, before showing the first card. This is a great place to run any imports that your program needs, and to define functions, and set up any variables with their initial values.</td>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">OnPeriodic(elapsedTime):</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>elapsedTime</strong>:<em>float</em> - This is the number of seconds since the last time this event was run, normally about 0.03.<br />
+</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">The <strong>OnPeriodic</strong> event is run approximately 30 times per second on every object on the current page, and gives your object a chance to run periodic checks, for example checking for collisions using IsTouching().</td>
+</tr>
+<tr class="odd">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">OnSetup():</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">The <strong>OnSetup</strong> event is run once for every object in your stack, immediately when the stack starts running, before showing the first card. This is a great place to run any imports that your program needs, and to define functions, and set up any variables with their initial values.</td>
 </tr>
 </tbody>
 </table>
@@ -758,7 +789,7 @@ object of this card as card.objectName.
 <tr class="odd">
 <th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">OnExitStack():</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">The <strong>OnExitStack</strong> event is run for all cards when the stack exits, whether from the File Close menu item, the Quit() function, the ReturnFromStack() function,or closing the stack viewer window. You can use this to clean up any external resources -- for example, closing files. This event needs to run quickly, so it's not able to call functions like Alert(), Ask(), RunStack(), etc.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">The <strong>OnExitStack</strong> event is run for all cards when the stack exits, whether from the File Close menu item, the Quit() function, the ReturnFromStack() function,or closing the stack viewer window. You can use this to clean up any external resources -- for example, closing files. This event needs to run quickly, so it's not able to call functions like Alert(), AskText(), AskYesNo(), RunStack(), etc.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">OnHideCard():</th>
@@ -864,15 +895,17 @@ objectName.Focus()
 
 ### Properties
 
-| Property  | Type                                   | Description                                                                                                                                         |
-|:----------|:---------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------|
-| alignment | *\[Left, Center, Right\]*              | By default, text fields start aligned to the left, but you can change this property to make your text centered, or aligned to the right.            |
-| editable  | *bool*                                 | By default text fields can be edited by the user. But you can set this to **False** so that the text can not be edited.                             |
-| font      | *\[Default, Serif, Sans-Serif, Mono\]* | The **font** used for the text in this field.                                                                                                       |
-| fontSize  | *int*                                  | The point size for the font used for the text in this field.                                                                                        |
-| multiline | *bool*                                 | By default, text fields hold only one line of text. But you can set the **multiline** property to **True** to let them hold multiple lines of text. |
-| text      | *string*                               | The **text** property holds the contents of this field as a string.                                                                                 |
-| textColor | *string*                               | The color used for the text in this field. This can be a color word like red, or an HTML color like #333333 for dark gray.                          |
+| Property     | Type                                   | Description                                                                                                                                                                                                                                                                                                      |
+|:-------------|:---------------------------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| alignment    | *\[Left, Center, Right\]*              | By default, text fields start aligned to the left, but you can change this property to make your text centered, or aligned to the right.                                                                                                                                                                         |
+| editable     | *bool*                                 | By default text fields can be edited by the user. But you can set this to **False** so that the text can not be edited.                                                                                                                                                                                          |
+| font         | *\[Default, Serif, Sans-Serif, Mono\]* | The **font** used for the text in this field.                                                                                                                                                                                                                                                                    |
+| fontSize     | *int*                                  | The point size for the font used for the text in this field.                                                                                                                                                                                                                                                     |
+| multiline    | *bool*                                 | By default, text fields hold only one line of text. But you can set the **multiline** property to **True** to let them hold multiple lines of text.                                                                                                                                                              |
+| selectedText | *string*                               | A text field's **selectedText** value is the string that is currently selected within the field's text. For example, if the text is 'Hello', and the 'He' is selected, then the **selectedText** value would be 'He'.                                                                                            |
+| selection    | *list*                                 | A text field's **selection** value is a list of 2 numbers. The first is the start position of the selection within the field's text, and the second is the position of the end of the selection. For example, if the text is 'Hello', and the 'He' is selected, then the value of **selection** would be (0, 2). |
+| text         | *string*                               | The **text** property holds the contents of this field as a string.                                                                                                                                                                                                                                              |
+| textColor    | *string*                               | The color used for the text in this field. This can be a color word like red, or an HTML color like #333333 for dark gray.                                                                                                                                                                                       |
 
   
   
