@@ -1,6 +1,7 @@
 ## CardStock
 * [Wiki Home](https://github.com/benjie-git/CardStock/wiki)
 * [Screenshots](https://github.com/benjie-git/CardStock/wiki/Screenshots)
+* [CardStock on Reddit](https://www.reddit.com/r/CardStockPython/)
 * [Manual](https://github.com/benjie-git/CardStock/wiki/Manual)
 * [Tutorial-Welcome](https://github.com/benjie-git/CardStock/wiki/Tutorial-Welcome)
 * [Tutorial-Dice](https://github.com/benjie-git/CardStock/wiki/Tutorial-Dice)
