@@ -1,4 +1,4 @@
-# CardStock v0.9 Tutorial - Dice
+# CardStock v0.98 Tutorial - Dice
 
 Here is an example of what it takes to build a simple, but 
 complete stack.  Today's project is a dice roller.  
@@ -60,8 +60,8 @@ and empty its text as well.
 Now we just need to add a tiny bit of code to get this all working.  First off,
 since we want to generate random numbers, we'll make use of the python random
 module's randint() function.  To get access to that, we'll need to import it.
-So click on the card's background, and Choose the OnSetup() event in the event 
-picker.  Then just add the line: 
+So click on the card's background, and then click in the OnSetup() event in the
+code editor, and add the line: 
 
     from random import randint
 
@@ -69,7 +69,7 @@ picker.  Then just add the line:
 
 
 Now we want to make the Roll button actually roll our dice when we click it!
-So we'll select the roll button, and choose to edit its OnClick() event code.
+So we'll select the roll button, and click in the OnClick() event in the code editor.
 We want to choose two random numbers, from 1-6 -- one for each die.  And we want 
 to set the labels on the dice to show the new numbers.  We can do that with 
 the following code:
@@ -82,17 +82,32 @@ the following code:
 
 ![Dice](https://github.com/benjie-git/CardStock/wiki/images/dice_10.png?raw=true)
 
-And for our last trick, we'll set the totalLabel's new text value like this:
+We're also going to set the totalLabel's new text value like this:
 
     # Show the total
-    totalLabel.text = "The total is " + str(a+b) 
+    totalLabel.text = "The total is " + str(a+b)
 
 ![Dice](https://github.com/benjie-git/CardStock/wiki/images/dice_11.png?raw=true)
 
-Now we can click the Run button in the toolbar to try out our dice stack!
+Finally, we're going to make our dice stack slightly easier to use, by letting users
+press the space bar to roll the dice.  To do that, we'll add the card's OnKeyDown()
+event, and if the pressed key was the space bar, we'll tell the roll button to 
+click itself.  To do this, first click on the card background to select the card 
+object, and then click on the "+ Add Event" button in the code editor.
 
-![Dice](https://github.com/benjie-git/CardStock/wiki/images/dice_12.png?raw=true)
+![Dice](https://github.com/benjie-git/CardStock/wiki/images/dice_14.png?raw=true)
+
+Choose OnKeyDown(keyName), to add the event.  Then add the code:
+
+    if keyName == "Space":
+       roll.Click()
+
+![Dice](https://github.com/benjie-git/CardStock/wiki/images/dice_15.png?raw=true)
+
+Now we can click the Run Stack button in the toolbar to try out our dice stack!
+
+![Dice](https://github.com/benjie-git/CardStock/wiki/images/dice_14.png?raw=true)
 
 And click Roll...
 
-![Dice](https://github.com/benjie-git/CardStock/wiki/images/dice_13.png?raw=true)
+![Dice](https://github.com/benjie-git/CardStock/wiki/images/dice_15.png?raw=true)

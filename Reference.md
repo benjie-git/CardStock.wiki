@@ -1,6 +1,6 @@
 <span id="#top"></span>
 
-# CardStock v0.9.7 Reference
+# CardStock v0.9.8 Reference
 
 Below is a full listing of the CardStock-specific variables, functions,
 objects, methods and events available to you in your CardStock code.
@@ -116,10 +116,10 @@ These global functions are available in all of your event code.
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Return the distance between <strong>pointA</strong> and <strong>pointB</strong>.</td>
 </tr>
 <tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">GetStackSetupValue()</th>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">GetMousePos()</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">If this stack was started by another stack calling RunStack() with a setupValue argument, you can call this <strong>GetStackSetupValue()</strong> function to get the setupValue that was passed in from the calling stack. Otherwise this will return None.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>point</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Returns the current position of the mouse, whether or not it is inside of the stack window. This point's x and y values can be negative, if the mouse is to the left or below the bottom left corner of the stack window.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">GotoCard(card)</th>
@@ -182,35 +182,22 @@ These global functions are available in all of your event code.
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Stops running the stack, closes the stack window, and exits the stack viewer program.</td>
 </tr>
 <tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">ReturnFromStack(returnValue)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>returnValue</strong>:<em>any</em> - An optional value to pass back to the previous stack, that we are returning to.<br />
-</td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">If this stack was started from within another stack, by calling <strong>RunStack()</strong>, this function will immediately stop the current event without returning, exit this stack, and return to the previous stack. If you include a <strong>returnValue</strong>, this value will be returned by the calling stack's <strong>RunStack()</strong> call, which will now finally return. If the current stack was not started by a <strong>RunStack()</strong> call, this function does nothing, and returns normally.</td>
-</tr>
-<tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">RunAfterDelay(duration, func, *args)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>duration</strong>:<em>float</em> - Number of seconds to delay.<br />
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">RunAfterDelay(duration, func, *args)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>duration</strong>:<em>float</em> - Number of seconds to delay.<br />
 <strong>func</strong>:<em>function</em> - A function to call after the delay.<br />
 <strong>*args</strong>:<em>any</em> - 0 or more arguments and/or keyword argumentss to pass into <strong>func</strong>.<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">This function lets your program continue running while a timer waits for <strong>duration</strong> seconds, and then runs the functions <strong>func</strong>, passing it any additional argumentss you add after <strong>func</strong>. Movements, animations, and user interaction will all continue during this time.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">This function lets your program continue running while a timer waits for <strong>duration</strong> seconds, and then runs the functions <strong>func</strong>, passing it any additional argumentss you add after <strong>func</strong>. Movements, animations, and user interaction will all continue during this time.</td>
 </tr>
-<tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">RunStack(filename, cardNumber, setupValue)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>filename</strong>:<em>string</em> - The path to a stack file to run<br />
+<tr class="odd">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">RunStack(filename, cardNumber, setupValue)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>filename</strong>:<em>string</em> - The path to a stack file to run<br />
 <strong>cardNumber</strong>:<em>int</em> - An optional card number of the new stack to start on. This defaults to card number 1, the first card.<br />
 <strong>setupValue</strong>:<em>any</em> - An optional value to pass into the new stack.<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>any</em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Opens the stack at the path given by the <strong>filename</strong> argument, and optionally starts on the card number specified by the <strong>cardNumber</strong> argument. If you include a <strong>setupValue</strong> argument, this will be passed into the new stack, which can access it by calling the <strong>GetStackSetupValue()</strong> function. The <strong>RunStack()</strong> call waits until the new stack exits by calling the <strong>ReturnFromStack(returnVal)</strong> function, and then this <strong>RunStack()</strong> call returns that returnVal value, or None if no returnValue was given.</td>
-</tr>
-<tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">StopHandlingMouseEvent()</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">If you call this function from your event code for any OnMouseDown(), OnMouseMove(), or OnMouseUp() event, CardStock will skip running code for this event for any overlapping objects underneath this object, which would otherwise be run immediately after this object's event code finishes. Calling this function from any non-mouse event code does nothing.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>any</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Opens the stack at the path given by the <strong>filename</strong> argument, and optionally starts on the card number specified by the <strong>cardNumber</strong> argument. If you include a <strong>setupValue</strong> argument, this will be passed into the new stack, which can access it by calling <strong>stack.GetSetupValue()</strong>. The <strong>RunStack()</strong> call waits until the new stack exits by calling <strong>stack.Return(returnVal)</strong>, and then this <strong>RunStack()</strong> call returns that returnVal value, or None if no returnValue was given.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">StopSound()</th>
@@ -262,6 +249,7 @@ methods as, for example, objectName.size or objectName.Focus()
 | name     | *string*     | Every object has a **name** property. These are forced to be unique within each card, since these become the names of your object variables that you access from your code. From your code, you can get an object's name, but you can not set it.                                                                                       |
 | parent   | *object*     | **parent** is the object that contains this object. For most objects, it is the card, unless this object has been grouped, in which case its **parent** is the group object A card's **parent** is the stack. The stack has no **parent**, so stack.parent is **None**.                                                                 |
 | position | *point*      | The **position** property is a point value that describes where on the card this object's bottom-left corner is'. The first number, **x**, is how many pixels the object is from the left edge of the card. The second number, **y**, is how far up from the bottom.                                                                    |
+| rotation | *float*      | This is the angle in degrees clockwise to rotate this object. 0 is upright. Note that not all objects can be rotated. Card and stack objects can not rotate, and text fields, web views, and buttons can't rotate either.                                                                                                               |
 | size     | *size*       | The **size** property is a size value that describes how big this object is on screen. The first number, **width**, is how wide the object is, and the second number, **height**, is how tall.                                                                                                                                          |
 | speed    | *point*      | This is a point value corresponding to the current speed of the object, in pixels/second in both the **x** and **y** directions.                                                                                                                                                                                                        |
 | type     | *string*     | Every object has a **type** property. It will be one of 'button', 'textfield', 'textlabel', 'image', 'line', 'oval', 'rect, 'roundrect', 'stack', 'card', 'group'.                                                                                                                                                                      |
@@ -310,157 +298,173 @@ methods as, for example, objectName.size or objectName.Focus()
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Visually animates the movement of this object from its current position to <strong>endPosition</strong>, over <strong>duration</strong> seconds. When the animation completes, runs the <strong>onFinished</strong> function, if one was passed in.</td>
 </tr>
 <tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">AnimateSize(duration, endSize, onFinished, *args)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>duration</strong>:<em>float</em> - time in seconds for the animation to run<br />
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">AnimateRotation(duration, endRotation, onFinished, *args)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>duration</strong>:<em>float</em> - time in seconds to run the animation<br />
+<strong>endRotation</strong>:<em>int</em> - the final rotation angle in degrees clockwise at the end of the animation<br />
+<strong>onFinished</strong>:<em>function</em> - an optional function to run when the animation finishes.<br />
+<strong>*args</strong>:<em>any</em> - 0 or more arguments and/or keyword argumentss to pass into <strong>onFinished</strong>.<br />
+</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Visually animates changing this object's <strong>rotation</strong> angle to <strong>endRotation</strong>, over <strong>duration</strong> seconds. When the animation completes, runs the <strong>onFinished</strong> function, if one was passed in.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">AnimateSize(duration, endSize, onFinished, *args)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>duration</strong>:<em>float</em> - time in seconds for the animation to run<br />
 <strong>endSize</strong>:<em>size</em> - the final size of this object at the end of the animation<br />
 <strong>onFinished</strong>:<em>function</em> - an optional function to run when the animation finishes<br />
 <strong>*args</strong>:<em>any</em> - 0 or more arguments and/or keyword argumentss to pass into <strong>onFinished</strong>.<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Visually animates the <strong>size</strong> of this object from its current size to <strong>endSize</strong>, over <strong>duration</strong> seconds. When the animation completes, runs the <strong>onFinished</strong> function, if one was passed in.</td>
-</tr>
-<tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Clone(...)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>...</strong> - optionally set more properties here. For example, include position=(10,10)<br />
-</td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>object</em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Duplicates this object, and updates the new object's name to be unique, and then returns the new object for you to store into a variable.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Visually animates the <strong>size</strong> of this object from its current size to <strong>endSize</strong>, over <strong>duration</strong> seconds. When the animation completes, runs the <strong>onFinished</strong> function, if one was passed in.</td>
 </tr>
 <tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Copy()</th>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Clone(...)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>...</strong> - optionally set more properties here. For example, include position=(10,10)<br />
+</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>object</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Duplicates this object, and updates the new object's name to be unique, and then returns the new object for you to store into a variable.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Copy()</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Copies this object onto the clipboard, just like the Edit menu Copy command.</td>
+</tr>
+<tr class="odd">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Cut()</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Copies this object onto the clipboard, just like the Edit menu Copy command.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Copies this object onto the clipboard and then deletes it, just like the Edit menu Cut command.</td>
 </tr>
 <tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Cut()</th>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Delete()</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Copies this object onto the clipboard and then deletes it, just like the Edit menu Cut command.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Deletes this object. Like Cut, but the object does not get copied to the clipboard.</td>
 </tr>
 <tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Delete()</th>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">FlipHorizontal()</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Deletes this object. Like Cut, but the object does not get copied to the clipboard.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Flips the object horizontally. This only visibly changes cards, images, groups, and some shapes.</td>
 </tr>
 <tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">FlipHorizontal()</th>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">FlipVertical()</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Flips the object horizontally. This only visibly changes cards, images, groups, and some shapes.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Flips the object vertically. This only visibly changes cards, images, groups, and some shapes.</td>
 </tr>
 <tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">FlipVertical()</th>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Focus()</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Flips the object vertically. This only visibly changes cards, images, groups, and some shapes.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Selects this object so that it will handle key presses. A focused button will appear selected, and typing Enter/Return will click it. Typed words will get entered into the currently focused TextField.</td>
 </tr>
 <tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Focus()</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Selects this object so that it will handle key presses. A focused button will appear selected, and typing Enter/Return will click it. Typed words will get entered into the currently focused TextField.</td>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">GetEventHandler(eventName)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>eventName</strong>:<em>string</em> - The name of the event handler to look up.<br />
+</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>string</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Returns a string containing this object's event handling code for the given <strong>eventName</strong></td>
 </tr>
 <tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">GetEventHandler(eventName)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>eventName</strong>:<em>string</em> - The name of the event handler to look up.<br />
-</td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>string</em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Returns a string containing this object's event handling code for the given <strong>eventName</strong></td>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Hide()</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Hides this object if it was visible.</td>
 </tr>
 <tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Hide()</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Hides this object if it was visible.</td>
-</tr>
-<tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">IsTouching(other)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>other</strong>:<em>object</em> - The other object to compare to this one<br />
-</td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>bool</em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Returns <strong>True</strong> if this object is touching the <strong>other</strong> object passed into this function, otherwise returns <strong>False</strong>.</td>
-</tr>
-<tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">IsTouchingEdge(other)</th>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">IsTouching(other)</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>other</strong>:<em>object</em> - The other object to compare to this one<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>list</em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Returns <strong>None</strong> if this object is not touching any edges of the <strong>other</strong> object passed into this function. If this object is touching any edges of the other object, the return value will be a list including one or more of the strings: 'Top', 'Bottom', 'Left', or 'Right', accordingly.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>bool</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Returns <strong>True</strong> if this object is touching the <strong>other</strong> object passed into this function, otherwise returns <strong>False</strong>.</td>
 </tr>
 <tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">IsTouchingPoint(point)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>point</strong>:<em>point</em> - Checks whether this point is inside the object.<br />
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">IsTouchingEdge(other)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>other</strong>:<em>object</em> - The other object to compare to this one<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>bool</em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Returns <strong>True</strong> if this object is touching the <strong>point</strong> passed into this function, otherwise returns <strong>False</strong>.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>list</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Returns <strong>None</strong> if this object is not touching any edges of the <strong>other</strong> object passed into this function. If this object is touching any edges of the other object, the return value will be a list including one or more of the strings: 'Top', 'Bottom', 'Left', or 'Right', accordingly.</td>
 </tr>
 <tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">OrderBackward()</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Moves this object one position closer to the back of the card or group it is contained in. But note that all buttons and text fields will remain in front of all other objects.</td>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">IsTouchingPoint(point)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>point</strong>:<em>point</em> - Checks whether this point is inside the object.<br />
+</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>bool</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Returns <strong>True</strong> if this object is touching the <strong>point</strong> passed into this function, otherwise returns <strong>False</strong>.</td>
 </tr>
 <tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">OrderForward()</th>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">OrderBackward()</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Moves this object one position closer to the front of the card or group it is contained in. But note that all buttons and text fields will remain in front of all other objects.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Moves this object one position closer to the back of the card or group it is contained in. But note that all buttons and text fields will remain in front of all other objects.</td>
 </tr>
 <tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">OrderToBack()</th>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">OrderForward()</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Moves this object to the back of the card or group it is contained in, behind all other objects. But note that all buttons and text fields will remain in front of all other objects.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Moves this object one position closer to the front of the card or group it is contained in. But note that all buttons and text fields will remain in front of all other objects.</td>
 </tr>
 <tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">OrderToFront()</th>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">OrderToBack()</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Moves this object to the front of the card or group it is contained in, in front of all other objects. But note that all buttons and text fields will remain in front of all other objects.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Moves this object to the back of the card or group it is contained in, behind all other objects. But note that all buttons and text fields will remain in front of all other objects.</td>
 </tr>
 <tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">OrderToIndex(toIndex)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>toIndex</strong>:<em>int</em> - The index to move this object to, in the list of the card or group's children. Index 0 is at the back.<br />
-</td>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">OrderToFront()</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Moves this object to the given index, in the list of its parent's children, with 0 being at the back. But note that all buttons and text fields will remain in front of all other objects.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Moves this object to the front of the card or group it is contained in, in front of all other objects. But note that all buttons and text fields will remain in front of all other objects.</td>
 </tr>
 <tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">SendMessage(message)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>message</strong>:<em>string</em> - The message being sent to this object.<br />
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">OrderToIndex(toIndex)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>toIndex</strong>:<em>int</em> - The index to move this object to, in the list of the card or group's children. Index 0 is at the back.<br />
 </td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Sends a <strong>message</strong> to this object, that the object can handle in its OnMessage event code. For example, you could send the message 'reset' to an object, and in its OnMessage code, it could check for whether <strong>message</strong> == 'reset', and then set some variables back to their initial values.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Moves this object to the given index, in the list of its parent's children, with 0 being at the back. But note that all buttons and text fields will remain in front of all other objects.</td>
 </tr>
 <tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">SetBounceObjects(objects)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>objects</strong>:<em>list</em> - A list of objects that this object should bounce off of<br />
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">SendMessage(message)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>message</strong>:<em>string</em> - The message being sent to this object.<br />
 </td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Sets up this object so that it will automatically bounce off of the given objects, if it intersects with an edge of any of the objects in the list, while this object's speed is non-zero. When an object bounces, its OnBounce() event will run.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Sends a <strong>message</strong> to this object, that the object can handle in its OnMessage event code. For example, you could send the message 'reset' to an object, and in its OnMessage code, it could check for whether <strong>message</strong> == 'reset', and then set some variables back to their initial values.</td>
 </tr>
 <tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">SetEventHandler(eventName, code)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>eventName</strong>:<em>string</em> - The name of the event handler to set.<br />
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">SetBounceObjects(objects)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>objects</strong>:<em>list</em> - A list of objects that this object should bounce off of<br />
+</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Sets up this object so that it will automatically bounce off of the given objects, if it intersects with an edge of any of the objects in the list, while this object's speed is non-zero. When an object bounces, its OnBounce() event will run.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">SetEventHandler(eventName, code)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>eventName</strong>:<em>string</em> - The name of the event handler to set.<br />
 <strong>code</strong>:<em>string</em> - The code to run on this event.<br />
 </td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Sets this object's event handling code for the given <strong>eventName</strong> to<strong>code</strong>.</td>
-</tr>
-<tr class="even">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Show()</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Shows this object if it was not visible.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Sets this object's event handling code for the given <strong>eventName</strong> to<strong>code</strong>.</td>
 </tr>
 <tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">StopAnimating(propertyName)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>propertyName</strong>:<em>string</em> - optional name of the property to stop animating, for example: "size" or "position". If left blank, stops all animations of properties of this object.<br />
-</td>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Show()</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Stops the animation specified by <strong>propertyName</strong> from running on this object, or if no <strong>propertyName</strong> is specified, stops all running animations on this object. Any animated properties are left at their current, mid-animation values.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Shows this object if it was not visible.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">StopAnimating(propertyName)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>propertyName</strong>:<em>string</em> - optional name of the property to stop animating, for example: "size" or "position". If left blank, stops all animations of properties of this object.<br />
+</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Stops the animation specified by <strong>propertyName</strong> from running on this object, or if no <strong>propertyName</strong> is specified, stops all running animations on this object. Any animated properties are left at their current, mid-animation values.</td>
+</tr>
+<tr class="odd">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">StopHandlingMouseEvent()</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">If you call this method from your event code for any OnMouseDown(), OnMouseMove(), or OnMouseUp() event, CardStock will skip running code for this event for any overlapping objects underneath this object, which would otherwise be run immediately after this object's event code finishes. Calling this method from any non-mouse event code does nothing. Should be run as self.StopHandlingMouseEvent().</td>
 </tr>
 </tbody>
 </table>
@@ -486,7 +490,7 @@ methods as, for example, objectName.size or objectName.Focus()
 </thead>
 <tbody>
 <tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">OnBounce(otherObject, edge)</th>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">OnBounce(otherObject, edge):</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>otherObject</strong>:<em>object</em> - The other object that this object just bounced off of.<br />
 <strong>edge</strong>:<em>string</em> - The edge of the other object that we just bounced off of ('Left', 'Right', 'Top', or 'Bottom').<br />
 </td>
@@ -602,6 +606,19 @@ any of the stack's cards as stack.cardName.
 </td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em>card</em></td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Returns the card at card <strong>number</strong>. The first card is <strong>number</strong> 1.</td>
+</tr>
+<tr class="odd">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">GetSetupValue()</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">If this stack was started by another stack calling RunStack() with a setupValue argument, you can call this <strong>GetSetupValue()</strong> method to get the setupValue that was passed in from the calling stack. Otherwise this will return None.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Return(returnValue)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><strong>returnValue</strong>:<em>any</em> - An optional value to pass back to the previous stack, that we are returning to.<br />
+</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">If this stack was started from within another stack, by calling <strong>RunStack()</strong>, this function will immediately stop the current event without returning, exit this stack, and return to the previous stack. If you include a <strong>returnValue</strong>, this value will be returned by the calling stack's <strong>RunStack()</strong> call, which will now finally return. If the current stack was not started by a <strong>RunStack()</strong> call, this function does nothing, and returns normally.</td>
 </tr>
 </tbody>
 </table>
@@ -789,7 +806,7 @@ object of this card as card.objectName.
 <tr class="odd">
 <th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">OnExitStack():</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">The <strong>OnExitStack</strong> event is run for all cards when the stack exits, whether from the File Close menu item, the Quit() function, the ReturnFromStack() function,or closing the stack viewer window. You can use this to clean up any external resources -- for example, closing files. This event needs to run quickly, so it's not able to call functions like Alert(), AskText(), AskYesNo(), RunStack(), etc.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">The <strong>OnExitStack</strong> event is run for all cards when the stack exits, whether from the File Close menu item, the Quit() function, the stack.Return() method,or closing the stack viewer window. You can use this to clean up any external resources -- for example, closing files. This event needs to run quickly, so it's not able to call functions like Alert(), AskText(), AskYesNo(), RunStack(), etc.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">OnHideCard():</th>
@@ -1062,7 +1079,6 @@ or methods as, for example, objectName.size or objectName.Focus()
 |:---------|:-------------------------------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | file     | *string*                             | The file path of the image file to display in this image object.                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | fit      | *\[Center, Stretch, Contain, Fill\]* | This property controls how the image is resized to fit into the image object. Center shows the image full size, centered in the image object, and clipped at the image object border. Stretch resizes and stretches the image to fit exactly into the image object. Contain sizes the image to fit inside the image object, while keeping the original image aspect ratio. Fill sizes the image to just barely fill the entire image object, while keeping the original image aspect ratio. |
-| rotation | *float*                              | This is the angle in degrees clockwise to rotate this image. 0 is upright.                                                                                                                                                                                                                                                                                                                                                                                                                  |
 
   
   
@@ -1070,34 +1086,7 @@ or methods as, for example, objectName.size or objectName.Focus()
 
 ### Methods
 
-<table data-border="0" data-cellpadding="5" data-cellspacing="0">
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;" data-valign="top">Method</th>
-<th style="text-align: left;" data-valign="top">Arguments</th>
-<th style="text-align: left;" data-valign="top">Return</th>
-<th style="text-align: left;" data-valign="top">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">AnimateRotation(duration, endRotation, onFinished, *args)</th>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>duration</strong>:<em>float</em> - time in seconds to run the animation<br />
-<strong>endRotation</strong>:<em>int</em> - the final rotation angle in degrees clockwise at the end of the animation<br />
-<strong>onFinished</strong>:<em>function</em> - an optional function to run when the animation finishes.<br />
-<strong>*args</strong>:<em>any</em> - 0 or more arguments and/or keyword argumentss to pass into <strong>onFinished</strong>.<br />
-</td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Visually animates changing this image's <strong>rotation</strong> angle to <strong>endRotation</strong>, over <strong>duration</strong> seconds. When the animation completes, runs the <strong>onFinished</strong> function, if one was passed in.</td>
-</tr>
-</tbody>
-</table>
+No additional methods for this object type.
 
   
   
