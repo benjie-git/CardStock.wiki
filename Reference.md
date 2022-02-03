@@ -1060,6 +1060,109 @@ No additional events for this object type.
 
 ------------------------------------------------------------------------
 
+<span id="#webview"></span>
+
+## Web View
+
+Web views are objects that let you load web pages into your stacks. The
+below properties, methods, and events, in addition to those in the All
+Objects section, apply to web view objects. Access an object's
+properties or methods as, for example, objectName.size or
+objectName.Focus()
+
+  
+  
+<span id="#webview.props"></span>
+
+### Properties
+
+| Property     | Type     | Description                                                                                                                                                                                                                                                                                                                               |
+|:-------------|:---------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| allowedHosts | *list*   | If the **allowedHosts** list is empty, then this WebView will be allowed to load any URL. If this list contains hostnames like 'google.com', then the WebView will only be allowed to load URLs from these web hosts, and attempts to load other URLs, either by setting the **url** property directly, or by clicking a link, will fail. |
+| canGoBack    | *bool*   | This is True if the webview has pages in its history to go back to, otherwise it is False.                                                                                                                                                                                                                                                |
+| canGoForward | *bool*   | This is True if the webview has gone back, and has history pages available to go forward to, otherwise it is False.                                                                                                                                                                                                                       |
+| html         | *string* | This is the current HTML content of the webview.                                                                                                                                                                                                                                                                                          |
+| url          | *string* | This is the current url being shown by the Web View. Set this property to go to a web page.                                                                                                                                                                                                                                               |
+
+  
+  
+<span id="#webview.methods"></span>
+
+### Methods
+
+<table data-border="0" data-cellpadding="5" data-cellspacing="0">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-valign="top">Method</th>
+<th style="text-align: left;" data-valign="top">Arguments</th>
+<th style="text-align: left;" data-valign="top">Return</th>
+<th style="text-align: left;" data-valign="top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">GoBack()</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Make the WebView go back through its history list.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">GoForward()</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE"><em></em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Make the WebView go forward through its history list.</td>
+</tr>
+<tr class="odd">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">RunJavaScript(code)</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>code</strong>:<em>string</em> - The JavaScript code to run in this Web View<br />
+</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em>string</em></td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Runs the given JavaScript <strong>code</strong> and returns any result.</td>
+</tr>
+</tbody>
+</table>
+
+  
+  
+<span id="#webview.events"></span>
+
+### Events
+
+<table data-border="0" data-cellpadding="5" data-cellspacing="0">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-valign="top">Event</th>
+<th style="text-align: left;" data-valign="top">Arguments</th>
+<th style="text-align: left;" data-valign="top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">OnDoneLoading(url, didLoad):</th>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>url</strong>:<em>string</em> - This is the url of the web page that just loaded.<br />
+<strong>didLoad</strong>:<em>bool</em> - True if the url loaded successfully, otherwise False.<br />
+</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">The <strong>OnDoneLoading</strong> event is run whenever a web page finishes loading.</td>
+</tr>
+</tbody>
+</table>
+
+  
+  
+
+------------------------------------------------------------------------
+
 <span id="#image"></span>
 
 ## Image
