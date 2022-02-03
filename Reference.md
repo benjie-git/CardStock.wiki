@@ -32,7 +32,7 @@ in CardStock.
 | *point*                                                                  | A point value is like a list of two numbers, x and y, that describes a location in the card. For a point variable p, you can access the x value as p\[0\] or p.x, and the y value as either p\[1\] or p.y.                                    |
 | *size*                                                                   | A size value is like a list of two numbers, width and height, that describes the size of an object in the card. For a size variable s, you can access the width value as s\[0\] or s.width, and the height value as either s\[1\] or s.height |
 | *object*                                                                 | An object value can hold any CardStock object, like a button, card, or oval.                                                                                                                                                                  |
-| *button, textfield, textlabel, image, oval, rect, roundrect, poly, line* | A value of any of these types holds a CardStock object of that specific type.                                                                                                                                                                 |
+| *button, textfield, textlabel, webview, image, oval, rect, roundrect, poly, line* | A value of any of these types holds a CardStock object of that specific type.                                                                                                                                                                 |
 
   
   
@@ -43,7 +43,8 @@ in CardStock.
 
 ## Global Variables
 
-These global variables are available in all of your event code.
+These global variables are available in all of your event code.  There are also variables for each object on
+the current card, and each card in the stack.  You can access objects on other cards as, for example, card_3.button_1.
 
 | Variable | Type     | Description                                                                                                                                     |
 |:---------|:---------|:------------------------------------------------------------------------------------------------------------------------------------------------|
