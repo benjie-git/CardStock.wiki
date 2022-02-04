@@ -21,17 +21,17 @@ use CardStock, see the CardStock Manual in the Help menu.
 These are the data types used by the properties, functions, and events
 in CardStock.
 
-| Type                                                                     | Description                                                                                                                                                                                                                                   |
-|:-------------------------------------------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| *bool*                                                                   | A bool or boolean value holds a simple True or False.                                                                                                                                                                                         |
-| *int*                                                                    | An int or integer value holds any whole number, positive or negative.                                                                                                                                                                         |
-| *float*                                                                  | A float or floating point value holds any number, including with a decimal point.                                                                                                                                                             |
-| *string*                                                                 | A string value holds text.                                                                                                                                                                                                                    |
-| *list*                                                                   | A list value is a container that holds a list of other values.                                                                                                                                                                                |
-| *dictionary*                                                             | A dictionary value is a container that holds named items, as key, value pairs.                                                                                                                                                                |
-| *point*                                                                  | A point value is like a list of two numbers, x and y, that describes a location in the card. For a point variable p, you can access the x value as p\[0\] or p.x, and the y value as either p\[1\] or p.y.                                    |
-| *size*                                                                   | A size value is like a list of two numbers, width and height, that describes the size of an object in the card. For a size variable s, you can access the width value as s\[0\] or s.width, and the height value as either s\[1\] or s.height |
-| *object*                                                                 | An object value can hold any CardStock object, like a button, card, or oval.                                                                                                                                                                  |
+| Type                                                                              | Description                                                                                                                                                                                                                                   |
+|:----------------------------------------------------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *bool*                                                                            | A bool or boolean value holds a simple True or False.                                                                                                                                                                                         |
+| *int*                                                                             | An int or integer value holds any whole number, positive or negative.                                                                                                                                                                         |
+| *float*                                                                           | A float or floating point value holds any number, including with a decimal point.                                                                                                                                                             |
+| *string*                                                                          | A string value holds text.                                                                                                                                                                                                                    |
+| *list*                                                                            | A list value is a container that holds a list of other values.                                                                                                                                                                                |
+| *dictionary*                                                                      | A dictionary value is a container that holds named items, as key, value pairs.                                                                                                                                                                |
+| *point*                                                                           | A point value is like a list of two numbers, x and y, that describes a location in the card. For a point variable p, you can access the x value as p\[0\] or p.x, and the y value as either p\[1\] or p.y.                                    |
+| *size*                                                                            | A size value is like a list of two numbers, width and height, that describes the size of an object in the card. For a size variable s, you can access the width value as s\[0\] or s.width, and the height value as either s\[1\] or s.height |
+| *object*                                                                          | An object value can hold any CardStock object, like a button, card, or oval.                                                                                                                                                                  |
 | *button, textfield, textlabel, webview, image, oval, rect, roundrect, poly, line* | A value of any of these types holds a CardStock object of that specific type.                                                                                                                                                                 |
 
   
@@ -43,8 +43,10 @@ in CardStock.
 
 ## Global Variables
 
-These global variables are available in all of your event code.  There are also variables for each object on
-the current card, and each card in the stack.  You can access objects on other cards as, for example, card_3.button_1.
+These global variables are available in all of your event code. There
+are also variables for each object on the current card, and each card in
+the stack. You can access objects on other cards as, for example,
+card_3.button_1.
 
 | Variable | Type     | Description                                                                                                                                     |
 |:---------|:---------|:------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -253,7 +255,7 @@ methods as, for example, objectName.size or objectName.Focus()
 | rotation | *float*      | This is the angle in degrees clockwise to rotate this object. 0 is upright. Note that not all objects can be rotated. Card and stack objects can not rotate, and text fields, web views, and buttons can't rotate either.                                                                                                               |
 | size     | *size*       | The **size** property is a size value that describes how big this object is on screen. The first number, **width**, is how wide the object is, and the second number, **height**, is how tall.                                                                                                                                          |
 | speed    | *point*      | This is a point value corresponding to the current speed of the object, in pixels/second in both the **x** and **y** directions.                                                                                                                                                                                                        |
-| type     | *string*     | Every object has a **type** property. It will be one of 'button', 'textfield', 'textlabel', 'image', 'line', 'oval', 'rect, 'roundrect', 'stack', 'card', 'group'.                                                                                                                                                                      |
+| type     | *string*     | Every object has a **type** property. It will be one of 'button', 'textfield', 'textlabel', 'webview', 'image', 'line', 'oval', 'rect, 'roundrect', 'poly', 'stack', 'card', 'group'. Your code can get this value, but not set it.                                                                                                     |
 | visible  | *bool*       | **True** if this object is **visible**, or **False** if it is hidden. If this object is in a group that has been hidden, this object's **visible** property will be **False** as well.                                                                                                                                                  |
 
   
@@ -656,9 +658,9 @@ object of this card as card.objectName.
 
 | Property  | Type     | Description                                                                                                                                                             |
 |:----------|:---------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| bgColor   | *string* | The color used for the background of this card. This can be a color word like white, or an HTML color like #EEEEEE for a light grey.                                    |
 | canResize | *bool*   | If **canResize** is **True**, the user can resize the stack window while running it. If it's **False**, the user can't resize the window while the stack runs.          |
 | canSave   | *bool*   | If **canSave** is **True**, the user can save the stack while running it. If it's **False**, the user can't save, so the stack will always start out in the same state. |
+| fillColor | *string* | The fillColor is used to fill in the background of this card. This can be a color word like white, or an HTML color like #EEEEEE for a light grey.                      |
 | number    | *int*    | This is the card number of this card. The first card is **number** 1. You can read this value, but not set it.                                                          |
 
   
@@ -766,13 +768,13 @@ object of this card as card.objectName.
 <td style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">Adds a new Text Label to the card, and returns the new object.</td>
 </tr>
 <tr class="odd">
-<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">AnimateBgColor(duration, endColor, onFinished)</th>
+<th style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">AnimateFillColor(duration, endColor, onFinished)</th>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><strong>duration</strong>:<em>float</em> - time in seconds for the animation to run<br />
-<strong>endColor</strong>:<em>string</em> - the final backgroundColor at the end of the animation<br />
+<strong>endColor</strong>:<em>string</em> - the final fillColor at the end of the animation<br />
 <strong>onFinished</strong>:<em>function</em> - an optional function to run when the animation finishes.<br />
 </td>
 <td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Visually animates this card's <strong>backgroundColor</strong> to <strong>endColor</strong>, over <strong>duration</strong> seconds. When the animation completes, runs the <strong>onFinished</strong> function, if one was passed in.</td>
+<td style="text-align: left;" data-valign="top" data-bgcolor="#CCCCCC">Visually animates this card's <strong>fillColor</strong> to <strong>endColor</strong>, over <strong>duration</strong> seconds. When the animation completes, runs the <strong>onFinished</strong> function, if one was passed in.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top" data-bgcolor="#D0DFEE">StopAllAnimating(propertyName)</th>
@@ -867,10 +869,10 @@ objectName.Focus()
 
 ### Properties
 
-| Property | Type     | Description                                                                                                                                                                                  |
-|:---------|:---------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| border   | *bool*   | By default buttons show a rectangular or rounded **border**, depending on your computer's operating system. But you can disable this border, so the button is clear, just showing its title. |
-| title    | *string* | The **title** property is the visible text on the button.                                                                                                                                    |
+| Property  | Type     | Description                                                                                                                                                                              |
+|:----------|:---------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| hasBorder | *bool*   | By default buttons show a rectangular or rounded border, depending on your computer's operating system. But you can disable this border, so the button is clear, just showing its title. |
+| title     | *string* | The **title** property is the visible text on the button.                                                                                                                                |
 
   
   
@@ -916,10 +918,10 @@ objectName.Focus()
 | Property     | Type                                   | Description                                                                                                                                                                                                                                                                                                      |
 |:-------------|:---------------------------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | alignment    | *\[Left, Center, Right\]*              | By default, text fields start aligned to the left, but you can change this property to make your text centered, or aligned to the right.                                                                                                                                                                         |
-| editable     | *bool*                                 | By default text fields can be edited by the user. But you can set this to **False** so that the text can not be edited.                                                                                                                                                                                          |
 | font         | *\[Default, Serif, Sans-Serif, Mono\]* | The **font** used for the text in this field.                                                                                                                                                                                                                                                                    |
 | fontSize     | *int*                                  | The point size for the font used for the text in this field.                                                                                                                                                                                                                                                     |
-| multiline    | *bool*                                 | By default, text fields hold only one line of text. But you can set the **multiline** property to **True** to let them hold multiple lines of text.                                                                                                                                                              |
+| isEditable   | *bool*                                 | By default text fields can be edited by the user. But you can set this to **False** so that the text can not be edited.                                                                                                                                                                                          |
+| isMultiline  | *bool*                                 | By default, text fields hold only one line of text. But you can set the **isMultiline** property to **True** to let them hold multiple lines of text.                                                                                                                                                            |
 | selectedText | *string*                               | A text field's **selectedText** value is the string that is currently selected within the field's text. For example, if the text is 'Hello', and the 'He' is selected, then the **selectedText** value would be 'He'.                                                                                            |
 | selection    | *list*                                 | A text field's **selection** value is a list of 2 numbers. The first is the start position of the selection within the field's text, and the second is the position of the end of the selection. For example, if the text is 'Hello', and the 'He' is selected, then the value of **selection** would be (0, 2). |
 | text         | *string*                               | The **text** property holds the contents of this field as a string.                                                                                                                                                                                                                                              |
@@ -1004,14 +1006,14 @@ objectName.Focus()
 
 ### Properties
 
-| Property   | Type                                   | Description                                                                                                                                              |
-|:-----------|:---------------------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------|
-| alignment  | *\[Left, Center, Right\]*              | By default text fields start aligned to the left, but you can change this property to make your text centered, or aligned to the right.                  |
-| autoShrink | *bool*                                 | When the **autoShrink** property is True, the **fontSize** of the text in this label will shrink if needed, to fit into the label object's current size. |
-| font       | *\[Default, Serif, Sans-Serif, Mono\]* | The **font** used for the text in this label.                                                                                                            |
-| fontSize   | *int*                                  | The point size for the font used for the text in this label.                                                                                             |
-| text       | *string*                               | The **text** property is the text contents of this label.                                                                                                |
-| textColor  | *string*                               | The color used for the text in this label. This can be a color word like red, or an HTML color like #333333 for dark gray.                               |
+| Property      | Type                                   | Description                                                                                                                                                 |
+|:--------------|:---------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| alignment     | *\[Left, Center, Right\]*              | By default text fields start aligned to the left, but you can change this property to make your text centered, or aligned to the right.                     |
+| canAutoShrink | *bool*                                 | When the **canAutoShrink** property is True, the **fontSize** of the text in this label will shrink if needed, to fit into the label object's current size. |
+| font          | *\[Default, Serif, Sans-Serif, Mono\]* | The **font** used for the text in this label.                                                                                                               |
+| fontSize      | *int*                                  | The point size for the font used for the text in this label.                                                                                                |
+| text          | *string*                               | The **text** property is the text contents of this label.                                                                                                   |
+| textColor     | *string*                               | The color used for the text in this label. This can be a color word like red, or an HTML color like #333333 for dark gray.                                  |
 
   
   
@@ -1079,11 +1081,11 @@ objectName.Focus()
 
 | Property     | Type     | Description                                                                                                                                                                                                                                                                                                                               |
 |:-------------|:---------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| HTML         | *string* | This is the current HTML content of the webview.                                                                                                                                                                                                                                                                                          |
+| URL          | *string* | This is the current URL being shown by the Web View. Set this property to go to a web page.                                                                                                                                                                                                                                               |
 | allowedHosts | *list*   | If the **allowedHosts** list is empty, then this WebView will be allowed to load any URL. If this list contains hostnames like 'google.com', then the WebView will only be allowed to load URLs from these web hosts, and attempts to load other URLs, either by setting the **url** property directly, or by clicking a link, will fail. |
-| canGoBack    | *bool*   | This is True if the webview has pages in its history to go back to, otherwise it is False.                                                                                                                                                                                                                                                |
-| canGoForward | *bool*   | This is True if the webview has gone back, and has history pages available to go forward to, otherwise it is False.                                                                                                                                                                                                                       |
-| html         | *string* | This is the current HTML content of the webview.                                                                                                                                                                                                                                                                                          |
-| url          | *string* | This is the current url being shown by the Web View. Set this property to go to a web page.                                                                                                                                                                                                                                               |
+| canGoBack    | *bool*   | This is True if the webview has pages in its history to go back to, otherwise it is False. This value can be read but not set.                                                                                                                                                                                                            |
+| canGoForward | *bool*   | This is True if the webview has gone back, and has history pages available to go forward to, otherwise it is False. This value can be read but not set.                                                                                                                                                                                   |
 
   
   
@@ -1168,10 +1170,10 @@ objectName.Focus()
 
 ## Image
 
-Image objects show an image from an image file, and can be rotated. The
-below properties, methods, and events, in addition to those in the All
-Objects section, apply to image objects. Access an object's properties
-or methods as, for example, objectName.size or objectName.Focus()
+Image objects show an image from an image file. The below properties,
+methods, and events, in addition to those in the All Objects section,
+apply to image objects. Access an object's properties or methods as, for
+example, objectName.size or objectName.Focus()
 
   
   
@@ -1286,12 +1288,12 @@ No additional events for this object type.
 
 <span id="#shape"></span>
 
-## Shape - Oval and Rectangle
+## Shape - Oval, Rectangle, and Polygon
 
-Oval and rectangle shapes have a penColor and penThickness like Line and
-Pen objects, but also have a fillColor. The below properties, methods,
-and events, in addition to those in the All Objects section, apply to
-these shape objects.
+Oval rectangle, and polygon shapes have a penColor and penThickness like
+Line and Pen objects, but also have a fillColor. The below properties,
+methods, and events, in addition to those in the All Objects section,
+apply to these shape objects.
 
   
   
@@ -1480,14 +1482,15 @@ No additional events for this object type.
 ## Group
 
 A group object is created when you group other objects together. It can
-then be moved and resized like other objects, and can contain code to
-handle the all-objects events, but beware that ungrouping a group
-destroys any code in the group object itself. (But all code in the
+then be moved, resized, and rotated like other objects, and can contain
+code to handle the all-objects events, but beware that ungrouping a
+group destroys any code in the group object itself. (But all code in the
 objects inside the group remains intact.) Group objects don't have their
-own specific properties, methods, or events, but respond to everything
-in the All Objects section. Access an object's properties or methods as,
-for example, objectName.size or objectName.Focus(). You can also access
-a child object of this group as groupName.objectName
+own specific properties or events, but respond to the following methods,
+along with everything in the All Objects section. Access an object's
+properties or methods as, for example, objectName.size or
+objectName.Focus(). You can also access a child object of this group as
+groupName.objectName
 
   
   
