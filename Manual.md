@@ -144,8 +144,8 @@ global variables and functions that are always available. You can always
 access a special variable called self, which refers to the object who's
 event is being run. (So in a button's OnClick() code, self refers to
 that button object. In a card's OnShowCard() code, self will refer to
-that card object.) There is also a variable for each object's name, and
-each card's name. So if your button is called yes_button, you could
+that card object.) There is also a variable for each object's name on
+the current card. So if your button is called yes_button, you could
 write yes_button.SetTitle("Done") to change your button's title to Done.
 See the CardStock Reference for a list of all variables that are
 automatically provided to your code. You can of course also create your
@@ -273,19 +273,19 @@ self.speed.y -= 30 into the object's OnPeriodic() event.
 ## Web Views
 
 CardStock also allows you to embed web pages into your stacks, using Web
-View objects. You can set the url property of a Web View, and it will
-load the web page at that url. Or you can set the html property of a Web
-View, and it will display that html. You can restrict a Web View to only
+View objects. You can set the URL property of a Web View, and it will
+load the web page at that URL. Or you can set the HTML property of a Web
+View, and it will display that HTML. You can restrict a Web View to only
 allow loading pages from a specific set of hosts, by setting its
 allowedHosts property. For example, if you only want to allow loading
-pages from my-fun-game.com, then you can set webview_1.url to
+pages from my-fun-game.com, then you can set webview_1.URL to
 https://my-fun-game.com/starting-page.html, and set
 webview_1.allowedHosts to \['my-fun-game.com'\]. This way it will not
 allow users to navigate off of the my-fun-game.com site.
 
-When a page loads, either because you set the Web View's url, or because
+When a page loads, either because you set the Web View's URL, or because
 the user clicked a link to navigate to another page, your Web View will
-run the event OnDoneLoading(url, didLoad) with the url as a string, and
+run the event OnDoneLoading(URL, didLoad) with the URL as a string, and
 didLoad as True if the page loaded successfully, and False if the page
 was unable to load.
 
@@ -294,11 +294,11 @@ into a Web View by calling webview_1.RunJavaScript(jscode), and if your
 JavaScript code returns a value, it will be returned by the
 RunJavaScript() call. If you want the web page inside your Web View to
 be able to affect the rest of your CardStock stack, you can set up your
-web page to try to load a url using the cardstock: scheme, and this will
-show up in your Web View's OnDoneLoading() event. For example, if your
-html includes a link to 'cardstock:test', then when that link is
-clicked, your Web View's OnDoneLoading() will be called with
-url='cardstock:test' and didLoad=False.
+web page to try to load a URL using the cardstock: scheme, and this will
+show up in your Web View's OnCardStockLink() event. For example, if your
+HTML includes a link to 'cardstock:test', then when that link is
+clicked, your Web View's OnCardStockLink(message) will be called with
+message='test'.
 
   
   
@@ -322,9 +322,9 @@ on an error in this list will take you to the offending line in the code
 editor for that event.
 
 If you want to look at all of your code at once, instead of only at one
-object's code at a time, you can open the All Code window
-from the Help menu. Clicking a line in the All Code editor will take you
-to that line of that object's event code in the code editor.
+object's code at a time, you can open the All Code window from the Help
+menu. Clicking a line in the All Code editor will take you to that line
+of that object's event code in the code editor.
 
 Note that CardStock has a full Find and Replace system, that lets you
 find, and optionally replace, strings in your code and properties
