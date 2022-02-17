@@ -141,119 +141,119 @@ run with this <strong>message</strong>.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Distance(pointA, pointB)</th>
+data-bgcolor="#CCCCCC">Color(r, g, b)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><strong>pointA</strong>:<em>point</em> - One
+data-bgcolor="#CCCCCC"><strong>r</strong>:<em>float</em> - The red
+component of the color as a number from 0.0 to 1.0.<br />
+<strong>g</strong>:<em>float</em> - The green component of the color as
+a number from 0.0 to 1.0.<br />
+<strong>b</strong>:<em>float</em> - The blue component of the color as a
+number from 0.0 to 1.0.<br />
+</td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><em>string</em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">Returns an HTML color string of the form
+'#rrggbb'. For example <strong>Color(1, 0, 0)</strong> returns '#FF0000'
+which is bright red.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">Distance(pointA, pointB)</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"><strong>pointA</strong>:<em>point</em> - One
 location on the card.<br />
 <strong>pointB</strong>:<em>point</em> - Another location on the
 card.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><em>float</em></td>
+data-bgcolor="#D0DFEE"><em>float</em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Return the distance between
+data-bgcolor="#D0DFEE">Return the distance between
 <strong>pointA</strong> and <strong>pointB</strong>.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">GetMousePos()</th>
+data-bgcolor="#CCCCCC">GetMousePos()</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"></td>
+data-bgcolor="#CCCCCC"></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em>point</em></td>
+data-bgcolor="#CCCCCC"><em>point</em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Returns the current position of the mouse,
+data-bgcolor="#CCCCCC">Returns the current position of the mouse,
 whether or not it is inside of the stack window. This point's x and y
 values can be negative, if the mouse is to the left or below the bottom
 left corner of the stack window.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">GotoCard(card)</th>
+data-bgcolor="#D0DFEE">GotoCard(card)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><strong>card</strong>:<em>(object, string, or
+data-bgcolor="#D0DFEE"><strong>card</strong>:<em>(object, string, or
 int)</em> - A card object, a card name, or the number of a card to go
 to.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><em></em></td>
+data-bgcolor="#D0DFEE"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Goes to the card passed in as
+data-bgcolor="#D0DFEE">Goes to the card passed in as
 <strong>card</strong>, the card with the name passed in as
 <strong>card</strong>, or the card number passed in as
 <strong>card</strong>. This sends the OnHideCard event for the current
 card, and then the OnShowCard event for the new card, or does nothing if
 there is no card with that name or number.</td>
 </tr>
-<tr class="even">
-<th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">GotoNextCard()</th>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Goes to the next card in the stack. If we're
-already on the last card, then loop back to the first card. This sends
-the OnHideCard event for the current card, and then the OnShowCard event
-for the new card.</td>
-</tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">GotoPreviousCard()</th>
+data-bgcolor="#CCCCCC">GotoNextCard()</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"></td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Goes to the previous card in the stack. If we're
-already on the first card, then loop back to the last card. This sends
+data-bgcolor="#CCCCCC">Goes to the next card in the stack. If we're
+already on the last card, then loop back to the first card. This sends
 the OnHideCard event for the current card, and then the OnShowCard event
 for the new card.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">IsKeyPressed(keyName)</th>
+data-bgcolor="#D0DFEE">GotoPreviousCard()</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><strong>keyName</strong>:<em>string</em> - The
-name of the key to check.<br />
-</td>
+data-bgcolor="#D0DFEE"></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em>bool</em></td>
+data-bgcolor="#D0DFEE"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Returns <strong>True</strong> if the named
-keyboard key is currently pressed down, otherwise returns
-<strong>False</strong>.</td>
+data-bgcolor="#D0DFEE">Goes to the previous card in the stack. If we're
+already on the first card, then loop back to the last card. This sends
+the OnHideCard event for the current card, and then the OnShowCard event
+for the new card.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">IsMouseDown()</th>
+data-bgcolor="#CCCCCC">IsKeyPressed(keyName)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"></td>
+data-bgcolor="#CCCCCC"><strong>keyName</strong>:<em>string</em> - The
+name of the key to check.<br />
+</td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><em>bool</em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Returns <strong>True</strong> if the left mouse
-button is currently pressed down, otherwise returns
+data-bgcolor="#CCCCCC">Returns <strong>True</strong> if the named
+keyboard key is currently pressed down, otherwise returns
 <strong>False</strong>.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">MakeColor(r, g, b)</th>
+data-bgcolor="#D0DFEE">IsMouseDown()</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><strong>r</strong>:<em>float</em> - The red
-component of the color as a number from 0 to 1.<br />
-<strong>g</strong>:<em>float</em> - The green component of the color as
-a number from 0 to 1.<br />
-<strong>b</strong>:<em>float</em> - The blue component of the color as a
-number from 0 to 1.<br />
-</td>
+data-bgcolor="#D0DFEE"></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em>string</em></td>
+data-bgcolor="#D0DFEE"><em>bool</em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Returns an HTML color string of the form
-'#rrggbb'. For example <strong>MakeColor(1, 0, 0)</strong> returns
-'#FF0000' which is bright red.</td>
+data-bgcolor="#D0DFEE">Returns <strong>True</strong> if the left mouse
+button is currently pressed down, otherwise returns
+<strong>False</strong>.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
@@ -283,20 +283,34 @@ location <strong>file</strong>.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Quit()</th>
+data-bgcolor="#CCCCCC">Point(x, y)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"></td>
+data-bgcolor="#CCCCCC"><strong>x</strong>:<em>float</em> - The x
+(horizontal) part of this point.<br />
+<strong>y</strong>:<em>float</em> - The y (vertical) part of this
+point.<br />
+</td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><em></em></td>
+data-bgcolor="#CCCCCC"><em>point</em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Stops running the stack, closes the stack window,
-and exits the stack viewer program.</td>
+data-bgcolor="#CCCCCC">Returns a point object.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">RunAfterDelay(duration, func, *args)</th>
+data-bgcolor="#D0DFEE">Quit()</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><strong>duration</strong>:<em>float</em> - Number
+data-bgcolor="#D0DFEE"></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"><em></em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">Stops running the stack, closes the stack window,
+and exits the stack viewer program.</td>
+</tr>
+<tr class="odd">
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">RunAfterDelay(duration, func, *args)</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><strong>duration</strong>:<em>float</em> - Number
 of seconds to delay.<br />
 <strong>func</strong>:<em>function</em> - A function to call after the
 delay.<br />
@@ -304,19 +318,19 @@ delay.<br />
 argumentss to pass into <strong>func</strong>.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em></em></td>
+data-bgcolor="#CCCCCC"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">This function lets your program continue running
+data-bgcolor="#CCCCCC">This function lets your program continue running
 while a timer waits for <strong>duration</strong> seconds, and then runs
 the functions <strong>func</strong>, passing it any additional
 argumentss you add after <strong>func</strong>. Movements, animations,
 and user interaction will all continue during this time.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">RunStack(filename, cardNumber, setupValue)</th>
+data-bgcolor="#D0DFEE">RunStack(filename, cardNumber, setupValue)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><strong>filename</strong>:<em>string</em> - The
+data-bgcolor="#D0DFEE"><strong>filename</strong>:<em>string</em> - The
 path to a stack file to run<br />
 <strong>cardNumber</strong>:<em>int</em> - An optional card number of
 the new stack to start on. This defaults to card number 1, the first
@@ -325,9 +339,9 @@ card.<br />
 into the new stack.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><em>any</em></td>
+data-bgcolor="#D0DFEE"><em>any</em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Opens the stack at the path given by the
+data-bgcolor="#D0DFEE">Opens the stack at the path given by the
 <strong>filename</strong> argument, and optionally starts on the card
 number specified by the <strong>cardNumber</strong> argument. If you
 include a <strong>setupValue</strong> argument, this will be passed into
@@ -337,6 +351,20 @@ call waits until the new stack exits by calling
 <strong>stack.Return(returnVal)</strong>, and then this
 <strong>RunStack()</strong> call returns that returnVal value, or None
 if no returnValue was given.</td>
+</tr>
+<tr class="odd">
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">Size(width, height)</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><strong>width</strong>:<em>int</em> - The width
+(horizontal) part of this size.<br />
+<strong>height</strong>:<em>int</em> - The height (vertical) part of
+this size.<br />
+</td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><em>size</em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">Returns a size object.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
@@ -398,20 +426,20 @@ methods as, for example, objectName.size or objectName.Focus()
 
 ### Properties
 
-| Property | Type         | Description                                                                                                                                                                                                                                                                                                                             |
-|:---------|:-------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| center   | *point*      | The **center** property is a point value that describes where on the card this object's center point is. The first number, **x**, is how many pixels the object's center is from the left edge of the card. The second number, **y**, is how far up from the bottom. This value is not stored, but computed based on position and size. |
-| children | *list*       | **children** is the list of objects that this object contains. A stack has children that are cards. A card and a group can both have children objects. Other objects have no children.                                                                                                                                                  |
-| data     | *dictionary* | Every object has a **data** property. It is a dictionary that allows you to persistently store arbitrary data in any object within a stack that has **canSave** set to True.                                                                                                                                                            |
-| hasFocus | *bool*       | **True** if this object is focused (if it is selected for typing into), otherwise **False**. This value is not settable, but you can call the method Focus() to try to focus this object.                                                                                                                                               |
-| name     | *string*     | Every object has a **name** property. These are forced to be unique within each card, since these become the names of your object variables that you access from your code. From your code, you can get an object's name, but you can not set it.                                                                                       |
-| parent   | *object*     | **parent** is the object that contains this object. For most objects, it is the card, unless this object has been grouped, in which case its **parent** is the group object A card's **parent** is the stack. The stack has no **parent**, so stack.parent is **None**.                                                                 |
-| position | *point*      | The **position** property is a point value that describes where on the card this object's bottom-left corner is'. The first number, **x**, is how many pixels the object is from the left edge of the card. The second number, **y**, is how far up from the bottom.                                                                    |
-| rotation | *float*      | This is the angle in degrees clockwise to rotate this object. 0 is upright. Note that not all objects can be rotated. Card and stack objects can not rotate, and text fields, web views, and buttons can't rotate either.                                                                                                               |
-| size     | *size*       | The **size** property is a size value that describes how big this object is on screen. The first number, **width**, is how wide the object is, and the second number, **height**, is how tall.                                                                                                                                          |
-| speed    | *point*      | This is a point value corresponding to the current speed of the object, in pixels/second in both the **x** and **y** directions.                                                                                                                                                                                                        |
-| type     | *string*     | Every object has a **type** property. It will be one of 'button', 'textfield', 'textlabel', 'webview', 'image', 'line', 'oval', 'rect, 'roundrect', 'poly', 'stack', 'card', 'group'. Your code can get this value, but not set it.                                                                                                     |
-| visible  | *bool*       | **True** if this object is **visible**, or **False** if it is hidden. If this object is in a group that has been hidden, this object's **visible** property will be **False** as well.                                                                                                                                                  |
+| Property  | Type         | Description                                                                                                                                                                                                                                                                                                                             |
+|:----------|:-------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| center    | *point*      | The **center** property is a point value that describes where on the card this object's center point is. The first number, **x**, is how many pixels the object's center is from the left edge of the card. The second number, **y**, is how far up from the bottom. This value is not stored, but computed based on position and size. |
+| children  | *list*       | **children** is the list of objects that this object contains. A stack has children that are cards. A card and a group can both have children objects. Other objects have no children.                                                                                                                                                  |
+| data      | *dictionary* | Every object has a **data** property. It is a dictionary that allows you to persistently store arbitrary data in any object within a stack that has **canSave** set to True.                                                                                                                                                            |
+| hasFocus  | *bool*       | **True** if this object is focused (if it is selected for typing into), otherwise **False**. This value is not settable, but you can call the method Focus() to try to focus this object.                                                                                                                                               |
+| isVisible | *bool*       | **True** if this object **isVisible**, or **False** if it is hidden. If this object is in a group that has been hidden, this object's **isVisible** property will be **False** as well.                                                                                                                                                 |
+| name      | *string*     | Every object has a **name** property. These are forced to be unique within each card, since these become the names of your object variables that you access from your code. From your code, you can get an object's name, but you can not set it.                                                                                       |
+| parent    | *object*     | **parent** is the object that contains this object. For most objects, it is the card, unless this object has been grouped, in which case its **parent** is the group object A card's **parent** is the stack. The stack has no **parent**, so stack.parent is **None**.                                                                 |
+| position  | *point*      | The **position** property is a point value that describes where on the card this object's bottom-left corner is'. The first number, **x**, is how many pixels the object is from the left edge of the card. The second number, **y**, is how far up from the bottom.                                                                    |
+| rotation  | *float*      | This is the angle in degrees clockwise to rotate this object. 0 is upright. Note that not all objects can be rotated. Card and stack objects can not rotate, and text fields, web views, and buttons can't rotate either.                                                                                                               |
+| size      | *size*       | The **size** property is a size value that describes how big this object is on screen. The first number, **width**, is how wide the object is, and the second number, **height**, is how tall.                                                                                                                                          |
+| speed     | *point*      | This is a point value corresponding to the current speed of the object, in pixels/second in both the **x** and **y** directions.                                                                                                                                                                                                        |
+| type      | *string*     | Every object has a **type** property. It will be one of 'button', 'textfield', 'textlabel', 'webview', 'image', 'line', 'oval', 'rect, 'roundrect', 'poly', 'stack', 'card', 'group'. Your code can get this value, but not set it.                                                                                                     |
 
   
   
