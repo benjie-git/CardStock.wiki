@@ -654,16 +654,16 @@ TextField.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">GetEventHandler(eventName)</th>
+data-bgcolor="#CCCCCC">GetEventCode(eventName)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><strong>eventName</strong>:<em>string</em> - The
-name of the event handler to look up.<br />
+name of the event to look up.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><em>string</em></td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">Returns a string containing this object's event
-handling code for the given <strong>eventName</strong></td>
+code for the given <strong>eventName</strong></td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
@@ -816,17 +816,17 @@ object bounces, its OnBounce() event will run.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">SetEventHandler(eventName, code)</th>
+data-bgcolor="#CCCCCC">SetEventCode(eventName, code)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><strong>eventName</strong>:<em>string</em> - The
-name of the event handler to set.<br />
+name of the event to set.<br />
 <strong>code</strong>:<em>string</em> - The code to run on this
 event.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Sets this object's event handling code for the
+data-bgcolor="#CCCCCC">Sets this object's event code for the
 given <strong>eventName</strong> to<strong>code</strong>.</td>
 </tr>
 <tr class="even">
