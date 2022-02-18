@@ -510,13 +510,14 @@ the <strong>onFinished</strong> function, if one was passed in.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">AnimateRotation(duration, endRotation,
+data-bgcolor="#CCCCCC">AnimateRotation(duration, endRotation, forceDirection,
 onFinished, *args)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><strong>duration</strong>:<em>float</em> - time
 in seconds to run the animation<br />
 <strong>endRotation</strong>:<em>int</em> - the final rotation angle in
 degrees clockwise at the end of the animation<br />
+<strong>forceDirection</strong>:<em>int </em> - an optional hint to tell CardStock which direction you want the object to rotate.  A positive value forces clockwise rotation, and a negative value forces counter-clockwise.<br />
 <strong>onFinished</strong>:<em>function</em> - an optional function to
 run when the animation finishes.<br />
 <strong>*args</strong>:<em>any</em> - 0 or more arguments and/or keyword
