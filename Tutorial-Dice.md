@@ -1,4 +1,4 @@
-# CardStock v0.98 Tutorial - Dice
+# CardStock v0.99 Tutorial - Dice
 
 Here is an example of what it takes to build a simple, but 
 complete stack.  Today's project is a dice roller.  
@@ -95,14 +95,14 @@ event, and if the pressed key was the space bar, we'll tell the roll button to
 click itself.  To do this, first click on the card background to select the card 
 object, and then click on the "+ Add Event" button in the code editor.
 
-![Dice](https://github.com/benjie-git/CardStock/wiki/images/dice_14.png?raw=true)
+![Dice](https://github.com/benjie-git/CardStock/wiki/images/dice_12.png?raw=true)
 
 Choose OnKeyDown(keyName), to add the event.  Then add the code:
 
     if keyName == "Space":
        roll.Click()
 
-![Dice](https://github.com/benjie-git/CardStock/wiki/images/dice_15.png?raw=true)
+![Dice](https://github.com/benjie-git/CardStock/wiki/images/dice_13.png?raw=true)
 
 Now we can click the Run Stack button in the toolbar to try out our dice stack!
 
