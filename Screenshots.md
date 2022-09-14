@@ -1,4 +1,4 @@
-# CardStock v0.98 - Example Screenshots
+# CardStock v0.99.1 - Example Screenshots
 
 **CardStock** comes with a bunch of example stacks that each show off various **CardStock** features.  Here are 
 screenshots of a few of them, running on MacOS, Windows 10, and Linux.

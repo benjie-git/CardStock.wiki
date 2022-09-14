@@ -1,4 +1,4 @@
-# CardStock v0.99 Tutorial - Dice
+# CardStock v0.99.1 Tutorial - Dice
 
 Here is an example of what it takes to build a simple, but 
 complete stack.  Today's project is a dice roller.  
@@ -16,7 +16,7 @@ from the File menu.
 We'll drag the little blue resize square in the bottom right 
 of the card to make the stack small and cute, and then choose a 
 nice background color by clicking the white rectangle at the far 
-end of the bgColor row in the property editor.
+end of the fill_color row in the property editor.
 
 ![Dice](https://github.com/benjie-git/CardStock/wiki/images/dice_2.png?raw=true)
 
@@ -38,7 +38,7 @@ die.
 ![Dice](https://github.com/benjie-git/CardStock/wiki/images/dice_5.png?raw=true)
 
 
-And set its fontSize to 30, and its text to be empty.
+And set its font_size to 30, and its text to be empty.
 
 ![Dice](https://github.com/benjie-git/CardStock/wiki/images/dice_6.png?raw=true)
 
@@ -60,7 +60,7 @@ and empty its text as well.
 Now we just need to add a tiny bit of code to get this all working.  First off,
 since we want to generate random numbers, we'll make use of the python random
 module's randint() function.  To get access to that, we'll need to import it.
-So click on the card's background, and then click in the OnSetup() event in the
+So click on the card's background, and then click in the os_setup() event in the
 code editor, and add the line: 
 
     from random import randint
@@ -69,7 +69,7 @@ code editor, and add the line:
 
 
 Now we want to make the Roll button actually roll our dice when we click it!
-So we'll select the roll button, and click in the OnClick() event in the code editor.
+So we'll select the roll button, and click in the on_click() event in the code editor.
 We want to choose two random numbers, from 1-6 -- one for each die.  And we want 
 to set the labels on the dice to show the new numbers.  We can do that with 
 the following code:
@@ -90,17 +90,17 @@ We're also going to set the totalLabel's new text value like this:
 ![Dice](https://github.com/benjie-git/CardStock/wiki/images/dice_11.png?raw=true)
 
 Finally, we're going to make our dice stack slightly easier to use, by letting users
-press the space bar to roll the dice.  To do that, we'll add the card's OnKeyDown()
+press the space bar to roll the dice.  To do that, we'll add the card's on_key_press()
 event, and if the pressed key was the space bar, we'll tell the roll button to 
 click itself.  To do this, first click on the card background to select the card 
 object, and then click on the "+ Add Event" button in the code editor.
 
 ![Dice](https://github.com/benjie-git/CardStock/wiki/images/dice_12.png?raw=true)
 
-Choose OnKeyDown(keyName), to add the event.  Then add the code:
+Choose on_key_press(key_name), to add the event.  Then add the code:
 
-    if keyName == "Space":
-       roll.Click()
+    if key_name == "Space":
+       roll.click()
 
 ![Dice](https://github.com/benjie-git/CardStock/wiki/images/dice_13.png?raw=true)
 
