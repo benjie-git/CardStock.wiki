@@ -15,7 +15,9 @@ screenshots of a few of them, running on MacOS, Windows 10, and Linux.
 
 ![Hanoi](https://github.com/benjie-git/CardStock/wiki/images/hanoi.png?raw=true)
 
-![Logo](https://github.com/benjie-git/CardStock/wiki/images/logo-windows.png?raw=true)
+![Logo Windows](https://github.com/benjie-git/CardStock/wiki/images/logo-win.png?raw=true)
+
+![Logo Linux](https://github.com/benjie-git/CardStock/wiki/images/logo-win.png?raw=true)
 
 ![Pong Mac](https://github.com/benjie-git/CardStock/wiki/images/pong.png?raw=true)
 
