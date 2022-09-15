@@ -60,7 +60,7 @@ and empty its text as well.
 Now we just need to add a tiny bit of code to get this all working.  First off,
 since we want to generate random numbers, we'll make use of the python random
 module's randint() function.  To get access to that, we'll need to import it.
-So click on the card's background, and then click in the os_setup() event in the
+So click on the card's background, and then click in the on_setup() event in the
 code editor, and add the line: 
 
     from random import randint
@@ -97,7 +97,7 @@ object, and then click on the "+ Add Event" button in the code editor.
 
 ![Dice](https://github.com/benjie-git/CardStock/wiki/images/dice_12.png?raw=true)
 
-Choose on_key_press(key_name), to add the event.  Then add the code:
+Choose on_key_press(), to add the event.  Then add the code:
 
     if key_name == "Space":
        roll.click()
