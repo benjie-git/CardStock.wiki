@@ -66,7 +66,7 @@ You can either:
 
 ### 2. Install using pip/pypi:
 1. Linux-only: apt install libasound2-dev libwebkit2gtk-4.0-dev  # or equivalent on non-debian/ubuntu distros
-2. pip install cardstock  # note that the dependency wxpython can take a very long time to build
+2. pip3 install cardstock  # note that the dependency wxpython can take a very long time to build
 3. run using the newly installed commands cardstock and cardstock_viewer
 
 ### 3. Or download the latest, pre-built CardStock application for Mac or Windows
