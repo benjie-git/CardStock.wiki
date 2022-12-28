@@ -1,4 +1,4 @@
-# CardStock v0.99.1 Manual
+# CardStock v0.99.2 Manual
 
 **CardStock** is a cross-platform tool for quickly and easily building
 and running graphical desktop applications. It provides a
@@ -283,13 +283,15 @@ by gravity is to give the object a speed, and then add a line like
 ## Web Views
 
 CardStock also allows you to embed web pages into your stacks, using Web
-View objects. You can set the URL property of a Web View, and it will
-load the web page at that URL. Or you can set the HTML property of a Web
-View, and it will display that HTML. You can restrict a Web View to only
-allow loading pages from a specific set of hosts, by setting its
-allowed_hosts property. For example, if you only want to allow loading
-pages from my-fun-game.com, then you can set webview_1.URL to
-https://my-fun-game.com/starting-page.html, and set
+View objects. But note that currently WebViews only work when your stack
+is run as a program on your computer, and not when uploaded and run
+through the cardstock.run site. You can set the URL property of a Web
+View, and it will load the web page at that URL. Or you can set the HTML
+property of a Web View, and it will display that HTML. You can restrict
+a Web View to only allow loading pages from a specific set of hosts, by
+setting its allowed_hosts property. For example, if you only want to
+allow loading pages from my-fun-game.com, then you can set webview_1.URL
+to https://my-fun-game.com/starting-page.html, and set
 webview_1.allowed_hosts to \['my-fun-game.com'\]. This way it will not
 allow users to navigate off of the my-fun-game.com site.
 
@@ -323,7 +325,8 @@ appear on the first text written out. You can also open the Console
 manually using the "Show/Hide Console" menu item. The Console window
 also allows you to enter python commands while your stack is running.
 You can interactively check variable values, and call functions to help
-debug your code.
+debug your code. You can also use the Console while in the Designer, and
+modify your stack using python commands.
 
 CardStock also offers a Variable inspector window while your stack is
 running. You can open it using the "Show/Hide Variables" menu item. This

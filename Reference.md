@@ -1,6 +1,6 @@
 <span id="#top"></span>
 
-# CardStock v0.99.1 Reference
+# CardStock v0.99.2 Reference
 
 Below is a full listing of the CardStock-specific variables, functions,
 objects, methods and events available to you in your CardStock code.
@@ -208,113 +208,141 @@ run with this <strong>message</strong>.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">distance(pointA, pointB)</th>
+data-bgcolor="#CCCCCC">clear_focus()</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><strong>pointA</strong>:<em>point</em> - One
+data-bgcolor="#CCCCCC"></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><em></em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">If any TextField has focus, unfocus it, so that
+any typing will no longer be entered there.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">distance(pointA, pointB)</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"><strong>pointA</strong>:<em>point</em> - One
 location on the card.<br />
 <strong>pointB</strong>:<em>point</em> - Another location on the
 card.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><em>float</em></td>
+data-bgcolor="#D0DFEE"><em>float</em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Return the distance between
+data-bgcolor="#D0DFEE">Return the distance between
 <strong>pointA</strong> and <strong>pointB</strong>.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">get_mouse_pos()</th>
+data-bgcolor="#CCCCCC">get_mouse_pos()</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"></td>
+data-bgcolor="#CCCCCC"></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em>point</em></td>
+data-bgcolor="#CCCCCC"><em>point</em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Returns the current position of the mouse,
+data-bgcolor="#CCCCCC">Returns the current position of the mouse,
 whether or not it is inside of the stack window. This point's x and y
 values can be negative, if the mouse is to the left or below the bottom
 left corner of the stack window.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">goto_card(card)</th>
+data-bgcolor="#D0DFEE">goto_card(card)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><strong>card</strong>:<em>(object, string, or
+data-bgcolor="#D0DFEE"><strong>card</strong>:<em>(object, string, or
 int)</em> - A card object, a card name, or the number of a card to go
 to.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><em></em></td>
+data-bgcolor="#D0DFEE"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Goes to the card passed in as
+data-bgcolor="#D0DFEE">Goes to the card passed in as
 <strong>card</strong>, the card with the name passed in as
 <strong>card</strong>, or the card number passed in as
 <strong>card</strong>. This sends the on_hide_card event for the current
 card, and then the on_show_card event for the new card, or does nothing
 if there is no card with that name or number.</td>
 </tr>
-<tr class="even">
-<th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">goto_next_card()</th>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Goes to the next card in the stack. If we're
-already on the last card, then loop back to the first card. This sends
-the on_hide_card event for the current card, and then the on_show_card
-event for the new card.</td>
-</tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">goto_previous_card()</th>
+data-bgcolor="#CCCCCC">goto_next_card()</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"></td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Goes to the previous card in the stack. If we're
-already on the first card, then loop back to the last card. This sends
+data-bgcolor="#CCCCCC">Goes to the next card in the stack. If we're
+already on the last card, then loop back to the first card. This sends
 the on_hide_card event for the current card, and then the on_show_card
 event for the new card.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">is_key_pressed(key_name)</th>
+data-bgcolor="#D0DFEE">goto_previous_card()</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><strong>key_name</strong>:<em>string</em> - The
-name of the key to check.<br />
-</td>
+data-bgcolor="#D0DFEE"></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em>bool</em></td>
+data-bgcolor="#D0DFEE"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Returns <strong>True</strong> if the named
-keyboard key is currently pressed down, otherwise returns
-<strong>False</strong>.</td>
+data-bgcolor="#D0DFEE">Goes to the previous card in the stack. If we're
+already on the first card, then loop back to the last card. This sends
+the on_hide_card event for the current card, and then the on_show_card
+event for the new card.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">is_mouse_pressed()</th>
+data-bgcolor="#CCCCCC">is_key_pressed(key_name)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"></td>
+data-bgcolor="#CCCCCC"><strong>key_name</strong>:<em>string</em> - The
+name of the key to check.<br />
+</td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><em>bool</em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Returns <strong>True</strong> if the main mouse
-button is currently pressed down, or the user is touching a touch
-screen, otherwise returns <strong>False</strong>.</td>
+data-bgcolor="#CCCCCC">Returns <strong>True</strong> if the named
+keyboard key is currently pressed down, otherwise returns
+<strong>False</strong>.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">is_using_touch_screen()</th>
+data-bgcolor="#D0DFEE">is_mouse_pressed()</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"></td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><em>bool</em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Returns <strong>True</strong> if the most recent
+data-bgcolor="#D0DFEE">Returns <strong>True</strong> if the main mouse
+button is currently pressed down, or the user is touching a touch
+screen, otherwise returns <strong>False</strong>.</td>
+</tr>
+<tr class="odd">
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">is_using_touch_screen()</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><em>bool</em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">Returns <strong>True</strong> if the most recent
 'mouse' event came from a touch screen, otherwise returns
 <strong>False</strong>.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">open_url(URL, in_place)</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"><strong>URL</strong>:<em>string</em> - This is
+the URL to open.<br />
+<strong>in_place</strong>:<em>bool</em> - Optional parameter: When
+running in-browser after uploading your stack, if this is set to True,
+the <strong>URL</strong> will open in the current tab, instead of
+opening a new tab. Defaults to False.<br />
+</td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"><em></em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">Opens the given <strong>URL</strong> in the
+default browser.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
@@ -467,7 +495,7 @@ methods as, for example, object_name.size or object_name.show()
 | is_visible | *bool*       | **True** if this object **is_visible**, or **False** if it is hidden. If this object is in a group that has been hidden, this object's **is_visible** property will be **False** as well.                                                                                                                                               |
 | name       | *string*     | Every object has a **name** property. These are forced to be unique within each card, since these become the names of your object variables that you access from your code. From your code, you can get an object's name, but you can not set it.                                                                                       |
 | parent     | *object*     | **parent** is the object that contains this object. For most objects, it is the card, unless this object has been grouped, in which case its **parent** is the group object A card's **parent** is the stack. The stack has no **parent**, so stack.parent is **None**.                                                                 |
-| position   | *point*      | The **position** property is a point value that describes where on the card this object's bottom-left corner is. The first number, **x**, is how many pixels the object is from the left edge of the card. The second number, **y**, is how far up from the bottom.                                                                   |
+| position   | *point*      | The **position** property is a point value that describes where on the card this object's bottom-left corner is. The first number, **x**, is how many pixels the object is from the left edge of the card. The second number, **y**, is how far up from the bottom.                                                                     |
 | rotation   | *float*      | This is the angle in degrees clockwise to rotate this object. 0 is upright. Note that not all objects can be rotated. Card and stack objects can not rotate, and text fields and web views can't rotate either.                                                                                                                         |
 | size       | *size*       | The **size** property is a size value that describes how big this object is on screen. The first number, **width**, is how wide the object is, and the second number, **height**, is how tall.                                                                                                                                          |
 | speed      | *point*      | This is a point value corresponding to the current speed of the object, in pixels/second in both the **x** and **y** directions.                                                                                                                                                                                                        |
@@ -543,13 +571,13 @@ the <strong>on_finished</strong> function, if one was passed in.</td>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">animate_rotation(duration, end_rotation,
-forceDirection, on_finished, *args)</th>
+force_direction, on_finished, *args)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><strong>duration</strong>:<em>float</em> - time
 in seconds to run the animation<br />
 <strong>end_rotation</strong>:<em>int</em> - the final rotation angle in
 degrees clockwise at the end of the animation<br />
-<strong>forceDirection</strong>:<em>int</em> - an optional hint to tell
+<strong>force_direction</strong>:<em>int</em> - an optional hint to tell
 CardStock which direction you want the object to rotate. A positive
 value forces clockwise rotation, and a negative value forces
 counter-clockwise.<br />
