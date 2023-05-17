@@ -1,6 +1,6 @@
 <span id="#top"></span>
 
-# CardStock v0.99.2 Reference
+# CardStock v0.99.3 Reference
 
 Below is a full listing of the CardStock-specific variables, functions,
 objects, methods and events available to you in your CardStock code.
@@ -704,7 +704,7 @@ changes cards, images, groups, and some shapes.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">get_event_code(eventName)</th>
+data-bgcolor="#D0DFEE">get_code_for_event(eventName)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><strong>eventName</strong>:<em>string</em> - The
 name of the event to look up.<br />
@@ -713,7 +713,9 @@ name of the event to look up.<br />
 data-bgcolor="#D0DFEE"><em>string</em></td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">Returns a string containing this object's event
-code for the given <strong>eventName</strong></td>
+code for the given <strong>eventName</strong>. For example,
+button_1.get_code_for_event('on_click') will return the code in the
+object named button_1 for the 'on_click' event.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
@@ -870,7 +872,7 @@ object bounces, its on_bounce() event will run.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">set_event_code(eventName, code)</th>
+data-bgcolor="#D0DFEE">set_code_for_event(eventName, code)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><strong>eventName</strong>:<em>string</em> - The
 name of the event to set.<br />
@@ -880,8 +882,10 @@ event.<br />
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Sets this object's event code for the given
-<strong>eventName</strong> to<strong>code</strong>.</td>
+data-bgcolor="#D0DFEE">Sets the <strong>code</strong> to be run when the
+event named <strong>eventName</strong> triggers for this object. For
+example, button_1.set_code_for_event('on_click', 'alert("Hello")') will
+set up button_1 to show an alert when clicked.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
@@ -1417,7 +1421,7 @@ the new object.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">add_text_tabel(name, ...)</th>
+data-bgcolor="#D0DFEE">add_text_label(name, ...)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><strong>name</strong>:<em>string</em> - an
 optional argument giving the name to use for this new Text Label object.
@@ -1623,11 +1627,11 @@ methods as, for example, object_name.size or object_name.show()
 
 ### Properties
 
-| Property    | Type                                      | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-|:------------|:------------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| is_selected | *bool*                                    | For Border and Borderless style buttons, this is always False. For Checkbox style buttons, this is True when the Checkbox is checked. For Radio buttons, this is True when this Radio button is the selected button in its group.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| style       | *\[Border, Borderless, Checkbox, Radio\]* | Buttons with style **Border** show a rectangular or rounded border, depending on your computer's operating system. This is the most commonly seen style of button. The **Borderless** style behaves the same, but is drawn without a border.You can also set style to be **Checkbox**, which allows users to alternately select and deselect this button, and it is drawn with a checkbox to show the selection state. You can set the style to **Radio**, which allows selecting only one button at a time from a group of Radio buttons, and is drawn with a round selection indicator. All **Radio** buttons with the same immediate parent (the Card, or a Group) are considered to be in the same Radio button group, and selecting any of these will automatically deselect all of the rest in the group. |
-| title       | *string*                                  | The **title** property is the visible text on the button.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Property    | Type                                      | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+|:------------|:------------------------------------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| is_selected | *bool*                                    | For Border and Borderless style buttons, this is always False. For Checkbox style buttons, this is True when the Checkbox is checked. For Radio buttons, this is True when this Radio button is the selected button in its group.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| style       | *\[Border, Borderless, Checkbox, Radio\]* | Buttons with style **Border** show a rounded rectangular border, depending on your computer's operating system. This is the most commonly seen style of button. The **Borderless** style behaves the same, but is drawn without a border.You can also set style to be **Checkbox**, which allows users to alternately select and deselect this button, and it is drawn with a checkbox to show the selection state. You can set the style to **Radio**, which allows selecting only one button at a time from a group of Radio buttons, and is drawn with a round selection indicator. All **Radio** buttons with the same immediate parent (the Card, or a Group) are considered to be in the same Radio button group, and selecting any of these will automatically deselect all of the rest in the group. |
+| title       | *string*                                  | The **title** property is the visible text on the button.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 
   
   
