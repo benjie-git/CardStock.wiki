@@ -1,11 +1,14 @@
 # Learning Python Basics in CardStock
 
 ## Basic types
-int: 5, 1000, -2
-float: 3.1415, 1000.0, 0.5
-string: "Hello", "CardStock", "100 is a number"
-list: [1,1,2,3,5], ["Bob", "Jane", "Gandalf"]
-object: oval_1, card, stack, label_1
+
+Every piece of data in python has a type.  It could be:
+- an int (integer / whole number) like 1, 124, or -7.
+- a float ("floating point" number with a decimal part) like 0.2, 1.5, 3.1415, etc.
+- a string (arbitrary text, contained in either single or double quotes) like "CardStock", 'This is some text', "I'm a double quoted string with a single quote (apostrophe) inside because a stray single quote inside of a single-quoted string confuses python!"
+- a list (a list of other pieces of python data) like [1, 2, 3], ["Anne", "Bob", "Clint", "Doug"], [28, "word", 1.5, [1, 2, 3]]
+- other types we'll get into later like a dictionary, function, bytes
+- or in CardStock, a CardStock object, like Button, Oval, TextLabel, etc.
 
 
 ## Convert types
