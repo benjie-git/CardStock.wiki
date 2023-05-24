@@ -4,7 +4,7 @@
 
 This doc is designed for two types of people.
 Please click on the link below that best describes you:
-* [I'm new to programming](#python-for-beginners)
+* [I'm new to programming](#lightening-Speed-Crash-Course-in-Python-for-Beginners)
 * [I'm a programmer who's new to Python](#python-for-programmers)
 
 ## Lightening-Speed Crash-Course in Python for Beginners
@@ -30,19 +30,19 @@ Every value (piece of data) in python has a type.  It could be:
 - a __string__ (arbitrary text, contained in either single or double quotes) like "CardStock", 'This is some text', "I'm a double quoted string with a single quote (apostrophe) inside because a stray single quote inside of a single-quoted string confuses python!"
 - a __list__ (a list of other pieces of python data) like [1, 2, 3], ["Anne", "Bob", "Clint", "Doug"], [28, "word", 1.5, [1, 2, 3]]
 - other types that you can learn more about later, like a __dictionary__, __function__, __bytes__, other objects
-- or in CardStock, values can be CardStock objects, like __Card__, __Button__, __Oval__, __TextLabel__, etc.
+- or in CardStock, values can be CardStock objects, like a __Card__, __Button__, __Oval__, or __TextLabel__, etc.
 
 
 ### Storing and Using Your Stuff
 
 When programming, you often need to store a value for later.  To do this, you
 create a variable.  A variable is basically a named container that holds a value.
-You can make a variable and set its value by using the assignment operator (`=`):
+You can make a variable and set its value just by using the assignment operator (`=`):
 ```python
 # Text after a # sign is called a comment.  It's just for people to read, and is ignored by Python
 x = 5            # This sets the new variable x to the number 5
 y = "Hello"      # This sets the new variable y to the string "Hello" 
-z = [1, 2, 3]    # This sets the new variable z to a list 
+z = [1, 2, 3]    # This sets the new variable z to a list of ints
 ```
 
 Then, later in your code, when you want to use, check, or modify this value, you can just use 
@@ -53,22 +53,31 @@ x = 5
 x = x + 1  # This sets x to be one more than the current value of x, so x is now 6
 
 name = "Ben"   # The new variable name now holds the string "Ben"
-name = name + "is great."  # name now holds "Benis great."  Oops!  We should have included a space
+name = name + "is great."  # name now holds "Benis great."  Oops!  We should have included a space before is
 name = "Jane"
 name = name + " is great."  # note the leading space.  The variable name now holds "Jane is great."
 ```
+
+Variable names are usually just letters or words, but can also contain underscores `_` and 
+numbers, as long as the name doesn't start with a number.  Dash is not allowed either, since 
+Python will think you are subtracting. And you should avoid naming variables using any 
+built-in python keywords like if, str, int, list, etc.
+
+Some good variable names include: `i, x, names, bird_color, oval_1`
+
+Some bad/broken/not-allowed names include `str, list, 12monkeys, bird-color` 
 
 
 ### Combining Stuff
 
 You got a sneak peek at expressions in the previous section, with examples like `x = x + 1`
 Expressions are combinations of values, variables, and operators that produce a result.
-They are like the building blocks of code and are used to perform calculations and make 
+They are the first step in building up code, and are used to perform calculations and make 
 decisions.
 
 Operators are symbols or special keywords that perform operations on values or variables. 
-Python supports various types of operators, including arithmetic operators, comparison 
-operators, logical operators, and more. Here are a few examples:
+Python supports various types of operators, including arithmetic, comparison, logical, 
+and assignment operators. Here are a few examples:
 
 - Arithmetic operators:
   - `+` (addition), `-` (subtraction), `*` (multiplication), `/` (division)
@@ -79,17 +88,20 @@ operators, logical operators, and more. Here are a few examples:
 - Assignment operators:
   - `=` (assign), `+=` (increment), `-=` (decrement), `*=`, `/=`
 
+Note that like many programming languages, Python uses a single `=` to mean assignment (setting a variable), 
+and uses a double `==` to compare two values and check if they are equal.
+
 Some examples:
 ```python
 x + 9     # 9 more than the current value held in the variable x
-(x+7)/2   # half of the sum of x+7
-"Hi " + name  # "Hi Ben" if name is "Ben", or "Hi Jane" if name was "Jane", etc.
+(7+x)/2   # half of the sum of 7 plus whatever is in x
+"Hi " + name  # "Hi Ben" if name is "Ben", or "Hi Jane" if name is "Jane", etc.
 x == 9    # True if x is 9, otherwise False
 x < 7     # True if x is less than 7, False if x is 7 or more
 x == 7 and name == "Ben"  # True only if x is 7 and also name is "Ben", otherwise False
 
-isHi = x == "Hi" # sets the variable isHi to True if x holds the string "Hi", otherwise to False
 total = x + y + z  # Adds the values in x, y, and z, and stores them into total
+isHi = (x == "Hi") # sets the variable isHi to True if x holds the string "Hi", otherwise to False
 
 a += 5   # Adds 5 to a.  Same as a = a + 5
 a -= 10  # Subtracts 10 from a.  Same as a = a - 10
@@ -117,7 +129,7 @@ Python has many built-in functions to do various useful things.  Some examples a
 - `len(x)`: it takes a container like a list, or a string, and returns the length of that thing.
 For example `len("Hello")` returns 5, and `len([1,2,3])` returns 3.
 - `int(x)`: takes whatever you give it, and try to turn it into an int.  If you give it a
-float value like `int(4.1)` you'll get back 4.  If you give it a string like int("72") you'll get 
+float value like `int(4.1)` it gets rounded and you'll get back 4.  If you give it a string like int("72") you'll get 
 back the int 72.  If you give it something else like int("hello"), you will get an error.
 - `str(x)`: takes whatever you give it, and try to turn it into a string.  str(12) will give you
 the string "12".
@@ -135,7 +147,7 @@ parts of an object using dot notation, by adding a . after the object name, foll
 property or method name.  Basically you can think of the dot as letting you dig into a part of
 the object.
 
-This is the most basic way that you interact with CardStock objects, as you can see in some 
+This is the most basic way that your code will interact with CardStock objects, as you can see in some 
 of the following examples.
 
 ```python
@@ -151,6 +163,9 @@ card.fill_color = "red"  # Sets the CardStock card's background to bright red
 
 field_1.text = field_1.text + "Here's some more text."
 # Added more text to the end of the contents of field_1
+
+oval_1.hide()  # Makes the oval_1 object disappear
+image_1.flip_vertical()  # flips the image object image_1 vertically, so the image appears upside down.
 ```
 
 
@@ -277,8 +292,9 @@ math.floor(1.8) # the floor() function just rounds down, so this returns 1
 ### Conclusion
 
 Python is an extremely rich language, with tons more to learn about, including other useful
-built-in types, tons of modules, both built-in and installable, and cool tricks to build
-lists in interesting ways.  But this should be enough to get you started!
+built-in types (dictionary, bytes), tons of modules, both built-in and installable (random,
+os, sys, file, json, requests), error handling (try except), and cool tricks to build lists 
+in interesting ways (list comprehension). But this should already be enough to get you started!
 
 
 
