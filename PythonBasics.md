@@ -252,6 +252,28 @@ for i in range(10):
 # At the end of the loop, we've added "0123456789" to the end of field_1.text
 ```
 
+The `while` loop on the other hand, is like a loop with a built-in `if` statement.  You tell
+it to keep looping while something remains True.  As soon as the thing stops being True, the
+loop will stop repeating.  For example:
+
+```python
+i = 0  # start variable i at 0
+while i < 4:  # keep looping while i < 4
+    print(i)
+    i += 1   # Increment i by 1
+print("Done")
+
+# When Python first arrives at this while loop, i is 0, so i is definitely less than 4
+# So we enter the loop.  We print 0, and then set i to 1.  This round of the loop is done, so
+# we go back to the top of the while loop again and check if i is still less than 4.  It is!
+# So we enter the loop again.  We print 1, and then add 1 more to i, so it is now 2. 
+# We then check again, and yes, i < 4, so we print 2, and set i to 3.
+# We then check again, and yes, i < 4, so we print 3, and set i to 4.
+# Now when we get back to the top of the while loop and check if i < 4, that check is False!
+# 4 is not less than 4.  So Python ends the loop, and moves on to whatever code comes next,
+# in this case, printing Done.
+```
+
 
 ### Getting Other Stuff
 
