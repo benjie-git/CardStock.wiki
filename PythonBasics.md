@@ -1,20 +1,21 @@
 # Learning Python Basics in CardStock
 
-(Please note that this doc is a work-in-progress.)
-
 This doc is designed for two types of people.
 Please click on the link below that best describes you:
 * [I'm new to programming](#lightening-Speed-Crash-Course-in-Python-for-Beginners)
-* [I'm a programmer who's new to Python](#python-for-programmers)
+* [I'm a programmer who's new to Python](PythonForProgrammers)
+
 
 ## Lightening-Speed Crash-Course in Python for Beginners
 
+_(Please note that this doc is a work-in-progress.)_
+
 When you write code in CardStock, you're writing Python code.  CardStock defines
 many CardStock-specific things, including CardStock object types like Button, 
-TextField, Oval, etc, and functions to help your stack do things, like 
+TextField, Oval, etc., and functions to help your stack do things, like 
 goto_card() and alert().  All of these CardStock-specific things are explained
 in the [CardStock Reference](Reference). But in order to understand how 
-everything fits together, you'll want to learn some basics of Python.
+everything fits together, you'll want to learn some basics of Python first.
 
 
 ### Stuff, and Types of Stuff
@@ -23,11 +24,12 @@ Most programs largely consist of manipulating the values of things.  For example
 - Setting the title of a button
 - Getting the text that a user typed into a TextField
 - adding 100 to the score variable in your game
+- setting the position of an oval object
 
-Every value (piece of data) in python has a type.  It could be:
+Every value (piece of data) in Python has a type.  It could be:
 - an __int__ (integer / whole number) like 1, 124, or -7.
 - a __float__ ("floating point" number with a decimal part) like 0.2, 2.0, 1.5, 3.1415, etc.
-- a __string__ (arbitrary text, contained in either single or double quotes) like "CardStock", 'This is some text', "I'm a double quoted string with a single quote (apostrophe) inside because a stray single quote inside of a single-quoted string confuses python!"
+- a __string__ (arbitrary text, contained in either single or double quotes) like "CardStock", 'This is some text', "I'm a double quoted string with a single quote (apostrophe) inside because a stray single quote inside of a single-quoted string confuses Python!"
 - a __list__ (a list of other pieces of python data) like [1, 2, 3], ["Anne", "Bob", "Clint", "Doug"], [28, "word", 1.5, [1, 2, 3]]
 - other types that you can learn more about later, like a __dictionary__, __function__, __bytes__, other objects
 - or in CardStock, values can be CardStock objects, like a __Card__, __Button__, __Oval__, or __TextLabel__, etc.
@@ -58,29 +60,46 @@ name = "Jane"
 name = name + " is great."  # note the leading space.  The variable name now holds "Jane is great."
 ```
 
-Variable names are usually just letters or words, but can also contain underscores `_` and 
+You can also get individual items from a list, or individual characters from a 
+string, using square brackets with the position (called the index) of the piece you want inside.
+One thing that often confuses beginners is that the first item in a list, or the first 
+character in a string is at index 0.  The second one is at index 1.
+
+```python
+names = ["Anne", "Bob", "Clint", "Doug"]
+n = names[0]   # "Anne"
+n = names[3]   # "Doug"
+
+n = names[-1]  # "Doug"
+# WHAT?  Using a negative index in python actually counts back from the end, 
+# so using an index of -1 gives you the last item.
+
+n = names[1]   # variable n is now "Bob"
+first_initial = n[0]  # so the letter at the 0th/first index of n is "B"
+```
+
+A note on variable names: Variable names are usually just letters or words, but can also contain underscores `_` and 
 numbers, as long as the name doesn't start with a number.  Dash is not allowed either, since 
 Python will think you are subtracting. And you should avoid naming variables using any 
 built-in python keywords like if, str, int, list, etc.
 
 Some good variable names include: `i, x, names, bird_color, oval_1`
 
-Some bad/broken/not-allowed names include `str, list, 12monkeys, bird-color` 
+Some bad/broken/not-allowed names include `str, list, while, 12monkeys, bird-color` 
 
 
 ### Combining Stuff
 
 You got a sneak peek at expressions in the previous section, with examples like `x = x + 1`
 Expressions are combinations of values, variables, and operators that produce a result.
-They are the first step in building up code, and are used to perform calculations and make 
+They are the first step in building up meaningful code, and are used to perform calculations and make 
 decisions.
 
 Operators are symbols or special keywords that perform operations on values or variables. 
-Python supports various types of operators, including arithmetic, comparison, logical, 
-and assignment operators. Here are a few examples:
+Here are a few examples:
 
 - Arithmetic operators:
-  - `+` (addition), `-` (subtraction), `*` (multiplication), `/` (division)
+  - `+` (addition), `-` (subtraction), `*` (multiplication), `/` (division), `%` (modulus a.k.a. remainder)
 - Comparison operators:
   - `==` (equal to), != (not equal to), `<` (less than), `>` (greater than), <= (less than or equal to), >= (greater than or equal to)
 - Logical operators:
@@ -96,6 +115,12 @@ Some examples:
 x + 9     # 9 more than the current value held in the variable x
 (7+x)/2   # half of the sum of 7 plus whatever is in x
 "Hi " + name  # "Hi Ben" if name is "Ben", or "Hi Jane" if name is "Jane", etc.
+
+# The % (modulus) operator means divide and give me the remainder
+182 % 10   # So this means do 182/10 but give me back just the remainder, which is 2
+x % 2      # This one is interesting.  If x is even, the result is 0, and is 1 if x is odd. 
+x % 2 == 0 # And this results in True if x is even, and False if x is odd.
+
 x == 9    # True if x is 9, otherwise False
 x < 7     # True if x is less than 7, False if x is 7 or more
 x == 7 and name == "Ben"  # True only if x is 7 and also name is "Ben", otherwise False
@@ -103,6 +128,7 @@ x == 7 and name == "Ben"  # True only if x is 7 and also name is "Ben", otherwis
 total = x + y + z  # Adds the values in x, y, and z, and stores them into total
 isHi = (x == "Hi") # sets the variable isHi to True if x holds the string "Hi", otherwise to False
 
+# These operators are shorthand for modifying a variable
 a += 5   # Adds 5 to a.  Same as a = a + 5
 a -= 10  # Subtracts 10 from a.  Same as a = a - 10
 a *= 10  # Multiply a by 10
@@ -138,12 +164,44 @@ the string "12".
 - `range(n)`: Returns a list(ish) of numbers from 0 through n-1.  So `range(4)` returns the 4 items [0, 1, 2, 3]. 
 This sounds weird at first, but is very useful when we get to for loops.
 
+You can also define your own functions using the `def` keyword.  And inside your
+function, you can use the `return` statement to end the function, and optionally
+return a value that will be used as the result of calling this function in the
+code that called it.
+
+```python
+# begin a function definition, showing that it takes one argument we're calling n
+def double_it(n):
+    new_value = n * 2  # create a new variable that is double n
+    return new_value   # and return it.
+
+x = double_it(50)  # Sets x to the return value of double_it(50), which is 100
+```
+
+A function can return any type of value, or nothing at all.  A function can 
+just make stuff happen, and not return anything.  Here's an example from an 
+imagined CardStock stack:
+
+```python
+def change_colors(color):     # this function takes one argument we're calling color
+    card.fill_color = color   # it sets each of these objects' fill_color to color
+    oval_1.fill_color = color
+    rect_1.fill_color = color
+    line_2.fill_color = color
+    # and it doesn't bother returning anything
+
+change_colors("red")  # Changes all of those objects' fill_color properties to "red"
+change_colors("white")# And now to white
+```
+
+
 ### Parts of Stuff
 
 Many types of objects, like strings, lists, and CardStock objects, have internal parts that 
 are accessible as properties and methods.  A property is like a variable that is part of the 
-object, and a method is like a function that's built into the object.  You access any of these 
-parts of an object using dot notation, by adding a . after the object name, followed by the 
+object, and a method is like a function that's built into the object, that usually gets 
+something from, or does something to that object.  You access any of these 
+parts of an object using dot notation, by adding a `.` after the object name, followed by the 
 property or method name.  Basically you can think of the dot as letting you dig into a part of
 the object.
 
@@ -168,6 +226,9 @@ oval_1.hide()  # Makes the oval_1 object disappear
 image_1.flip_vertical()  # flips the image object image_1 vertically, so the image appears upside down.
 ```
 
+For more info on all the properties and methods of all the CardStock object types,
+check out the [Reference guide](Reference).
+
 
 ### Making Choices
 
@@ -186,7 +247,13 @@ if x == 3:  # Note the : colon and the indentation below
     # The indented code only runs if x == 3 results in True, which means it only runs when x is 3
     print("x is three!")
 
-    
+
+if a == 3 and b == 1 and c == 4 and d == 1:
+    # In an imaginary code guessing game, if the variables a, b, c, and d 
+    # are all equal to their secret code values, then print:
+    print("You got the secret code right!")
+
+
 if name == "Ben":
     # This runs if name is "Ben"
     response = "Hi Ben, welcome back!"
@@ -198,7 +265,7 @@ else:
 
 if key_name == "Right":
     # If the user just pressed the Right arrow key
-    position += 10  # Increases position by 10.  Note the shorthand! x += 1 is equivalent to x = x + 1
+    position += 10  # Increases position by 10.
 elif key_name == "Left":
     # If the user just pressed the Left arrow key
     position -= 10
@@ -207,7 +274,7 @@ elif key_name == "Space":
     position = 0
 else:
     # If the user just pressed anything else
-    response = "Why'd you press " + key_name
+    response = "Why'd you press " + key_name + "?"
 ```
 
 
@@ -225,7 +292,7 @@ back through the code.
 ```python
 odds = [1, 3, 5, 7, 9]
 # loop through odds, running the indented code below once for each item in odds, and setting
-# the variable num to each item in the list, one by one.
+# the variable num to each item in the list, one by one, each time through the loop.
 for num in odds:
     alert(num)   # This line runs 5 times, with num set to 1 the first time, then 3, etc.
 # The above code shows an alert that says 1, then an alert that says 3, 
@@ -311,107 +378,44 @@ math.floor(1.8) # the floor() function just rounds down, so this returns 1
 ```
 
 
+### Respond to Stuff Happening
+
+CardStock uses an event-driven model.  This just means that your CardStock code 
+runs in response to things happening.  These things that happen are called 
+events, and you will write your CardStock code as chunks of code that run when 
+these events trigger (when they happen).  Each type of CardStock object can 
+respond to a specific set of events.  
+
+For example, buttons respond to an on_click() event.  So if you want an alert 
+to pop up and say "Hello" when a user clicks your button, you can just put 
+`alert("Hello")` into the on_click() event for that button.
+
+All CardStock objects respond to an on_setup() event, that triggers when that
+object is first created, each time the stack runs.  This can be a good place to 
+put setup code, like setting the initial value of a variable, importing a module, 
+or defining functions you'll use later.
+
+Card objects respond to the on_key_press(), on_key_hold(), and on_key_release()
+events, so you can add your own code to do stuff when a keyboard key is 
+pressed, or held down, or released.
+
+Each event runs as a functions that includes relevant arguments. All events
+include the `self` argument, which holds the cardstock object that
+the event was triggered for.  So for on_setup(self), self refers to the object
+that is being set up.  But many events include more information, like
+on_mouse_move(self, mouse_pos) which includes the new mouse_position on the card.
+And on_key_press(self, key_name) includes an argument variable holding a string
+telling you what key was just pressed.
+
+For more info on all the types of events that can be triggered for each of the
+CardStock object types, check out the [Reference guide](Reference).
+
+And to see an example of putting a complete, simple stack together, look through
+the [Dice Tutorial](Tutorial-Dice). 
+
 ### Conclusion
 
 Python is an extremely rich language, with tons more to learn about, including other useful
 built-in types (dictionary, bytes), tons of modules, both built-in and installable (random,
 os, sys, file, json, requests), error handling (try except), and cool tricks to build lists 
 in interesting ways (list comprehension). But this should already be enough to get you started!
-
-
-
-## Python for Programmers
-
-Ok, so you're already a programmer.  Maybe you use JavaScript, C, Swift, or Z80 assembly. 
-You're probably just looking to learn what's different about Python, how the basics work, 
-and where to get more info.
-
-Python uses colons and leading whitespace indentation (traditionally spaces) to indicate code blocks,
-instead of using curly braces.
-```python
-a = 1
-b = 2
-if a < b:
-    print("a is smaller")
-else:
-    print('b is smaller')
-```
-
-Python is more strict about types than JavaScript, but less so than C.  You can
-define variables on the fly, and without type information, and change what types they hold as you go.
-But most functions and operators want specific types, and will complain (raise an error)
-if they get the wrong type.
-
-```python
-x = None
-print(x is None)  # True
-
-x = 1
-print(x+1)  # 2
-
-x = "Hi"
-print(x+1)  # TypeError: can only concatenate str (not "int") to str
-```
-
-Simple/immutable arguments to functions are passed by value, so changing the value of a simple argument inside a 
-function does not change its value outside the functions.  But bigger objects like lists and dictionaries
-that are mutable, are passed in as references, so changes to them inside a function will change the original.
-
-Strings in Python are immutable, so anything you do that changes a string is actually giving you a 
-new string.
-
-Python also lets you get slices (sub-sections) of iterable things like lists and strings easily.
-You can use square brackets like for normal array indexing, but give 2 values separated by a colon,
-to give start and end indices.  You can even omit the start or end value to mean from the start, or to the end.
-
-```python
-s = "Hello" + " " + "World!"  # "Hello World!"
-s[:2]  # "He"
-s[7:9]  # "or"
-"'" + s[1:]  # "'ello World!"
-```
-
-The python for loop is more like a foreach, where it loops through each item in a list.
-
-```python
-ovals = [oval_1, oval_2, oval_3, oval_4]  # A list of CardStock oval objects
-for oval in ovals:
-    oval.fill_color = "red"
-```
-
-To get something more like a c-style for loop, you can loop through each item in a range of values.
-
-```python
-for i in range(4):
-    print(i)
-```
-gives you:
-```python
-0
-1
-2
-3
-```
-
-Or to get the same result with a while loop:
-```python
-i = 0
-while i < 4:
-    print(i)
-    i += 1   # Note the lack of a ++ operator.  It does not exist in python.
-```
-
-Another fun Python feature is list comprehension.  It allows you to apply
-an expression to each element in a list (or even a dictionary).
-
-```python
-a = [1,2,3,4,5]
-print( [i*2 for i in a] )  # [2, 4, 6, 8, 10]
-
-b = {"a": 1, "b": 2, "c": 3, "d": 4, "e": 5}
-c = {v:k for k,v in b.items()}
-print( c )  # {1: "a", 2: "b", 3: "c", 4: "d", 5: "e"}
-
-print( [c[i] for i in a]  )  # ["a", "b", "c", "d", "e"]
-```
-
