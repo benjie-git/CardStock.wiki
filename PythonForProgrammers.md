@@ -93,3 +93,15 @@ print( c )  # {1: "a", 2: "b", 3: "c", 4: "d", 5: "e"}
 print( [c[i] for i in a]  )  # ["a", "b", "c", "d", "e"]
 ```
 
+Python has a very rich set of modules to do almost anything you'll need.  So, for example, if you need to parse some JSON, just search for `python json parsing` and you'll quickly be pointed to the built-in json module with examples like:
+
+```python
+import json
+
+x =  '{"name":"Alice", "age":25, "city":"Dallas"}'
+
+y = json.loads(x)
+# loads() loads json from a string, giving us a python dictionary in this case
+
+print(y["city"])
+```
