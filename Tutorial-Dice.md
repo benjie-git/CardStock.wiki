@@ -22,7 +22,9 @@ end of the fill_color row in the property editor.
 
 Now we'll click the Button tool (next-door to the Hand tool),
 and drag out our Roll button.  We'll set its name to roll, 
-and its title to Roll.
+and its title to Roll.  An object's name is what we'll use later in our
+code to refer to this object.  A button's title is the text displayed in 
+the button. 
 
 ![Dice](https://github.com/benjie-git/CardStock/wiki/images/dice_3.png?raw=true)
 
