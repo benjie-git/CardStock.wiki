@@ -41,7 +41,9 @@ When programming, you often need to store a value for later.  To do this, you
 create a variable.  A variable is basically a named container that holds a value.
 You can make a variable and set its value just by using the assignment operator (`=`):
 ```python
-# Text after a # sign is called a comment.  It's just for people to read, and is ignored by Python
+# Note that text after a # sign is called a comment.  
+# It's just for people to read, and is ignored by Python
+
 x = 5            # This sets the new variable x to the number 5
 y = "Hello"      # This sets the new variable y to the string "Hello" 
 z = [1, 2, 3]    # This sets the new variable z to a list of ints
@@ -112,7 +114,7 @@ and uses a double `==` to compare two values and check if they are equal.
 
 Some examples:
 ```python
-x + 9     # 9 more than the current value held in the variable x
+x + 9     # result is 9 more than the current value held in the variable x
 (7+x)/2   # half of the sum of 7 plus whatever is in x
 "Hi " + name  # "Hi Ben" if name is "Ben", or "Hi Jane" if name is "Jane", etc.
 
@@ -154,14 +156,14 @@ z = double_it( double_it(1) )  # 1 got doubled to 2, which got doubled to 4, and
 Python has many built-in functions to do various useful things.  Some examples are:
 - `len(x)`: it takes a container like a list, or a string, and returns the length of that thing.
 For example `len("Hello")` returns 5, and `len([1,2,3])` returns 3.
-- `int(x)`: takes whatever you give it, and try to turn it into an int.  If you give it a
+- `int(x)`: takes whatever you give it, and tries to turn it into an int.  If you give it a
 float value like `int(4.1)` it gets rounded and you'll get back 4.  If you give it a string like int("72") you'll get 
 back the int 72.  If you give it something else like int("hello"), you will get an error.
 - `str(x)`: takes whatever you give it, and try to turn it into a string.  str(12) will give you
 the string "12".
 - `max(a, b, ...)`: If you give max() a list of numbers, you get back the biggest one.
 - `min(a, b, ...)`: If you give min() a list of numbers, you get back the smallest one.
-- `range(n)`: Returns a list(ish) of numbers from 0 through n-1.  So `range(4)` returns the 4 items [0, 1, 2, 3]. 
+- `range(n)`: Generates and returns a list(ish) of numbers from 0 through n-1.  So `range(4)` returns the 4 items [0, 1, 2, 3]. 
 This sounds weird at first, but is very useful when we get to for loops.
 
 You can also define your own functions using the `def` keyword.  And inside your
@@ -243,11 +245,21 @@ do this, or else if none of those were true, do this instead.
 
 
 ```python
-if x == 3:  # Note the : colon and the indentation below
-    # The indented code only runs if x == 3 results in True, which means it only runs when x is 3
-    print("x is three!")
+if x == 1:  # Note the : colon and the indentation below
+    # The indented code only runs if the expression x == 1 results in True, which means it only runs when x is 1
+    print("x is 1!")
 
 
+if x == 1:
+  print("Do this")
+elif x == 2:
+  print("Do this other thing")
+elif x == 3:
+  print("Do this third thing")
+else:
+  print("x was not 1, 2, or 3, so do this instead")
+
+  
 if a == 3 and b == 1 and c == 4 and d == 1:
     # In an imaginary code guessing game, if the variables a, b, c, and d 
     # are all equal to their secret code values, then print:
@@ -286,13 +298,14 @@ once for each item in a list, a set number of times, or until we reach a target.
 us two main ways to do this: The `for` loop and the `while` loop.
 
 A `for` loop runs the code inside it once for each item in a list.  It takes a list, and also a 
-variable name to use to hold each item in the list, one at a time, changing each time it loops
-back through the code.
+variable name to use to hold each item in the list, one at a time, changing the variable's value
+each time it loops back through the code.
 
 ```python
 odds = [1, 3, 5, 7, 9]
-# loop through odds, running the indented code below once for each item in odds, and setting
-# the variable num to each item in the list, one by one, each time through the loop.
+# loop through these odds, running the indented code below once for each item in odds,
+# and setting the variable num to each item in the list, one by one, 
+# each time through the loop.
 for num in odds:
     alert(num)   # This line runs 5 times, with num set to 1 the first time, then 3, etc.
 # The above code shows an alert that says 1, then an alert that says 3, 
@@ -304,6 +317,7 @@ for num in odds:
     # this code runs once for each number in odds
     total += num  # Shorthand for total = total + num
 # At the end of the loop, total holds 25 (the sum of all the elements in odds)
+total_label.text = total  # Set a CardStock label's text value to the total
 
 
 ovals = [oval_1, oval_2, oval_3, oval_4]  # A list of CardStock oval objects
@@ -312,9 +326,10 @@ for oval in ovals:
     oval.fill_color = "red"
 
     
-# You can also use the range() function to create a list of a specific size for us to loop through
+# You can also use the range() function to create a list of a specific 
+# size for us to loop through
 for i in range(10):
-    # Runs this code 10 times,  with i set to each of: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
+    # Runs this code 10 times, with i set to each of: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
     field_1.text += str(i)  # Adds the string version of the number to the end of field_1's text
 # At the end of the loop, we've added "0123456789" to the end of field_1.text
 ```
@@ -403,7 +418,7 @@ Each event runs as a functions that includes relevant arguments. All events
 include the `self` argument, which holds the cardstock object that
 the event was triggered for.  So for on_setup(self), self refers to the object
 that is being set up.  But many events include more information, like
-on_mouse_move(self, mouse_pos) which includes the new mouse_position on the card.
+on_mouse_move(self, mouse_pos) which includes the new mouse position on the card.
 And on_key_press(self, key_name) includes an argument variable holding a string
 telling you what key was just pressed.
 
