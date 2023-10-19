@@ -1,6 +1,6 @@
 <span id="#top"></span>
 
-# CardStock v0.99.3 Reference
+# CardStock v0.99.4 Reference
 
 Below is a full listing of the CardStock-specific variables, functions,
 objects, methods and events available to you in your CardStock code.
@@ -162,64 +162,7 @@ data-bgcolor="#CCCCCC">Shows an alert dialog to the user, with the
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">ask_text(message, defaultResponse)</th>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><strong>message</strong>:<em>any</em> - alert
-text to show in the dialog.<br />
-<strong>defaultResponse</strong>:<em>any</em> - An optional default
-value to pre-fill the result field.<br />
-</td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em>string</em></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Shows an alert dialog to the user, with the
-<strong>message</strong> you provide, and a text field to enter a
-response, along with Ok and Cancel buttons. Returns the user-entered
-text in the response field if the Ok button is clicked, or None if
-Cancel is clicked.</td>
-</tr>
-<tr class="odd">
-<th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">ask_yes_no(message)</th>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><strong>message</strong>:<em>any</em> - Text to
-show in the dialog.<br />
-</td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><em>bool</em></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Shows an alert dialog to the user, with the
-<strong>message</strong> you provide, and offers Yes and No buttons.
-Returns True if Yes is clicked, and False if No is clicked.</td>
-</tr>
-<tr class="even">
-<th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">broadcast_message(message)</th>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><strong>message</strong>:<em>string</em> - This
-is the message to send.<br />
-</td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Sends the <strong>message</strong> to this card,
-and all objects on this card, causing each of their on_message events to
-run with this <strong>message</strong>.</td>
-</tr>
-<tr class="odd">
-<th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">clear_focus()</th>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">If any TextField has focus, unfocus it, so that
-any typing will no longer be entered there.</td>
-</tr>
-<tr class="even">
-<th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">distance(pointA, pointB)</th>
+data-bgcolor="#D0DFEE">angle_from_points(pointA, pointB)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><strong>pointA</strong>:<em>point</em> - One
 location on the card.<br />
@@ -229,109 +172,184 @@ card.<br />
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><em>float</em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Return the distance between
-<strong>pointA</strong> and <strong>pointB</strong>.</td>
+data-bgcolor="#D0DFEE">Return the angle between the bottom edge of the
+card, and the line from <strong>pointA</strong> to
+<strong>pointB</strong>, rotating clockwise. This can be useful to find
+the rotation angle to use to point an object at <strong>pointA</strong>
+towards <strong>pointB</strong>.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">get_mouse_pos()</th>
+data-bgcolor="#CCCCCC">ask_text(message, defaultResponse)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"></td>
+data-bgcolor="#CCCCCC"><strong>message</strong>:<em>any</em> - alert
+text to show in the dialog.<br />
+<strong>defaultResponse</strong>:<em>any</em> - An optional default
+value to pre-fill the result field.<br />
+</td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><em>point</em></td>
+data-bgcolor="#CCCCCC"><em>string</em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Returns the current position of the mouse,
+data-bgcolor="#CCCCCC">Shows an alert dialog to the user, with the
+<strong>message</strong> you provide, and a text field to enter a
+response, along with Ok and Cancel buttons. Returns the user-entered
+text in the response field if the Ok button is clicked, or None if
+Cancel is clicked.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">ask_yes_no(message)</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"><strong>message</strong>:<em>any</em> - Text to
+show in the dialog.<br />
+</td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"><em>bool</em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">Shows an alert dialog to the user, with the
+<strong>message</strong> you provide, and offers Yes and No buttons.
+Returns True if Yes is clicked, and False if No is clicked.</td>
+</tr>
+<tr class="odd">
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">broadcast_message(message)</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><strong>message</strong>:<em>string</em> - This
+is the message to send.<br />
+</td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><em></em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">Sends the <strong>message</strong> to this card,
+and all objects on this card, causing each of their on_message events to
+run with this <strong>message</strong>.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">clear_focus()</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"><em></em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">If any TextField has focus, unfocus it, so that
+any typing will no longer be entered there.</td>
+</tr>
+<tr class="odd">
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">distance(pointA, pointB)</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><strong>pointA</strong>:<em>point</em> - One
+location on the card.<br />
+<strong>pointB</strong>:<em>point</em> - Another location on the
+card.<br />
+</td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><em>float</em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">Return the distance between
+<strong>pointA</strong> and <strong>pointB</strong>.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">get_mouse_pos()</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"><em>point</em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">Returns the current position of the mouse,
 whether or not it is inside of the stack window. This point's x and y
 values can be negative, if the mouse is to the left or below the bottom
 left corner of the stack window.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">goto_card(card)</th>
+data-bgcolor="#CCCCCC">goto_card(card)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><strong>card</strong>:<em>(object, string, or
+data-bgcolor="#CCCCCC"><strong>card</strong>:<em>(object, string, or
 int)</em> - A card object, a card name, or the number of a card to go
 to.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em></em></td>
+data-bgcolor="#CCCCCC"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Goes to the card passed in as
+data-bgcolor="#CCCCCC">Goes to the card passed in as
 <strong>card</strong>, the card with the name passed in as
 <strong>card</strong>, or the card number passed in as
 <strong>card</strong>. This sends the on_hide_card event for the current
 card, and then the on_show_card event for the new card, or does nothing
 if there is no card with that name or number.</td>
 </tr>
-<tr class="odd">
-<th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">goto_next_card()</th>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Goes to the next card in the stack. If we're
-already on the last card, then loop back to the first card. This sends
-the on_hide_card event for the current card, and then the on_show_card
-event for the new card.</td>
-</tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">goto_previous_card()</th>
+data-bgcolor="#D0DFEE">goto_next_card()</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"></td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Goes to the previous card in the stack. If we're
-already on the first card, then loop back to the last card. This sends
+data-bgcolor="#D0DFEE">Goes to the next card in the stack. If we're
+already on the last card, then loop back to the first card. This sends
 the on_hide_card event for the current card, and then the on_show_card
 event for the new card.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">is_key_pressed(key_name)</th>
+data-bgcolor="#CCCCCC">goto_previous_card()</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><strong>key_name</strong>:<em>string</em> - The
-name of the key to check.<br />
-</td>
+data-bgcolor="#CCCCCC"></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><em>bool</em></td>
+data-bgcolor="#CCCCCC"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Returns <strong>True</strong> if the named
-keyboard key is currently pressed down, otherwise returns
-<strong>False</strong>.</td>
+data-bgcolor="#CCCCCC">Goes to the previous card in the stack. If we're
+already on the first card, then loop back to the last card. This sends
+the on_hide_card event for the current card, and then the on_show_card
+event for the new card.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">is_mouse_pressed()</th>
+data-bgcolor="#D0DFEE">is_key_pressed(key_name)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"></td>
+data-bgcolor="#D0DFEE"><strong>key_name</strong>:<em>string</em> - The
+name of the key to check.<br />
+</td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><em>bool</em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Returns <strong>True</strong> if the main mouse
-button is currently pressed down, or the user is touching a touch
-screen, otherwise returns <strong>False</strong>.</td>
+data-bgcolor="#D0DFEE">Returns <strong>True</strong> if the named
+keyboard key is currently pressed down, otherwise returns
+<strong>False</strong>.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">is_using_touch_screen()</th>
+data-bgcolor="#CCCCCC">is_mouse_pressed()</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"></td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><em>bool</em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Returns <strong>True</strong> if the most recent
-'mouse' event came from a touch screen, otherwise returns
-<strong>False</strong>.</td>
+data-bgcolor="#CCCCCC">Returns <strong>True</strong> if the main mouse
+button is currently pressed down, or the user is touching a touch
+screen, otherwise returns <strong>False</strong>.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">open_url(URL, in_place)</th>
+data-bgcolor="#D0DFEE">is_using_touch_screen()</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><strong>URL</strong>:<em>string</em> - This is
+data-bgcolor="#D0DFEE"></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"><em>bool</em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">Returns <strong>True</strong> if the most recent
+'mouse' event came from a touch screen, otherwise returns
+<strong>False</strong>.</td>
+</tr>
+<tr class="odd">
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">open_url(URL, in_place)</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><strong>URL</strong>:<em>string</em> - This is
 the URL to open.<br />
 <strong>in_place</strong>:<em>bool</em> - Optional parameter: When
 running in-browser after uploading your stack, if this is set to True,
@@ -339,47 +357,65 @@ the <strong>URL</strong> will open in the current tab, instead of
 opening a new tab. Defaults to False.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em></em></td>
+data-bgcolor="#CCCCCC"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Opens the given <strong>URL</strong> in the
+data-bgcolor="#CCCCCC">Opens the given <strong>URL</strong> in the
 default browser.</td>
-</tr>
-<tr class="odd">
-<th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">paste()</th>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><em>list</em></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Pastes any CardStock objects in the clipboard
-from a previous Copy or Cut command onto the current card, and returns a
-list of these pasted objects.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">play_sound(file)</th>
+data-bgcolor="#D0DFEE">paste()</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><strong>file</strong>:<em>string</em> - This is
+data-bgcolor="#D0DFEE"></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"><em>list</em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">Pastes any CardStock objects in the clipboard
+from a previous Copy or Cut command onto the current card, and returns a
+list of these pasted objects.</td>
+</tr>
+<tr class="odd">
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">play_sound(file)</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><strong>file</strong>:<em>string</em> - This is
 the filename of the .wav format audio file to play, relative to where
 the stack file lives.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><em></em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">Starts playing the .wav formatted sound file at
+location <strong>file</strong>.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">quit()</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"></td>
+<td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Starts playing the .wav formatted sound file at
-location <strong>file</strong>.</td>
+data-bgcolor="#D0DFEE">Stops running the stack, closes the stack window,
+and exits the stack viewer program.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">quit()</th>
+data-bgcolor="#CCCCCC">rotate_point(point, angle)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"></td>
+data-bgcolor="#CCCCCC"><strong>point</strong>:<em>point</em> - A
+distance in x and y, from (0,0).<br />
+<strong>angle</strong>:<em>float</em> - An angle in degrees to rotate
+the point around (0,0).<br />
+</td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><em></em></td>
+data-bgcolor="#CCCCCC"><em>point</em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Stops running the stack, closes the stack window,
-and exits the stack viewer program.</td>
+data-bgcolor="#CCCCCC">Returns a new point, calculated by rotating
+<strong>point</strong> by <strong>angle</strong> degrees, clockwise
+around the point (0,0). This is useful to, for example, set the speed of
+a cannonball that should be moving in the direction that a cannon is
+already pointing.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
