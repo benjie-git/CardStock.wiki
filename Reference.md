@@ -401,27 +401,78 @@ and exits the stack viewer program.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">rotate_point(point, angle)</th>
+data-bgcolor="#CCCCCC">request_url(URL, params, headers, method,
+timeout, on_done)<br/><br/><i>(Available in CardStock v0.99.5)</i></th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><strong>point</strong>:<em>point</em> - A
+data-bgcolor="#CCCCCC"><strong>URL</strong>:<em>string</em> - This is
+the URL to request.<br />
+<strong>params</strong>:<em>dictionary</em> - This optionally holds
+query parameters for your request.<br />
+<strong>headers</strong>:<em>dictionary</em> - This optionally holds
+HTTP headers for your request.<br />
+<strong>method</strong>:<em>string</em> - This optionally holds an HTTP
+method name like "GET" or "POST". Requests default to "GET".<br />
+<strong>timeout</strong>:<em>float</em> - This optionally allows setting
+a timeout in seconds, after which the request will be cancelled.<br />
+<strong>on_done</strong>:<em>function</em> - This optional function is
+called when the request has received a response. This callback function
+receives 2 arguments: an HTTP status code as an int, and the response as
+a string, or as binary data if the response is not text.<br />
+</td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><em></em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">Requests the given <strong>URL</strong>. If an
+<strong>on_done function</strong> is provided, this request_url()
+function will return immediately, and when the response is received, the
+given <strong>on_done(status, result)</strong> function will run. If no
+<strong>on_done</strong> function is provided, this request_url() will
+wait until it gets a response, and will return the response data as text
+or binary data. Optional <strong>headers</strong> and query
+<strong>params</strong> can be provided as dictionaries, and
+<strong>method</strong> and <strong>timeout</strong> can be provided as
+well, if needed.<br />
+<br />
+<strong>Examples:</strong><br />
+<br />
+# Request the text from a URL and wait until we get it back<br />
+htmlString = request_url("https://google.com/")<br />
+<br />
+# Request the text from a URL without waiting. got_result() is called
+when it's ready.<br />
+def got_result(status, text):<br />
+    if status == 200:<br />
+        print(text)<br />
+request_url("https://google.com/", on_done=got_result)<br />
+<br />
+# Request the text from a URL, with parameters, and wait until we get it
+back<br />
+jokeJson = request_url("https://geek-jokes.sameerkumar.website/api",
+params={"format": "json"})</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">rotate_point(point, angle)</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"><strong>point</strong>:<em>point</em> - A
 distance in x and y, from (0,0).<br />
 <strong>angle</strong>:<em>float</em> - An angle in degrees to rotate
 the point around (0,0).<br />
 </td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><em>point</em></td>
+data-bgcolor="#D0DFEE"><em>point</em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Returns a new point, calculated by rotating
+data-bgcolor="#D0DFEE">Returns a new point, calculated by rotating
 <strong>point</strong> by <strong>angle</strong> degrees, clockwise
 around the point (0,0). This is useful to, for example, set the speed of
 a cannonball that should be moving in the direction that a cannon is
 already pointing.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">run_after_delay(duration, func, *args)</th>
+data-bgcolor="#CCCCCC">run_after_delay(duration, func, *args)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><strong>duration</strong>:<em>float</em> - Number
+data-bgcolor="#CCCCCC"><strong>duration</strong>:<em>float</em> - Number
 of seconds to delay.<br />
 <strong>func</strong>:<em>function</em> - A function to call after the
 delay.<br />
@@ -429,19 +480,19 @@ delay.<br />
 argumentss to pass into <strong>func</strong>.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em></em></td>
+data-bgcolor="#CCCCCC"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">This function lets your program continue running
+data-bgcolor="#CCCCCC">This function lets your program continue running
 while a timer waits for <strong>duration</strong> seconds, and then runs
 the functions <strong>func</strong>, passing it any additional
 argumentss you add after <strong>func</strong>. Movements, animations,
 and user interaction will all continue during this time.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">run_stack(filename, cardNumber, setupValue)</th>
+data-bgcolor="#D0DFEE">run_stack(filename, cardNumber, setupValue)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><strong>filename</strong>:<em>string</em> - The
+data-bgcolor="#D0DFEE"><strong>filename</strong>:<em>string</em> - The
 path to a stack file to run<br />
 <strong>cardNumber</strong>:<em>int</em> - An optional card number of
 the new stack to start on. This defaults to card number 1, the first
@@ -450,9 +501,9 @@ card.<br />
 into the new stack.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><em>any</em></td>
+data-bgcolor="#D0DFEE"><em>any</em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Opens the stack at the path given by the
+data-bgcolor="#D0DFEE">Opens the stack at the path given by the
 <strong>filename</strong> argument, and optionally starts on the card
 number specified by the <strong>cardNumber</strong> argument. If you
 include a <strong>setupValue</strong> argument, this will be passed into
@@ -463,41 +514,41 @@ calling <strong>stack.return_from_stack(returnVal)</strong>, and then
 this <strong>run_stack()</strong> call returns that returnVal value, or
 None if no returnValue was given.</td>
 </tr>
-<tr class="even">
-<th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">stop_sound()</th>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Stops all currently playing sounds.</td>
-</tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">time()</th>
+data-bgcolor="#CCCCCC">stop_sound()</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><em>float</em></td>
+data-bgcolor="#CCCCCC"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Returns the time in seconds since 'The Unix
+data-bgcolor="#CCCCCC">Stops all currently playing sounds.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">time()</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"><em>float</em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">Returns the time in seconds since 'The Unix
 Epoch', midnight UTC on January 1st, 1970. That date doesn't usually
 matter, since most often, you'll store the time at one point in your
 program, and then compare it to the new time somewhere else, to
 determine the difference.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">wait(duration)</th>
+data-bgcolor="#CCCCCC">wait(duration)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><strong>duration</strong>:<em>float</em> - Number
+data-bgcolor="#CCCCCC"><strong>duration</strong>:<em>float</em> - Number
 of seconds to delay.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em></em></td>
+data-bgcolor="#CCCCCC"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Delays the program from running for
+data-bgcolor="#CCCCCC">Delays the program from running for
 <strong>duration</strong> seconds. No movements or animations will
 happen during this time.</td>
 </tr>
