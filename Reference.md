@@ -1592,7 +1592,7 @@ data-bgcolor="#CCCCCC"></td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">The <strong>on_exit_stack</strong> event is run
 for all cards when the stack exits, whether from the File Close menu
-item, the Quit() function, the stack.return_from_stack() method,or
+item, the quit() function, the stack.return_from_stack() method,or
 closing the stack viewer window. You can use this to clean up any
 external resources -- for example, closing files. This event needs to
 run quickly, so it's not able to call functions like alert(),
@@ -1760,7 +1760,7 @@ data-bgcolor="#CCCCCC"></td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">The <strong>on_click</strong> event is run when a
 user clicks down on this button, and releases the mouse, while still
-inside the button. It is also run when the button's Click() method is
+inside the button. It is also run when the button's click() method is
 called.</td>
 </tr>
 <tr class="even">
