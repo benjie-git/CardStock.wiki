@@ -548,9 +548,7 @@ of seconds to delay.<br />
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Delays the program from running for
-<strong>duration</strong> seconds. No movements or animations will
-happen during this time.</td>
+data-bgcolor="#CCCCCC">Delays the program from running for <b>duration</b> seconds.  Object animations that are already in progress or queued up will continue during this time.</td>
 </tr>
 </tbody>
 </table>
