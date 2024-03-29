@@ -28,7 +28,7 @@ the button.
 
 ![Dice](https://github.com/benjie-git/CardStock/wiki/images/dice_3.png?raw=true)
 
-Now we'll choose the Round Rectangle tool and draw one to be one 
+Now we'll choose the Round Rectangle tool and use it to draw one 
 of the dice.  I'll hold down the Shift key while I draw it, to 
 force it to stay square.
 
@@ -62,6 +62,7 @@ center it, and empty its text as well.
 Now we just need to add a tiny bit of code to get this all working.  First off,
 since we want to generate random numbers, we'll make use of the python random
 module's randint() function.  To get access to that, we'll need to import it.
+A good place to do that is in the card's on_setup() event, which runs once when the stack starts up.
 So click on the card's background, and then click in the on_setup() event in the
 code editor, and add the line: 
 
@@ -77,8 +78,12 @@ to set the labels on the dice to show the new numbers.  We can do that with
 the following code:
 
     # Roll the dice
+    
+    # Choose 2 random numbers, 1-6
     a = randint(1,6)
     b = randint(1,6)
+    
+    # Set the text property of each label
     label_1.text = a
     label_2.text = b
 
@@ -86,12 +91,12 @@ the following code:
 
 We're also going to set the totalLabel's new text value like this:
 
-    # Show the total
+    # Show the total by setting totalLabel's text property
     totalLabel.text = "The total is " + str(a+b)
 
 ![Dice](https://github.com/benjie-git/CardStock/wiki/images/dice_11.png?raw=true)
 
-Finally, we're going to make our dice stack slightly easier to use, by letting users
+Finally, we're going to make our dice stack slightly easier to use, by also letting users
 press the space bar to roll the dice.  To do that, we'll add the card's on_key_press()
 event, and if the pressed key was the space bar, we'll tell the roll button to 
 click itself.  To do this, first click on the card background to select the card 
