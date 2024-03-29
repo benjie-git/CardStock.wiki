@@ -40,7 +40,7 @@ die.
 ![Dice](https://github.com/benjie-git/CardStock/wiki/images/dice_5.png?raw=true)
 
 
-And set its font_size to 30, and its text to be empty.
+And set its font_size to 30, alignment to Center, and its text to be empty.
 
 ![Dice](https://github.com/benjie-git/CardStock/wiki/images/dice_6.png?raw=true)
 
@@ -54,7 +54,7 @@ original die.
 
 
 Now I'll add one more text label underneath, and set its name to totalLabel,
-and empty its text as well.
+center it, and empty its text as well.
 
 ![Dice](https://github.com/benjie-git/CardStock/wiki/images/dice_8.png?raw=true)
 
