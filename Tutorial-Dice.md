@@ -66,7 +66,9 @@ A good place to do that is in the card's on_setup() event, which runs once when 
 So click on the card's background, and then click in the on_setup() event in the
 code editor, and add the line: 
 
+```python
     from random import randint
+```
 
 ![Dice](https://github.com/benjie-git/CardStock/wiki/images/dice_9.png?raw=true)
 
@@ -77,6 +79,7 @@ We want to choose two random numbers, from 1-6 -- one for each die.  And we want
 to set the labels on the dice to show the new numbers.  We can do that with 
 the following code:
 
+```python
     # Roll the dice
     
     # Choose 2 random numbers, 1-6
@@ -86,13 +89,16 @@ the following code:
     # Set the text property of each label
     label_1.text = a
     label_2.text = b
+```
 
 ![Dice](https://github.com/benjie-git/CardStock/wiki/images/dice_10.png?raw=true)
 
 We're also going to set the totalLabel's new text value like this:
 
+```python
     # Show the total by setting totalLabel's text property
     totalLabel.text = "The total is " + str(a+b)
+```
 
 ![Dice](https://github.com/benjie-git/CardStock/wiki/images/dice_11.png?raw=true)
 
@@ -106,8 +112,10 @@ object, and then click on the "+ Add Event" button in the code editor.
 
 Choose on_key_press(), to add the event.  Then add the code:
 
+```python
     if key_name == "Space":
        roll.click()
+```
 
 ![Dice](https://github.com/benjie-git/CardStock/wiki/images/dice_13.png?raw=true)
 
