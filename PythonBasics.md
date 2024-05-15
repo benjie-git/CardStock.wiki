@@ -31,6 +31,7 @@ Every value (piece of data) in Python has a type.  It could be:
 - a __float__ ("floating point" number with a decimal part) like 0.2, 2.0, 1.5, 3.1415, etc.
 - a __string__ (arbitrary text, contained in either single or double quotes) like "CardStock", 'This is some text', "I'm a double quoted string with a single quote (apostrophe) inside because a stray single quote inside of a single-quoted string confuses Python!"
 - a __list__ (a list of other pieces of python data) like [1, 2, 3], ["Anne", "Bob", "Clint", "Doug"], [28, "word", 1.5, [1, 2, 3]]
+- a __bool__ or boolean value, is just a simple True or False.  If you test a value, like checking whether `x == 3` or `x < 7`, you will get back a __bool__.
 - other types that you can learn more about later, like a __dictionary__, __function__, __bytes__, other objects
 - or in CardStock, values can be CardStock objects, like a __Card__, __Button__, __Oval__, or __TextLabel__, etc.
 
