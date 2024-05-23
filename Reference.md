@@ -1,6 +1,6 @@
 <span id="#top"></span>
 
-# CardStock v0.99.5 Reference
+# CardStock v0.99.6 Reference
 
 Below is a full listing of the CardStock-specific variables, functions,
 objects, methods and events available to you in your CardStock code.
@@ -21,18 +21,18 @@ use CardStock, see the CardStock Manual in the Help menu.
 These are the data types used by the properties, functions, and events
 in CardStock.
 
-| Type                                                                                 | Description                                                                                                                                                                                                                                   |
-|:-------------------------------------------------------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| *bool*                                                                               | A bool or boolean value holds a simple True or False.                                                                                                                                                                                         |
-| *int*                                                                                | An int or integer value holds any whole number, positive or negative.                                                                                                                                                                         |
-| *float*                                                                              | A float or floating point value holds any number, including with a decimal point.                                                                                                                                                             |
-| *string*                                                                             | A string value holds text.                                                                                                                                                                                                                    |
-| *list*                                                                               | A list value is a container that holds a list of other values.                                                                                                                                                                                |
-| *dictionary*                                                                         | A dictionary value is a container that holds named items, as key, value pairs.                                                                                                                                                                |
-| *point*                                                                              | A point value is like a list of two numbers, x and y, that describes a location in the card. For a point variable p, you can access the x value as p\[0\] or p.x, and the y value as either p\[1\] or p.y.                                    |
-| *size*                                                                               | A size value is like a list of two numbers, width and height, that describes the size of an object in the card. For a size variable s, you can access the width value as s\[0\] or s.width, and the height value as either s\[1\] or s.height |
-| *object*                                                                             | An object value can hold any CardStock object, like a button, card, or oval.                                                                                                                                                                  |
-| *button, textfield, textlabel, webview, image, oval, rect, roundrect, polygon, line* | A value of any of these types holds a CardStock object of that specific type.                                                                                                                                                                 |
+| Type                                                                                              | Description                                                                                                                                                                                                                                   |
+|:--------------------------------------------------------------------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *bool*                                                                                            | A bool or boolean value holds a simple True or False.                                                                                                                                                                                         |
+| *int*                                                                                             | An int or integer value holds any whole number, positive or negative.                                                                                                                                                                         |
+| *float*                                                                                           | A float or floating point value holds any number, including with a decimal point.                                                                                                                                                             |
+| *string*                                                                                          | A string value holds text.                                                                                                                                                                                                                    |
+| *list*                                                                                            | A list value is a container that holds a list of other values.                                                                                                                                                                                |
+| *dictionary*                                                                                      | A dictionary value is a container that holds named items, as key, value pairs.                                                                                                                                                                |
+| *point*                                                                                           | A point value is like a list of two numbers, x and y, that describes a location in the card. For a point variable p, you can access the x value as p\[0\] or p.x, and the y value as either p\[1\] or p.y.                                    |
+| *size*                                                                                            | A size value is like a list of two numbers, width and height, that describes the size of an object in the card. For a size variable s, you can access the width value as s\[0\] or s.width, and the height value as either s\[1\] or s.height |
+| *object*                                                                                          | An object value can hold any CardStock object, like a button, card, or oval.                                                                                                                                                                  |
+| *stack, card, button, textfield, textlabel, webview, image, oval, rect, roundrect, polygon, line* | A value of any of these types holds a CardStock object of that specific type. (Note that webview objects are not currently available on cardstock.run.)                                                                                       |
 
   
   
@@ -80,45 +80,6 @@ These global functions are available in all of your event code.
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
-<th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">ColorHSB(hue, saturation, brightness)</th>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><strong>hue</strong>:<em>float</em> - The hue of
-the color as a number from 0.0 to 1.0, where 0 means red, and goes up
-through the rainbow, back to red again at 1.0.<br />
-<strong>saturation</strong>:<em>float</em> - The saturation of the color
-as a number from 0.0 to 1.0, where 0 means gray and 1 means fully
-saturated color.<br />
-<strong>brightness</strong>:<em>float</em> - The brightness component of
-the color as a number from 0.0 to 1.0, where 0 means black.<br />
-</td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><em>string</em></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Returns an HTML color string of the form
-'#rrggbb'. For example <strong>ColorHSB(0, 1, 1)</strong> returns
-'#FF0000' which is bright red.</td>
-</tr>
-<tr class="even">
-<th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">ColorRGB(red, green, blue)</th>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><strong>red</strong>:<em>float</em> - The red
-component of the color as a number from 0.0 to 1.0.<br />
-<strong>green</strong>:<em>float</em> - The green component of the color
-as a number from 0.0 to 1.0.<br />
-<strong>blue</strong>:<em>float</em> - The blue component of the color
-as a number from 0.0 to 1.0.<br />
-</td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em>string</em></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Returns an HTML color string of the form
-'#rrggbb' based on the red, green, and blue values given. For example
-<strong>ColorRGB(1, 0, 0)</strong> returns '#FF0000' which is bright
-red.</td>
-</tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">Point(x, y)</th>
@@ -212,144 +173,169 @@ Returns True if Yes is clicked, and False if No is clicked.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">broadcast_message(message)</th>
+data-bgcolor="#CCCCCC">clear_focus()</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><strong>message</strong>:<em>string</em> - This
-is the message to send.<br />
-</td>
+data-bgcolor="#CCCCCC"></td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Sends the <strong>message</strong> to this card,
-and all objects on this card, causing each of their on_message events to
-run with this <strong>message</strong>.</td>
+data-bgcolor="#CCCCCC">If any TextField has focus, unfocus it, so that
+any typing will no longer be entered there.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">clear_focus()</th>
+data-bgcolor="#D0DFEE">color_hsb(hue, saturation, brightness)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"></td>
+data-bgcolor="#D0DFEE"><strong>hue</strong>:<em>float</em> - The hue of
+the color as a number from 0.0 to 1.0, where 0 means red, and goes up
+through the rainbow, back to red again at 1.0.<br />
+<strong>saturation</strong>:<em>float</em> - The saturation of the color
+as a number from 0.0 to 1.0, where 0 means gray and 1 means fully
+saturated color.<br />
+<strong>brightness</strong>:<em>float</em> - The brightness component of
+the color as a number from 0.0 to 1.0, where 0 means black.<br />
+</td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em></em></td>
+data-bgcolor="#D0DFEE"><em>string</em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">If any TextField has focus, unfocus it, so that
-any typing will no longer be entered there.</td>
+data-bgcolor="#D0DFEE">Returns an HTML color string of the form
+'#rrggbb'. For example <strong>color_hsb(0, 1, 1)</strong> returns
+'#FF0000' which is bright red.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">distance(pointA, pointB)</th>
+data-bgcolor="#CCCCCC">color_rgb(red, green, blue)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><strong>pointA</strong>:<em>point</em> - One
+data-bgcolor="#CCCCCC"><strong>red</strong>:<em>float</em> - The red
+component of the color as a number from 0.0 to 1.0.<br />
+<strong>green</strong>:<em>float</em> - The green component of the color
+as a number from 0.0 to 1.0.<br />
+<strong>blue</strong>:<em>float</em> - The blue component of the color
+as a number from 0.0 to 1.0.<br />
+</td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><em>string</em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">Returns an HTML color string of the form
+'#rrggbb' based on the red, green, and blue values given. For example
+<strong>color_rgb(1, 0, 0)</strong> returns '#FF0000' which is bright
+red.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">distance(pointA, pointB)</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"><strong>pointA</strong>:<em>point</em> - One
 location on the card.<br />
 <strong>pointB</strong>:<em>point</em> - Another location on the
 card.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><em>float</em></td>
+data-bgcolor="#D0DFEE"><em>float</em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Return the distance between
+data-bgcolor="#D0DFEE">Return the distance between
 <strong>pointA</strong> and <strong>pointB</strong>.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">get_mouse_pos()</th>
+data-bgcolor="#CCCCCC">get_mouse_pos()</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"></td>
+data-bgcolor="#CCCCCC"></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em>point</em></td>
+data-bgcolor="#CCCCCC"><em>point</em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Returns the current position of the mouse,
+data-bgcolor="#CCCCCC">Returns the current position of the mouse,
 whether or not it is inside of the stack window. This point's x and y
 values can be negative, if the mouse is to the left or below the bottom
 left corner of the stack window.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">goto_card(card)</th>
+data-bgcolor="#D0DFEE">goto_card(card)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><strong>card</strong>:<em>(object, string, or
+data-bgcolor="#D0DFEE"><strong>card</strong>:<em>(object, string, or
 int)</em> - A card object, a card name, or the number of a card to go
 to.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><em></em></td>
+data-bgcolor="#D0DFEE"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Goes to the card passed in as
+data-bgcolor="#D0DFEE">Goes to the card passed in as
 <strong>card</strong>, the card with the name passed in as
 <strong>card</strong>, or the card number passed in as
 <strong>card</strong>. This sends the on_hide_card event for the current
 card, and then the on_show_card event for the new card, or does nothing
 if there is no card with that name or number.</td>
 </tr>
-<tr class="even">
-<th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">goto_next_card()</th>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Goes to the next card in the stack. If we're
-already on the last card, then loop back to the first card. This sends
-the on_hide_card event for the current card, and then the on_show_card
-event for the new card.</td>
-</tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">goto_previous_card()</th>
+data-bgcolor="#CCCCCC">goto_next_card()</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"></td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Goes to the previous card in the stack. If we're
-already on the first card, then loop back to the last card. This sends
+data-bgcolor="#CCCCCC">Goes to the next card in the stack. If we're
+already on the last card, then loop back to the first card. This sends
 the on_hide_card event for the current card, and then the on_show_card
 event for the new card.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">is_key_pressed(key_name)</th>
+data-bgcolor="#D0DFEE">goto_previous_card()</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><strong>key_name</strong>:<em>string</em> - The
-name of the key to check.<br />
-</td>
+data-bgcolor="#D0DFEE"></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em>bool</em></td>
+data-bgcolor="#D0DFEE"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Returns <strong>True</strong> if the named
-keyboard key is currently pressed down, otherwise returns
-<strong>False</strong>.</td>
+data-bgcolor="#D0DFEE">Goes to the previous card in the stack. If we're
+already on the first card, then loop back to the last card. This sends
+the on_hide_card event for the current card, and then the on_show_card
+event for the new card.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">is_mouse_pressed()</th>
+data-bgcolor="#CCCCCC">is_key_pressed(key_name)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"></td>
+data-bgcolor="#CCCCCC"><strong>key_name</strong>:<em>string</em> - The
+name of the key to check.<br />
+</td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><em>bool</em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Returns <strong>True</strong> if the main mouse
-button is currently pressed down, or the user is touching a touch
-screen, otherwise returns <strong>False</strong>.</td>
+data-bgcolor="#CCCCCC">Returns <strong>True</strong> if the named
+keyboard key is currently pressed down, otherwise returns
+<strong>False</strong>.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">is_using_touch_screen()</th>
+data-bgcolor="#D0DFEE">is_mouse_pressed()</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"></td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><em>bool</em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Returns <strong>True</strong> if the most recent
-'mouse' event came from a touch screen, otherwise returns
-<strong>False</strong>.</td>
+data-bgcolor="#D0DFEE">Returns <strong>True</strong> if the main mouse
+button is currently pressed down, or the user is touching a touch
+screen, otherwise returns <strong>False</strong>.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">open_url(URL, in_place)</th>
+data-bgcolor="#CCCCCC">is_using_touch_screen()</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><strong>URL</strong>:<em>string</em> - This is
+data-bgcolor="#CCCCCC"></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><em>bool</em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">Returns <strong>True</strong> if the most recent
+'mouse' event came from a touch screen, otherwise returns
+<strong>False</strong>.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">open_url(URL, in_place)</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"><strong>URL</strong>:<em>string</em> - This is
 the URL to open.<br />
 <strong>in_place</strong>:<em>bool</em> - Optional parameter: When
 running in-browser after uploading your stack, if this is set to True,
@@ -357,22 +343,10 @@ the <strong>URL</strong> will open in the current tab, instead of
 opening a new tab. Defaults to False.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><em></em></td>
+data-bgcolor="#D0DFEE"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Opens the given <strong>URL</strong> in the
+data-bgcolor="#D0DFEE">Opens the given <strong>URL</strong> in the
 default browser.</td>
-</tr>
-<tr class="even">
-<th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">paste()</th>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em>list</em></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Pastes any CardStock objects in the clipboard
-from a previous Copy or Cut command onto the current card, and returns a
-list of these pasted objects.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
@@ -402,7 +376,7 @@ and exits the stack viewer program.</td>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">request_url(URL, params, headers, method,
-timeout, on_done)<br/><br/><i>(Available in CardStock v0.99.5)</i></th>
+timeout, on_done)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><strong>URL</strong>:<em>string</em> - This is
 the URL to request.<br />
@@ -470,30 +444,30 @@ already pointing.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">run_after_delay(duration, func, *args)</th>
+data-bgcolor="#CCCCCC">run_after_delay(duration, func)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><strong>duration</strong>:<em>float</em> - Number
 of seconds to delay.<br />
 <strong>func</strong>:<em>function</em> - A function to call after the
 delay.<br />
-<strong>*args</strong>:<em>any</em> - 0 or more arguments and/or keyword
-argumentss to pass into <strong>func</strong>.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><em></em></td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">This function lets your program continue running
 while a timer waits for <strong>duration</strong> seconds, and then runs
-the functions <strong>func</strong>, passing it any additional
-argumentss you add after <strong>func</strong>. Movements, animations,
-and user interaction will all continue during this time.</td>
+the functions <strong>func</strong>, passing it any additional arguments
+you add after <strong>func</strong>. Movements, animations, and user
+interaction will all continue during this time.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">run_stack(filename, cardNumber, setupValue)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><strong>filename</strong>:<em>string</em> - The
-path to a stack file to run<br />
+path to a stack file to run. On cardstock.run, a filename can be a stack
+name owned by the same user as the current stack, or a full path
+"username/StackName", like "examples/Pong".<br />
 <strong>cardNumber</strong>:<em>int</em> - An optional card number of
 the new stack to start on. This defaults to card number 1, the first
 card.<br />
@@ -504,10 +478,10 @@ into the new stack.<br />
 data-bgcolor="#D0DFEE"><em>any</em></td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">Opens the stack at the path given by the
-<strong>filename</strong> argument, and optionally starts on the card
-number specified by the <strong>cardNumber</strong> argument. If you
-include a <strong>setupValue</strong> argument, this will be passed into
-the new stack, which can access it by calling
+<strong>filename</strong> argument. Optionally starts on the card number
+specified by the <strong>cardNumber</strong> argument. If you include a
+<strong>setupValue</strong> argument, this will be passed into the new
+stack, which can access it by calling
 <strong>stack.get_setup_value()</strong>. The
 <strong>run_stack()</strong> call waits until the new stack exits by
 calling <strong>stack.return_from_stack(returnVal)</strong>, and then
@@ -548,7 +522,9 @@ of seconds to delay.<br />
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Delays the program from running for <b>duration</b> seconds.  Object animations that are already in progress or queued up will continue during this time.</td>
+data-bgcolor="#CCCCCC">Delays the program from running for
+<strong>duration</strong> seconds. Object animations that are already in
+progress or queued up will continue during this time.</td>
 </tr>
 </tbody>
 </table>
@@ -581,10 +557,10 @@ methods as, for example, object_name.size or object_name.show()
 | name       | *string*     | Every object has a **name** property. These are forced to be unique within each card, since these become the names of your object variables that you access from your code. From your code, you can get an object's name, but you can not set it.                                                                                       |
 | parent     | *object*     | **parent** is the object that contains this object. For most objects, it is the card, unless this object has been grouped, in which case its **parent** is the group object A card's **parent** is the stack. The stack has no **parent**, so stack.parent is **None**.                                                                 |
 | position   | *point*      | The **position** property is a point value that describes where on the card this object's bottom-left corner is. The first number, **x**, is how many pixels the object is from the left edge of the card. The second number, **y**, is how far up from the bottom.                                                                     |
-| rotation   | *float*      | This is the angle in degrees clockwise to rotate this object. 0 is upright. Note that not all objects can be rotated. Card and stack objects can not rotate, and text fields and web views can't rotate either.                                                                                                                         |
+| rotation   | *float*      | This is the angle in degrees clockwise to rotate this object around its center. 0 is normal/upright. Note that not all objects can be rotated, for example cards and stacks.                                                                                                                                                            |
 | size       | *size*       | The **size** property is a size value that describes how big this object is on screen. The first number, **width**, is how wide the object is, and the second number, **height**, is how tall.                                                                                                                                          |
 | speed      | *point*      | This is a point value corresponding to the current speed of the object, in pixels/second in both the **x** and **y** directions.                                                                                                                                                                                                        |
-| type       | *string*     | Every object has a **type** property. It will be one of 'button', 'textfield', 'textlabel', 'webview', 'image', 'line', 'oval', 'rect, 'roundrect', 'polygon', 'stack', 'card', 'group'. Your code can get this value, but not set it.                                                                                                  |
+| type       | *string*     | Every object has a **type** property. It will be one of 'button', 'textfield', 'textlabel', 'webview', 'image', 'line', 'oval', 'rect, 'roundrect', 'polygon', 'stack', 'card', 'group'. Your code can get this value, but not set it. (Note that webview objects are not currently available on cardstock.run.)                        |
 
   
   
@@ -610,17 +586,23 @@ methods as, for example, object_name.size or object_name.show()
 <tbody>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">animate_center(duration, end_position,
-on_finished, *args)</th>
+data-bgcolor="#CCCCCC">animate_center(duration, end_position, easing,
+on_finished)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><strong>duration</strong>:<em>float</em> - time
 in seconds for the animation to run<br />
 <strong>end_position</strong>:<em>point</em> - the destination center
-position at the end of the animation<br />
+position at the end of the animation, as a 2-item list representing an x
+and y location, like (100,140).<br />
+<strong>easing</strong>:<em>string</em> - an optional argument to allow
+controlling the animation's start and end accelerations. Using "In" or
+"InOut" will ramp up the animation speed smoothly at the start, instead
+of starting the animation at full speed. Using "Out" or "InOut" will
+ramp down the animation speed smoothly at the end. Setting easing to
+None or skipping this argument will use simple, linear animation, which
+can look abrupt, but is sometimes what you want.<br />
 <strong>on_finished</strong>:<em>function</em> - an optional function to
 run when the animation finishes<br />
-<strong>*args</strong>:<em>any</em> - 0 or more arguments and/or keyword
-argumentss to pass into <strong>on_finished</strong>.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><em></em></td>
@@ -633,17 +615,23 @@ function, if one was passed in.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">animate_position(duration, end_position,
-on_finished, *args)</th>
+data-bgcolor="#D0DFEE">animate_position(duration, end_position, easing,
+on_finished)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><strong>duration</strong>:<em>float</em> - time
 in seconds for the animation to run<br />
 <strong>end_position</strong>:<em>point</em> - the destination
-bottom-left corner position at the end of the animation<br />
+bottom-left corner position at the end of the animation, as a 2-item
+list representing an x and y location, like (100,140).<br />
+<strong>easing</strong>:<em>string</em> - an optional argument to allow
+controlling the animation's start and end accelerations. Using "In" or
+"InOut" will ramp up the animation speed smoothly at the start, instead
+of starting the animation at full speed. Using "Out" or "InOut" will
+ramp down the animation speed smoothly at the end. Setting easing to
+None or skipping this argument will use simple, linear animation, which
+can look abrupt, but is sometimes what you want.<br />
 <strong>on_finished</strong>:<em>function</em> - an optional function to
-run when the animation finishes<br />
-<strong>*args</strong>:<em>any</em> - 0 or more arguments and/or keyword
-argumentss to pass into <strong>on_finished</strong>.<br />
+run when the animation finishes.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><em></em></td>
@@ -656,7 +644,7 @@ the <strong>on_finished</strong> function, if one was passed in.</td>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">animate_rotation(duration, end_rotation,
-force_direction, on_finished, *args)</th>
+force_direction, easing, on_finished)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><strong>duration</strong>:<em>float</em> - time
 in seconds to run the animation<br />
@@ -666,10 +654,15 @@ degrees clockwise at the end of the animation<br />
 CardStock which direction you want the object to rotate. A positive
 value forces clockwise rotation, and a negative value forces
 counter-clockwise.<br />
+<strong>easing</strong>:<em>string</em> - an optional argument to allow
+controlling the animation's start and end accelerations. Using "In" or
+"InOut" will ramp up the animation speed smoothly at the start, instead
+of starting the animation at full speed. Using "Out" or "InOut" will
+ramp down the animation speed smoothly at the end. Setting easing to
+None or skipping this argument will use simple, linear animation, which
+can look abrupt, but is sometimes what you want.<br />
 <strong>on_finished</strong>:<em>function</em> - an optional function to
 run when the animation finishes.<br />
-<strong>*args</strong>:<em>any</em> - 0 or more arguments and/or keyword
-argumentss to pass into <strong>on_finished</strong>.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><em></em></td>
@@ -681,17 +674,23 @@ the <strong>on_finished</strong> function, if one was passed in.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">animate_size(duration, end_size, on_finished,
-*args)</th>
+data-bgcolor="#D0DFEE">animate_size(duration, end_size, easing,
+on_finished)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><strong>duration</strong>:<em>float</em> - time
 in seconds for the animation to run<br />
 <strong>end_size</strong>:<em>size</em> - the final size of this object
-at the end of the animation<br />
+at the end of the animation, as a 2-item list representing the width,
+and height, like (100,50).<br />
+<strong>easing</strong>:<em>string</em> - an optional argument to allow
+controlling the animation's start and end accelerations. Using "In" or
+"InOut" will ramp up the animation speed smoothly at the start, instead
+of starting the animation at full speed. Using "Out" or "InOut" will
+ramp down the animation speed smoothly at the end. Setting easing to
+None or skipping this argument will use simple, linear animation, which
+can look abrupt, but is sometimes what you want.<br />
 <strong>on_finished</strong>:<em>function</em> - an optional function to
 run when the animation finishes<br />
-<strong>*args</strong>:<em>any</em> - 0 or more arguments and/or keyword
-argumentss to pass into <strong>on_finished</strong>.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><em></em></td>
@@ -722,8 +721,8 @@ object.</td>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">clone(...)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><strong>...</strong> - optionally set more
-properties here. For example, include position=(10,10)<br />
+data-bgcolor="#D0DFEE"><strong>...</strong>:<em>Any</em> - optionally
+set more properties here. For example, include position=(10,10)<br />
 </td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><em>object</em></td>
@@ -734,36 +733,13 @@ store into a variable.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">copy()</th>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Copies this object onto the clipboard, just like
-the Edit menu Copy command.</td>
-</tr>
-<tr class="even">
-<th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">cut()</th>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Copies this object onto the clipboard and then
-deletes it, just like the Edit menu Cut command.</td>
-</tr>
-<tr class="odd">
-<th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">delete()</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"></td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Deletes this object. Like Cut, but the object
-does not get copied to the clipboard.</td>
+data-bgcolor="#CCCCCC">Deletes this object.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
@@ -865,9 +841,7 @@ data-bgcolor="#CCCCCC"></td>
 data-bgcolor="#CCCCCC"><em></em></td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">Moves this object one position closer to the back
-of the card or group it is contained in. But note that currently, all
-text fields and web views will be displayed in front of other
-objects.</td>
+of the card or group it is contained in.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
@@ -878,9 +852,7 @@ data-bgcolor="#D0DFEE"></td>
 data-bgcolor="#D0DFEE"><em></em></td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">Moves this object one position closer to the
-front of the card or group it is contained in. But note that currently,
-all text fields and web views will be displayed in front of other
-objects.</td>
+front of the card or group it is contained in.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
@@ -891,9 +863,7 @@ data-bgcolor="#CCCCCC"></td>
 data-bgcolor="#CCCCCC"><em></em></td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">Moves this object to the back of the card or
-group it is contained in, behind all other objects. But note that
-currently, all text fields and web views will be displayed in front of
-other objects.</td>
+group it is contained in, behind all other objects.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
@@ -904,9 +874,7 @@ data-bgcolor="#D0DFEE"></td>
 data-bgcolor="#D0DFEE"><em></em></td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">Moves this object to the front of the card or
-group it is contained in, in front of all other objects. But note that
-currently, all text fields and web views will be displayed in front of
-other objects.</td>
+group it is contained in, in front of all other objects.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
@@ -920,9 +888,7 @@ Index 0 is at the back.<br />
 data-bgcolor="#CCCCCC"><em></em></td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">Moves this object to the given index, in the list
-of its parent's children, with 0 being at the back. But note that
-currently, all text fields and web views will be displayed in front of
-other objects.</td>
+of its parent's children, with 0 being at the back.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
@@ -1196,10 +1162,12 @@ any of the stack's cards as stack.cardName.
 
 ### Properties
 
-| Property     | Type     | Description                                                                                                                    |
-|:-------------|:---------|:-------------------------------------------------------------------------------------------------------------------------------|
-| current_card | *object* | This is the card object that is currently visible. stack.**current_card**.number will give you the number of the current card. |
-| num_cards    | *int*    | This is the number of cards in this stack. You can read this value, but not set it.                                            |
+| Property     | Type     | Description                                                                                                                                                                                                                                                                                                                                                     |
+|:-------------|:---------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| can_save     | *bool*   | If **can_save** is **True**, the user can save the stack while running it. If it's **False**, the user can't save, so the stack will always start out in the same state. (Not currently supported on cardstock.run.)                                                                                                                                            |
+| current_card | *object* | This is the card object that is currently visible. stack.**current_card**.number will give you the number of the current card.                                                                                                                                                                                                                                  |
+| info         | *string* | You can enter info about your stack here, for example, instructions, explanation, a Change Log, License information, etc. This **info** is accessible from your code, but not settable. It's also viewable to anyone running this stack via the \[Info\] button when running on cardstock.run, or via the Stack Info menu item when running in the desktop app. |
+| num_cards    | *int*    | This is the number of cards in this stack. You can read this value, but not set it.                                                                                                                                                                                                                                                                             |
 
   
   
@@ -1243,42 +1211,57 @@ the card object.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">card_with_number(number)</th>
+data-bgcolor="#D0DFEE">broadcast_message(message)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><strong>number</strong>:<em>int</em> - the card
-number of the card to get.<br />
-</td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em>card</em></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Returns the card at card <strong>number</strong>.
-The first card is <strong>number</strong> 1.</td>
-</tr>
-<tr class="odd">
-<th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">get_setup_value()</th>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">If this stack was started by another stack
-calling run_stack() with a setupValue argument, you can call this
-<strong>get_setup_value()</strong> method to get the setupValue that was
-passed in from the calling stack. Otherwise this will return None.</td>
-</tr>
-<tr class="even">
-<th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">return_from_stack(returnValue)</th>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><strong>returnValue</strong>:<em>any</em> - An
-optional value to pass back to the previous stack, that we are returning
-to.<br />
+data-bgcolor="#D0DFEE"><strong>message</strong>:<em>string</em> - This
+is the message to send.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">If this stack was started from within another
+data-bgcolor="#D0DFEE">Sends the <strong>message</strong> to all objects
+on this card, or to all objects on all cards if called on the stack,
+causing each of the objects' on_message events to run with this
+<strong>message</strong>.</td>
+</tr>
+<tr class="odd">
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">card_with_number(number)</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><strong>number</strong>:<em>int</em> - the card
+number of the card to get.<br />
+</td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><em>card</em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">Returns the card at card <strong>number</strong>.
+The first card is <strong>number</strong> 1.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">get_setup_value()</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"><em></em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">If this stack was started by another stack
+calling run_stack() with a setupValue argument, you can call this
+<strong>get_setup_value()</strong> method to get the setupValue that was
+passed in from the calling stack. Otherwise this will return None.</td>
+</tr>
+<tr class="odd">
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">return_from_stack(returnValue)</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><strong>returnValue</strong>:<em>any</em> - An
+optional value to pass back to the previous stack, that we are returning
+to.<br />
+</td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><em></em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">If this stack was started from within another
 stack, by calling <strong>run_stack()</strong>, this function will
 immediately stop the current event without returning, exit this stack,
 and return to the previous stack. If you include a
@@ -1287,6 +1270,16 @@ stack's <strong>run_stack()</strong> call, which will now finally
 return. If the current stack was not started by a
 <strong>run_stack()</strong> call, this function does nothing, and
 returns normally.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">show_info()</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"><em></em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">Shows the stack's info property.</td>
 </tr>
 </tbody>
 </table>
@@ -1297,7 +1290,9 @@ returns normally.</td>
 
 ### Events
 
-No additional events for this object type.
+| Event                | Arguments | Description                                                                                                                                                                                                                                                                                                                                                                                                      |
+|:---------------------|:----------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| on_exit_stack(self): |           | The **on_exit_stack** event is run when the stack exits, whether from the File Close menu item, the quit() function, the stack.return_from_stack() method, or closing the running stack window. You can use this to clean up any external resources -- for example, closing files. This event needs to run quickly, so it's not able to call functions like alert(), ask_text(), ask_yes_no(), run_stack(), etc. |
 
   
   
@@ -1321,12 +1316,11 @@ object of this card as card.object_name.
 
 ### Properties
 
-| Property   | Type     | Description                                                                                                                                                              |
-|:-----------|:---------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| can_resize | *bool*   | If **can_resize** is **True**, the user can resize the stack window while running it. If it's **False**, the user can't resize the window while the stack runs.          |
-| can_save   | *bool*   | If **can_save** is **True**, the user can save the stack while running it. If it's **False**, the user can't save, so the stack will always start out in the same state. |
-| fill_color | *string* | The fill_color is used to fill in the background of this card. This can be a color word like white, or an HTML color like \#EEEEEE for a light grey.                     |
-| number     | *int*    | This is the card number of this card. The first card is **number** 1. You can read this value, but not set it.                                                           |
+| Property   | Type     | Description                                                                                                                                                                                                  |
+|:-----------|:---------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| can_resize | *bool*   | If **can_resize** is **True**, then when running, the card will automatically adjust its size to fill the browser window on cardstock.run, or on desktop, will allow the user to manually resize the window. |
+| fill_color | *string* | The fill_color is used to fill in a shape, or the background of a card. This can be a color word like white, or an HTML color like \#EEEEEE for a light grey.                                                |
+| number     | *int*    | This is the card number of this card. The first card is **number** 1. You can read this value, but not set it.                                                                                               |
 
   
   
@@ -1352,13 +1346,11 @@ object of this card as card.object_name.
 <tbody>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">add_button(name, ...)</th>
+data-bgcolor="#CCCCCC">add_button(...)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><strong>name</strong>:<em>string</em> - an
-optional argument giving the name to use for this new Button object. If
-omitted, the name will be 'button_{N}'.<br />
-<strong>...</strong> - optionally set more properties here. For example,
-include position=(10,10)<br />
+data-bgcolor="#CCCCCC"><strong>...</strong>:<em>Any</em> - optionally
+set any of the new object's properties here. For example: name="thingy",
+position=(20,200), size=(100,50)<br />
 </td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><em>button</em></td>
@@ -1368,14 +1360,13 @@ new object.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">add_group(objects, name)</th>
+data-bgcolor="#D0DFEE">add_group(objects, ...)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><strong>objects</strong>:<em>list</em> - a list
 of object, all on the same card, to include in the new group
 object.<br />
-<strong>name</strong>:<em>string</em> - an optional argument giving the
-name to use for this new Group object. If omitted, the name will be
-'group_{N}'.<br />
+<strong>...</strong>:<em>Any</em> - optionally set more properties here.
+For example: name="bundle"<br />
 </td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><em>group</em></td>
@@ -1385,13 +1376,11 @@ object.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">add_image(name, ...)</th>
+data-bgcolor="#CCCCCC">add_image(...)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><strong>name</strong>:<em>string</em> - an
-optional argument giving the name to use for this new Image object. If
-omitted, the name will be 'image_{N}'.<br />
-<strong>...</strong> - optionally set more properties here. For example,
-include position=(10,10)<br />
+data-bgcolor="#CCCCCC"><strong>...</strong>:<em>Any</em> - optionally
+set more properties here. For example: name="thingy", position=(20,200),
+size=(100,50)<br />
 </td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><em>image</em></td>
@@ -1401,18 +1390,15 @@ object.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">add_line(points, name, ...)</th>
+data-bgcolor="#D0DFEE">add_line(points, ...)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><strong>points</strong>:<em>list</em> - a list of
 points, that are the locations of each vertex along the line, relative
 to the bottom-left corner of the card. It can hold just two points to
 create a simple line segment, or more to create a more complex
 multi-segment line.<br />
-<strong>name</strong>:<em>string</em> - an optional argument giving the
-name to use for this new Line object. If omitted, the name will be
-'shape_{N}'.<br />
-<strong>...</strong> - optionally set more properties here. For example,
-include position=(10,10)<br />
+<strong>...</strong>:<em>Any</em> - optionally set more properties here.
+For example: name="thingy", position=(20,200), size=(100,50)<br />
 </td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><em>line</em></td>
@@ -1422,13 +1408,11 @@ object.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">add_oval(name, ...)</th>
+data-bgcolor="#CCCCCC">add_oval(...)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><strong>name</strong>:<em>string</em> - an
-optional argument giving the name to use for this new Oval object. If
-omitted, the name will be 'shape_{N}'.<br />
-<strong>...</strong> - optionally set more properties here. For example,
-include position=(10,10)<br />
+data-bgcolor="#CCCCCC"><strong>...</strong>:<em>Any</em> - optionally
+set more properties here. For example: name="thingy", position=(20,200),
+size=(100,50)<br />
 </td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><em>oval</em></td>
@@ -1438,17 +1422,14 @@ object.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">add_polygon(points, name, ...)</th>
+data-bgcolor="#D0DFEE">add_polygon(points, ...)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><strong>points</strong>:<em>list</em> - a list of
 points, that are the locations of each vertex along the outline of the
 polygon, relative to the bottom-left corner of the card. It must hold
 three or more points to display properly as a polygon.<br />
-<strong>name</strong>:<em>string</em> - an optional argument giving the
-name to use for this new Line object. If omitted, the name will be
-'shape_{N}'.<br />
-<strong>...</strong> - optionally set more properties here. For example,
-include position=(10,10)<br />
+<strong>...</strong>:<em>Any</em> - optionally set more properties here.
+For example: name="thingy", position=(20,200), size=(100,50)<br />
 </td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><em>polygon</em></td>
@@ -1458,13 +1439,11 @@ the new object.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">add_rectangle(name, ...)</th>
+data-bgcolor="#CCCCCC">add_rectangle(...)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><strong>name</strong>:<em>string</em> - an
-optional argument giving the name to use for this new Rectangle object.
-If omitted, the name will be 'shape_{N}'.<br />
-<strong>...</strong> - optionally set more properties here. For example,
-include position=(10,10)<br />
+data-bgcolor="#CCCCCC"><strong>...</strong>:<em>Any</em> - optionally
+set more properties here. For example: name="thingy", position=(20,200),
+size=(100,50)<br />
 </td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><em>rect</em></td>
@@ -1474,13 +1453,11 @@ new object.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">add_round_rectangle(name, ...)</th>
+data-bgcolor="#D0DFEE">add_round_rectangle(...)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><strong>name</strong>:<em>string</em> - an
-optional argument giving the name to use for this new Round Rectangle
-object. If omitted, the name will be 'shape_{N}'.<br />
-<strong>...</strong> - optionally set more properties here. For example,
-include position=(10,10)<br />
+data-bgcolor="#D0DFEE"><strong>...</strong>:<em>Any</em> - optionally
+set more properties here. For example: name="thingy", position=(20,200),
+size=(100,50)<br />
 </td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><em>roundrect</em></td>
@@ -1490,13 +1467,11 @@ returns the new object.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">add_text_field(name, ...)</th>
+data-bgcolor="#CCCCCC">add_text_field(...)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><strong>name</strong>:<em>string</em> - an
-optional argument giving the name to use for this new Text Field object.
-If omitted, the name will be 'field_{N}'.<br />
-<strong>...</strong> - optionally set more properties here. For example,
-include position=(10,10)<br />
+data-bgcolor="#CCCCCC"><strong>...</strong>:<em>Any</em> - optionally
+set more properties here. For example: name="thingy", position=(20,200),
+size=(100,50)<br />
 </td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><em>textfield</em></td>
@@ -1506,13 +1481,11 @@ the new object.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">add_text_label(name, ...)</th>
+data-bgcolor="#D0DFEE">add_text_label(...)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><strong>name</strong>:<em>string</em> - an
-optional argument giving the name to use for this new Text Label object.
-If omitted, the name will be 'label_{N}'.<br />
-<strong>...</strong> - optionally set more properties here. For example,
-include position=(10,10)<br />
+data-bgcolor="#D0DFEE"><strong>...</strong>:<em>Any</em> - optionally
+set more properties here. For example: name="thingy", position=(20,200),
+size=(100,50)<br />
 </td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><em>textlabel</em></td>
@@ -1522,13 +1495,20 @@ returns the new object.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">animate_fill_color(duration, end_color,
+data-bgcolor="#CCCCCC">animate_fill_color(duration, end_color, easing,
 on_finished)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><strong>duration</strong>:<em>float</em> - time
 in seconds for the animation to run<br />
 <strong>end_color</strong>:<em>string</em> - the final fill_color at the
 end of the animation<br />
+<strong>easing</strong>:<em>string</em> - an optional argument to allow
+controlling the animation's start and end accelerations. Using "In" or
+"InOut" will ramp up the animation speed smoothly at the start, instead
+of starting the animation at full speed. Using "Out" or "InOut" will
+ramp down the animation speed smoothly at the end. Setting easing to
+None or skipping this argument will use simple, linear animation, which
+can look abrupt, but is sometimes what you want.<br />
 <strong>on_finished</strong>:<em>function</em> - an optional function to
 run when the animation finishes.<br />
 </td>
@@ -1542,17 +1522,32 @@ the <strong>on_finished</strong> function, if one was passed in.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">stop_all_animating(property_name)</th>
+data-bgcolor="#D0DFEE">broadcast_message(message)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><strong>property_name</strong>:<em>string</em> -
+data-bgcolor="#D0DFEE"><strong>message</strong>:<em>string</em> - This
+is the message to send.<br />
+</td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"><em></em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">Sends the <strong>message</strong> to all objects
+on this card, or to all objects on all cards if called on the stack,
+causing each of the objects' on_message events to run with this
+<strong>message</strong>.</td>
+</tr>
+<tr class="odd">
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">stop_all_animating(property_name)</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><strong>property_name</strong>:<em>string</em> -
 optional name of the property to stop animating, for example: "size" or
 "position". If left blank, stops animations of all properties of this
 card and its children.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em></em></td>
+data-bgcolor="#CCCCCC"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Stops the animation specified by
+data-bgcolor="#CCCCCC">Stops the animation specified by
 <strong>property_name</strong> from running on this card and on all
 objects on this card, or if no <strong>property_name</strong> is
 specified, stops all running animations on this card and on all objects
@@ -1584,94 +1579,80 @@ mid-animation values.</td>
 <tbody>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">on_exit_stack(self):</th>
+data-bgcolor="#CCCCCC">on_hide_card(self):</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">The <strong>on_exit_stack</strong> event is run
-for all cards when the stack exits, whether from the File Close menu
-item, the quit() function, the stack.return_from_stack() method,or
-closing the stack viewer window. You can use this to clean up any
-external resources -- for example, closing files. This event needs to
-run quickly, so it's not able to call functions like alert(),
-ask_text(), ask_yes_no(), run_stack(), etc.</td>
-</tr>
-<tr class="even">
-<th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">on_hide_card(self):</th>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">The <strong>on_hide_card</strong> event is run
+data-bgcolor="#CCCCCC">The <strong>on_hide_card</strong> event is run
 when a card is hidden, right before the new card's on_show_card event is
 run, when going to another card.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">on_key_hold(self, key_name, elapsed_time):</th>
+data-bgcolor="#D0DFEE">on_key_hold(self, key_name, elapsed_time):</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><strong>key_name</strong>:<em>string</em> - The
+data-bgcolor="#D0DFEE"><strong>key_name</strong>:<em>string</em> - The
 name of the key that is still being held down<br />
 <strong>elapsed_time</strong>:<em>float</em> - This is the number of
 seconds since the key press started, or since the last time this event
 was run, normally about 0.03.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">The <strong>on_key_hold</strong> event is run
+data-bgcolor="#D0DFEE">The <strong>on_key_hold</strong> event is run
 repeatedly, while any keyboard key is pressed down. Regular keys are
 named as capital letters and digits, like 'A' or '1', and other keys
 have keyNames like 'Shift', 'Return', 'Escape', 'Left', and
 'Right'.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">on_key_press(self, key_name):</th>
+data-bgcolor="#CCCCCC">on_key_press(self, key_name):</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><strong>key_name</strong>:<em>string</em> - The
+data-bgcolor="#CCCCCC"><strong>key_name</strong>:<em>string</em> - The
 name of the pressed key<br />
 </td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">The <strong>on_key_press</strong> event is run
+data-bgcolor="#CCCCCC">The <strong>on_key_press</strong> event is run
 any time a keyboard key is pressed down. Regular keys are named as
+capital letters and digits, like 'A' or '1', and other keys have
+keyNames like 'Shift', 'Return', 'Escape', 'Left', and 'Right'.</td>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">on_key_release(self, key_name):</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"><strong>key_name</strong>:<em>string</em> - The
+name of the released key<br />
+</td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">The <strong>on_key_release</strong> event is run
+any time a pressed keyboard key is released. Regular keys are named as
 capital letters and digits, like 'A' or '1', and other keys have
 keyNames like 'Shift', 'Return', 'Escape', 'Left', and 'Right'.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">on_key_release(self, key_name):</th>
+data-bgcolor="#CCCCCC">on_resize(self, is_initial):</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><strong>key_name</strong>:<em>string</em> - The
-name of the released key<br />
-</td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">The <strong>on_key_release</strong> event is run
-any time a pressed keyboard key is released. Regular keys are named as
-capital letters and digits, like 'A' or '1', and other keys have
-keyNames like 'Shift', 'Return', 'Escape', 'Left', and 'Right'.</td>
-</tr>
-<tr class="even">
-<th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">on_resize(self, is_initial):</th>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><strong>is_initial</strong>:<em>bool</em> - True
+data-bgcolor="#CCCCCC"><strong>is_initial</strong>:<em>bool</em> - True
 if this event is running due to showing the card. False if this event is
 running due to the card being resized.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">The <strong>on_resize</strong> event is run on
+data-bgcolor="#CCCCCC">The <strong>on_resize</strong> event is run on
 the currently visible card when the stack window is resized. It is also
 run each time a card is shown, to give the card a chance to set up its
 initial layout for the current size. Your code can distinguish between
 these two cases by checking the value of
 <strong>is_initial</strong>.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">on_show_card(self):</th>
+data-bgcolor="#D0DFEE">on_show_card(self):</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"></td>
+data-bgcolor="#D0DFEE"></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">The <strong>on_show_card</strong> event is run
+data-bgcolor="#D0DFEE">The <strong>on_show_card</strong> event is run
 any time a card is shown, including when the first card is initially
 shown when the stack starts running.</td>
 </tr>
@@ -1688,13 +1669,13 @@ shown when the stack starts running.</td>
 ## Button
 
 Buttons in CardStock come in 4 styles. **Border** style buttons show
-their title centered inside of a rounded rectangle border, and when
+their **text** centered inside of a rounded rectangle border, and when
 clicked, run their on_click() event code. **Borderless** buttons behave
 the same, but are transparent and do not display a border. A
-**Checkbox** button shows its title left-justified, after a checkbox
-that shows a check when it is selected. When a user clicks a Checkbox,
-its selection state toggles between selected and not,and the object's
-on_selection_changed() event is run. A **Radio** button shows its title
+**Checkbox** button shows its text left-justified, after a checkbox that
+shows a check when it is selected. When a user clicks a Checkbox, its
+selection state toggles between selected and not,and the object's
+on_selection_changed() event is run. A **Radio** button shows its text
 left-justified, after an indicator circle, that shows a dot inside when
 it is selected. When a user clicks a Radio button, it is selected, and
 any other Radio buttons in the same Radio group are deselected, and both
@@ -1716,7 +1697,7 @@ methods as, for example, object_name.size or object_name.show()
 |:------------|:------------------------------------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | is_selected | *bool*                                    | For Border and Borderless style buttons, this is always False. For Checkbox style buttons, this is True when the Checkbox is checked. For Radio buttons, this is True when this Radio button is the selected button in its group.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | style       | *\[Border, Borderless, Checkbox, Radio\]* | Buttons with style **Border** show a rounded rectangular border, depending on your computer's operating system. This is the most commonly seen style of button. The **Borderless** style behaves the same, but is drawn without a border.You can also set style to be **Checkbox**, which allows users to alternately select and deselect this button, and it is drawn with a checkbox to show the selection state. You can set the style to **Radio**, which allows selecting only one button at a time from a group of Radio buttons, and is drawn with a round selection indicator. All **Radio** buttons with the same immediate parent (the Card, or a Group) are considered to be in the same Radio button group, and selecting any of these will automatically deselect all of the rest in the group. |
-| title       | *string*                                  | The **title** property is the visible text on the button.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| text        | *string*                                  | The **text** property holds the text content of this button, text label, or text field.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 
   
   
@@ -1804,9 +1785,9 @@ object_name.show()
 
 | Property      | Type                                   | Description                                                                                                                                                                                                                                                                                                      |
 |:--------------|:---------------------------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| alignment     | *\[Left, Center, Right\]*              | By default, text fields start aligned to the left, but you can change this property to make your text centered, or aligned to the right.                                                                                                                                                                         |
-| font          | *\[Default, Serif, Sans-Serif, Mono\]* | The **font** used for the text in this field.                                                                                                                                                                                                                                                                    |
-| font_size     | *int*                                  | The point size for the font used for the text in this field.                                                                                                                                                                                                                                                     |
+| alignment     | *\[Left, Center, Right\]*              | By default, text labels and text fields start aligned to the left, but you can change this property to make your text centered, or aligned to the right.                                                                                                                                                         |
+| font          | *\[Default, Serif, Sans-Serif, Mono\]* | The **font** used for the text in this label or field.                                                                                                                                                                                                                                                           |
+| font_size     | *int*                                  | The point size for the font used for the text in this label or field.                                                                                                                                                                                                                                            |
 | has_focus     | *bool*                                 | **True** if this TextField is focused (if it is selected for typing into), otherwise **False**. This value is not settable, but you can call the method focus() to try to focus this Field.                                                                                                                      |
 | is_bold       | *bool*                                 | Set to True if this object's text is bold.                                                                                                                                                                                                                                                                       |
 | is_editable   | *bool*                                 | By default text fields can be edited by the user. But you can set this to **False** so that the text can not be edited.                                                                                                                                                                                          |
@@ -1814,8 +1795,8 @@ object_name.show()
 | is_multiline  | *bool*                                 | By default, text fields hold only one line of text. But you can set the **is_multiline** property to **True** to let them hold multiple lines of text.                                                                                                                                                           |
 | selected_text | *string*                               | A text field's **selected_text** value is the string that is currently selected within the field's text. For example, if the text is 'Hello', and the 'He' is selected, then the **selected_text** value would be 'He'.                                                                                          |
 | selection     | *list*                                 | A text field's **selection** value is a list of 2 numbers. The first is the start position of the selection within the field's text, and the second is the position of the end of the selection. For example, if the text is 'Hello', and the 'He' is selected, then the value of **selection** would be (0, 2). |
-| text          | *string*                               | The **text** property holds the contents of this field as a string.                                                                                                                                                                                                                                              |
-| text_color    | *string*                               | The color used for the text in this field. This can be a color word like red, or an HTML color like \#333333 for dark gray.                                                                                                                                                                                      |
+| text          | *string*                               | The **text** property holds the text content of this button, text label, or text field.                                                                                                                                                                                                                          |
+| text_color    | *string*                               | The color used for the text in this text label or text field. This can be a color word like red, or an HTML color like \#333333 for dark gray.                                                                                                                                                                   |
 
   
   
@@ -1841,17 +1822,22 @@ object_name.show()
 <tbody>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">animate_font_size(duration, end_size,
-on_finished, *args)</th>
+data-bgcolor="#CCCCCC">animate_font_size(duration, end_size, easing,
+on_finished)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><strong>duration</strong>:<em>float</em> - time
 in seconds for the animation to run<br />
 <strong>end_size</strong>:<em>string</em> - the final font_size at the
 end of the animation<br />
+<strong>easing</strong>:<em>string</em> - an optional argument to allow
+controlling the animation's start and end accelerations. Using "In" or
+"InOut" will ramp up the animation speed smoothly at the start, instead
+of starting the animation at full speed. Using "Out" or "InOut" will
+ramp down the animation speed smoothly at the end. Setting easing to
+None or skipping this argument will use simple, linear animation, which
+can look abrupt, but is sometimes what you want.<br />
 <strong>on_finished</strong>:<em>function</em> - an optional function to
 run when the animation finishes.<br />
-<strong>*args</strong>:<em>any</em> - 0 or more arguments and/or keyword
-argumentss to pass into <strong>on_finished</strong>.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><em></em></td>
@@ -1863,17 +1849,22 @@ the <strong>on_finished</strong> function, if one was passed in.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">animate_text_color(duration, end_color,
-on_finished, *args)</th>
+data-bgcolor="#D0DFEE">animate_text_color(duration, end_color, easing,
+on_finished)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><strong>duration</strong>:<em>float</em> - time
 in seconds for the animation to run<br />
 <strong>end_color</strong>:<em>string</em> - the final text_color at the
 end of the animation<br />
+<strong>easing</strong>:<em>string</em> - an optional argument to allow
+controlling the animation's start and end accelerations. Using "In" or
+"InOut" will ramp up the animation speed smoothly at the start, instead
+of starting the animation at full speed. Using "Out" or "InOut" will
+ramp down the animation speed smoothly at the end. Setting easing to
+None or skipping this argument will use simple, linear animation, which
+can look abrupt, but is sometimes what you want.<br />
 <strong>on_finished</strong>:<em>function</em> - an optional function to
 run when the animation finishes.<br />
-<strong>*args</strong>:<em>any</em> - 0 or more arguments and/or keyword
-argumentss to pass into <strong>on_finished</strong>.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><em></em></td>
@@ -1953,15 +1944,15 @@ object_name.show()
 
 | Property        | Type                                   | Description                                                                                                                                                    |
 |:----------------|:---------------------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| alignment       | *\[Left, Center, Right\]*              | By default text fields start aligned to the left, but you can change this property to make your text centered, or aligned to the right.                        |
+| alignment       | *\[Left, Center, Right\]*              | By default, text labels and text fields start aligned to the left, but you can change this property to make your text centered, or aligned to the right.       |
 | can_auto_shrink | *bool*                                 | When the **can_auto_shrink** property is True, the **font_size** of the text in this label will shrink if needed, to fit into the label object's current size. |
-| font            | *\[Default, Serif, Sans-Serif, Mono\]* | The **font** used for the text in this label.                                                                                                                  |
-| font_size       | *int*                                  | The point size for the font used for the text in this label.                                                                                                   |
+| font            | *\[Default, Serif, Sans-Serif, Mono\]* | The **font** used for the text in this label or field.                                                                                                         |
+| font_size       | *int*                                  | The point size for the font used for the text in this label or field.                                                                                          |
 | is_bold         | *bool*                                 | Set to True if this object's text is bold.                                                                                                                     |
 | is_italic       | *bool*                                 | Set to True if this object's text is italic.                                                                                                                   |
 | is_underlined   | *bool*                                 | Set to True if this object's text is underlined.                                                                                                               |
-| text            | *string*                               | The **text** property is the text contents of this label.                                                                                                      |
-| text_color      | *string*                               | The color used for the text in this label. This can be a color word like red, or an HTML color like \#333333 for dark gray.                                    |
+| text            | *string*                               | The **text** property holds the text content of this button, text label, or text field.                                                                        |
+| text_color      | *string*                               | The color used for the text in this text label or text field. This can be a color word like red, or an HTML color like \#333333 for dark gray.                 |
 
   
   
@@ -1987,17 +1978,22 @@ object_name.show()
 <tbody>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">animate_font_size(duration, end_size,
-on_finished, *args)</th>
+data-bgcolor="#CCCCCC">animate_font_size(duration, end_size, easing,
+on_finished)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><strong>duration</strong>:<em>float</em> - time
 in seconds for the animation to run<br />
 <strong>end_size</strong>:<em>string</em> - the final font_size at the
 end of the animation<br />
+<strong>easing</strong>:<em>string</em> - an optional argument to allow
+controlling the animation's start and end accelerations. Using "In" or
+"InOut" will ramp up the animation speed smoothly at the start, instead
+of starting the animation at full speed. Using "Out" or "InOut" will
+ramp down the animation speed smoothly at the end. Setting easing to
+None or skipping this argument will use simple, linear animation, which
+can look abrupt, but is sometimes what you want.<br />
 <strong>on_finished</strong>:<em>function</em> - an optional function to
 run when the animation finishes.<br />
-<strong>*args</strong>:<em>any</em> - 0 or more arguments and/or keyword
-argumentss to pass into <strong>on_finished</strong>.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><em></em></td>
@@ -2009,17 +2005,22 @@ the <strong>on_finished</strong> function, if one was passed in.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">animate_text_color(duration, end_color,
-on_finished, *args)</th>
+data-bgcolor="#D0DFEE">animate_text_color(duration, end_color, easing,
+on_finished)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><strong>duration</strong>:<em>float</em> - time
 in seconds for the animation to run<br />
 <strong>end_color</strong>:<em>string</em> - the final text_color at the
 end of the animation<br />
+<strong>easing</strong>:<em>string</em> - an optional argument to allow
+controlling the animation's start and end accelerations. Using "In" or
+"InOut" will ramp up the animation speed smoothly at the start, instead
+of starting the animation at full speed. Using "Out" or "InOut" will
+ramp down the animation speed smoothly at the end. Setting easing to
+None or skipping this argument will use simple, linear animation, which
+can look abrupt, but is sometimes what you want.<br />
 <strong>on_finished</strong>:<em>function</em> - an optional function to
 run when the animation finishes.<br />
-<strong>*args</strong>:<em>any</em> - 0 or more arguments and/or keyword
-argumentss to pass into <strong>on_finished</strong>.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><em></em></td>
@@ -2239,11 +2240,12 @@ everything in the All Objects section, apply to these shape objects.
 
 ### Properties
 
-| Property      | Type     | Description                                                                                                                         |
-|:--------------|:---------|:------------------------------------------------------------------------------------------------------------------------------------|
-| pen_color     | *string* | The color used for the line or shape border. This can be a color word like red, or an HTML color like \#FF0000 for pure red.        |
-| pen_thickness | *int*    | The thickness of the line or shape border in pixels.                                                                                |
-| points        | *list*   | This is the list of points that define this line, pen, or polygon object. The other shape types do not provide access to this list. |
+| Property      | Type                                   | Description                                                                                                                         |
+|:--------------|:---------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------|
+| pen_color     | *string*                               | The color used for the line or shape border. This can be a color word like red, or an HTML color like \#FF0000 for pure red.        |
+| pen_style     | *\[Solid, Long-Dashes, Dashes, Dots\]* | The pen style of this line or shape border.                                                                                         |
+| pen_thickness | *int*                                  | The thickness of the line or shape border in pixels.                                                                                |
+| points        | *list*                                 | This is the list of points that define this line, pen, or polygon object. The other shape types do not provide access to this list. |
 
   
   
@@ -2269,17 +2271,22 @@ everything in the All Objects section, apply to these shape objects.
 <tbody>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">animate_pen_color(duration, end_color,
-on_finished, *args)</th>
+data-bgcolor="#CCCCCC">animate_pen_color(duration, end_color, easing,
+on_finished)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><strong>duration</strong>:<em>float</em> - time
 in seconds for the animation to run<br />
 <strong>end_color</strong>:<em>string</em> - the final pen color at the
 end of the animation<br />
+<strong>easing</strong>:<em>string</em> - an optional argument to allow
+controlling the animation's start and end accelerations. Using "In" or
+"InOut" will ramp up the animation speed smoothly at the start, instead
+of starting the animation at full speed. Using "Out" or "InOut" will
+ramp down the animation speed smoothly at the end. Setting easing to
+None or skipping this argument will use simple, linear animation, which
+can look abrupt, but is sometimes what you want.<br />
 <strong>on_finished</strong>:<em>function</em> - an optional function to
 run when the animation finishes.<br />
-<strong>*args</strong>:<em>any</em> - 0 or more arguments and/or keyword
-argumentss to pass into <strong>on_finished</strong>.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><em></em></td>
@@ -2292,16 +2299,21 @@ the <strong>on_finished</strong> function, if one was passed in.</td>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">animate_pen_thickness(duration, end_thickness,
-on_finished, *args)</th>
+easing, on_finished)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><strong>duration</strong>:<em>float</em> - time
 in seconds for the animation to run<br />
 <strong>end_thickness</strong>:<em>int</em> - the final pen_thickness at
 the end of the animation<br />
+<strong>easing</strong>:<em>string</em> - an optional argument to allow
+controlling the animation's start and end accelerations. Using "In" or
+"InOut" will ramp up the animation speed smoothly at the start, instead
+of starting the animation at full speed. Using "Out" or "InOut" will
+ramp down the animation speed smoothly at the end. Setting easing to
+None or skipping this argument will use simple, linear animation, which
+can look abrupt, but is sometimes what you want.<br />
 <strong>on_finished</strong>:<em>function</em> - an optional function to
 run when the animation finishes.<br />
-<strong>*args</strong>:<em>any</em> - 0 or more arguments and/or keyword
-argumentss to pass into <strong>on_finished</strong>.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><em></em></td>
@@ -2342,12 +2354,13 @@ section, apply to these shape objects.
 
 ### Properties
 
-| Property      | Type     | Description                                                                                                                          |
-|:--------------|:---------|:-------------------------------------------------------------------------------------------------------------------------------------|
-| fill_color    | *string* | The color used to fill the inside area of the shape. This can be a color word like red, or an HTML color like \#FF0000 for pure red. |
-| pen_color     | *string* | The color used for the line or shape border. This can be a color word like red, or an HTML color like \#FF0000 for pure red.         |
-| pen_thickness | *int*    | The thickness of the line or shape border in pixels.                                                                                 |
-| points        | *list*   | This is the list of points that define this line, pen, or polygon object. The other shape types do not provide access to this list.  |
+| Property      | Type                                   | Description                                                                                                                                     |
+|:--------------|:---------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------|
+| fill_color    | *string*                               | The color used to fill in a shape, or the background of a card. This can be a color word like red, or an HTML color like \#FF0000 for pure red. |
+| pen_color     | *string*                               | The color used for the line or shape border. This can be a color word like red, or an HTML color like \#FF0000 for pure red.                    |
+| pen_style     | *\[Solid, Long-Dashes, Dashes, Dots\]* | The pen style of this line or shape border.                                                                                                     |
+| pen_thickness | *int*                                  | The thickness of the line or shape border in pixels.                                                                                            |
+| points        | *list*                                 | This is the list of points that define this line, pen, or polygon object. The other shape types do not provide access to this list.             |
 
   
   
@@ -2373,17 +2386,22 @@ section, apply to these shape objects.
 <tbody>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">animate_fill_color(duration, end_color,
-on_finished, *args)</th>
+data-bgcolor="#CCCCCC">animate_fill_color(duration, end_color, easing,
+on_finished)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><strong>duration</strong>:<em>float</em> - time
 in seconds for the animation to run<br />
 <strong>end_color</strong>:<em>string</em> - the final fill_color at the
 end of the animation<br />
+<strong>easing</strong>:<em>string</em> - an optional argument to allow
+controlling the animation's start and end accelerations. Using "In" or
+"InOut" will ramp up the animation speed smoothly at the start, instead
+of starting the animation at full speed. Using "Out" or "InOut" will
+ramp down the animation speed smoothly at the end. Setting easing to
+None or skipping this argument will use simple, linear animation, which
+can look abrupt, but is sometimes what you want.<br />
 <strong>on_finished</strong>:<em>function</em> - an optional function to
 run when the animation finishes.<br />
-<strong>*args</strong>:<em>any</em> - 0 or more arguments and/or keyword
-argumentss to pass into <strong>on_finished</strong>.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><em></em></td>
@@ -2395,17 +2413,22 @@ the <strong>on_finished</strong> function, if one was passed in.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">animate_pen_color(duration, end_color,
-on_finished, *args)</th>
+data-bgcolor="#D0DFEE">animate_pen_color(duration, end_color, easing,
+on_finished)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><strong>duration</strong>:<em>float</em> - time
 in seconds for the animation to run<br />
 <strong>end_color</strong>:<em>string</em> - the final pen color at the
 end of the animation<br />
+<strong>easing</strong>:<em>string</em> - an optional argument to allow
+controlling the animation's start and end accelerations. Using "In" or
+"InOut" will ramp up the animation speed smoothly at the start, instead
+of starting the animation at full speed. Using "Out" or "InOut" will
+ramp down the animation speed smoothly at the end. Setting easing to
+None or skipping this argument will use simple, linear animation, which
+can look abrupt, but is sometimes what you want.<br />
 <strong>on_finished</strong>:<em>function</em> - an optional function to
 run when the animation finishes.<br />
-<strong>*args</strong>:<em>any</em> - 0 or more arguments and/or keyword
-argumentss to pass into <strong>on_finished</strong>.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><em></em></td>
@@ -2418,16 +2441,21 @@ the <strong>on_finished</strong> function, if one was passed in.</td>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">animate_pen_thickness(duration, end_thickness,
-on_finished, *args)</th>
+easing, on_finished)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><strong>duration</strong>:<em>float</em> - time
 in seconds for the animation to run<br />
 <strong>end_thickness</strong>:<em>int</em> - the final pen_thickness at
 the end of the animation<br />
+<strong>easing</strong>:<em>string</em> - an optional argument to allow
+controlling the animation's start and end accelerations. Using "In" or
+"InOut" will ramp up the animation speed smoothly at the start, instead
+of starting the animation at full speed. Using "Out" or "InOut" will
+ramp down the animation speed smoothly at the end. Setting easing to
+None or skipping this argument will use simple, linear animation, which
+can look abrupt, but is sometimes what you want.<br />
 <strong>on_finished</strong>:<em>function</em> - an optional function to
 run when the animation finishes.<br />
-<strong>*args</strong>:<em>any</em> - 0 or more arguments and/or keyword
-argumentss to pass into <strong>on_finished</strong>.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><em></em></td>
@@ -2468,13 +2496,14 @@ objects.
 
 ### Properties
 
-| Property      | Type     | Description                                                                                                                          |
-|:--------------|:---------|:-------------------------------------------------------------------------------------------------------------------------------------|
-| corner_radius | *int*    | The radius used to draw this round rectangle's rounded corners.                                                                      |
-| fill_color    | *string* | The color used to fill the inside area of the shape. This can be a color word like red, or an HTML color like \#FF0000 for pure red. |
-| pen_color     | *string* | The color used for the line or shape border. This can be a color word like red, or an HTML color like \#FF0000 for pure red.         |
-| pen_thickness | *int*    | The thickness of the line or shape border in pixels.                                                                                 |
-| points        | *list*   | This is the list of points that define this line, pen, or polygon object. The other shape types do not provide access to this list.  |
+| Property      | Type                                   | Description                                                                                                                                     |
+|:--------------|:---------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------|
+| corner_radius | *int*                                  | The radius used to draw this round rectangle's rounded corners.                                                                                 |
+| fill_color    | *string*                               | The color used to fill in a shape, or the background of a card. This can be a color word like red, or an HTML color like \#FF0000 for pure red. |
+| pen_color     | *string*                               | The color used for the line or shape border. This can be a color word like red, or an HTML color like \#FF0000 for pure red.                    |
+| pen_style     | *\[Solid, Long-Dashes, Dashes, Dots\]* | The pen style of this line or shape border.                                                                                                     |
+| pen_thickness | *int*                                  | The thickness of the line or shape border in pixels.                                                                                            |
+| points        | *list*                                 | This is the list of points that define this line, pen, or polygon object. The other shape types do not provide access to this list.             |
 
   
   
@@ -2501,16 +2530,21 @@ objects.
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">animate_corner_radius(duration,
-end_corner_radius, on_finished, *args)</th>
+end_corner_radius, easing, on_finished)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><strong>duration</strong>:<em>float</em> - time
 in seconds for the animation to run<br />
 <strong>end_corner_radius</strong>:<em>int</em> - the final
 corner_radius at the end of the animation<br />
+<strong>easing</strong>:<em>string</em> - an optional argument to allow
+controlling the animation's start and end accelerations. Using "In" or
+"InOut" will ramp up the animation speed smoothly at the start, instead
+of starting the animation at full speed. Using "Out" or "InOut" will
+ramp down the animation speed smoothly at the end. Setting easing to
+None or skipping this argument will use simple, linear animation, which
+can look abrupt, but is sometimes what you want.<br />
 <strong>on_finished</strong>:<em>function</em> - an optional function to
 run when the animation finishes.<br />
-<strong>*args</strong>:<em>any</em> - 0 or more arguments and/or keyword
-argumentss to pass into <strong>on_finished</strong>.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><em></em></td>
@@ -2523,17 +2557,22 @@ in.</td>
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">animate_fill_color(duration, end_color,
-on_finished, *args)</th>
+data-bgcolor="#D0DFEE">animate_fill_color(duration, end_color, easing,
+on_finished)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><strong>duration</strong>:<em>float</em> - time
 in seconds for the animation to run<br />
 <strong>end_color</strong>:<em>string</em> - the final fill_color at the
 end of the animation<br />
+<strong>easing</strong>:<em>string</em> - an optional argument to allow
+controlling the animation's start and end accelerations. Using "In" or
+"InOut" will ramp up the animation speed smoothly at the start, instead
+of starting the animation at full speed. Using "Out" or "InOut" will
+ramp down the animation speed smoothly at the end. Setting easing to
+None or skipping this argument will use simple, linear animation, which
+can look abrupt, but is sometimes what you want.<br />
 <strong>on_finished</strong>:<em>function</em> - an optional function to
 run when the animation finishes.<br />
-<strong>*args</strong>:<em>any</em> - 0 or more arguments and/or keyword
-argumentss to pass into <strong>on_finished</strong>.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><em></em></td>
@@ -2545,17 +2584,22 @@ the <strong>on_finished</strong> function, if one was passed in.</td>
 </tr>
 <tr class="odd">
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">animate_pen_color(duration, end_color,
-on_finished, *args)</th>
+data-bgcolor="#CCCCCC">animate_pen_color(duration, end_color, easing,
+on_finished)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><strong>duration</strong>:<em>float</em> - time
 in seconds for the animation to run<br />
 <strong>end_color</strong>:<em>string</em> - the final pen color at the
 end of the animation<br />
+<strong>easing</strong>:<em>string</em> - an optional argument to allow
+controlling the animation's start and end accelerations. Using "In" or
+"InOut" will ramp up the animation speed smoothly at the start, instead
+of starting the animation at full speed. Using "Out" or "InOut" will
+ramp down the animation speed smoothly at the end. Setting easing to
+None or skipping this argument will use simple, linear animation, which
+can look abrupt, but is sometimes what you want.<br />
 <strong>on_finished</strong>:<em>function</em> - an optional function to
 run when the animation finishes.<br />
-<strong>*args</strong>:<em>any</em> - 0 or more arguments and/or keyword
-argumentss to pass into <strong>on_finished</strong>.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><em></em></td>
@@ -2568,16 +2612,21 @@ the <strong>on_finished</strong> function, if one was passed in.</td>
 <tr class="even">
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">animate_pen_thickness(duration, end_thickness,
-on_finished, *args)</th>
+easing, on_finished)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><strong>duration</strong>:<em>float</em> - time
 in seconds for the animation to run<br />
 <strong>end_thickness</strong>:<em>int</em> - the final pen_thickness at
 the end of the animation<br />
+<strong>easing</strong>:<em>string</em> - an optional argument to allow
+controlling the animation's start and end accelerations. Using "In" or
+"InOut" will ramp up the animation speed smoothly at the start, instead
+of starting the animation at full speed. Using "Out" or "InOut" will
+ramp down the animation speed smoothly at the end. Setting easing to
+None or skipping this argument will use simple, linear animation, which
+can look abrupt, but is sometimes what you want.<br />
 <strong>on_finished</strong>:<em>function</em> - an optional function to
 run when the animation finishes.<br />
-<strong>*args</strong>:<em>any</em> - 0 or more arguments and/or keyword
-argumentss to pass into <strong>on_finished</strong>.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><em></em></td>

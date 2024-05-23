@@ -1,4 +1,4 @@
-# CardStock v0.99.4 Manual
+# CardStock v0.99.6 Manual
 
 **CardStock** is a cross-platform tool for quickly and easily building
 and running graphical desktop applications. It provides a
@@ -27,13 +27,14 @@ as one piece, and that group becomes a new object itself.
 The CardStock Designer application is where you design, build, draw, and
 code your CardStock programs. The Designer window is split into two main
 parts. On the left is your stack, that shows the currently selected card
-and its objects. On the right is the control panel. The top of the
-control panel lets you choose an editing tool.
+and its objects. On the right is the control panel. Along the top are
+controls that let you move between cards, test-run your stack, and
+choose an editing tool.
 
-The first is the hand tool, which lets you select, move, rotate, and
-resize objects, and edit their properties and code. Select an object by
-clicking it, and add or remove objects from the selection by
-Shift-clicking them. You can also drag out a selection rectangle to
+The first tool is the selection/hand tool, which lets you select, move,
+rotate, and resize objects, and edit their properties and code. Select
+an object by clicking it, and add or remove objects from the selection
+by Shift-clicking them. You can also drag out a selection rectangle to
 select all objects whose centers it contains. You can also cycle
 forwards and backwards through objects on the current card using Tab and
 Shift-Tab. While objects are selected, you can use the Object menu items
@@ -52,8 +53,9 @@ constrain rotation to multiples of 5 degrees by holding down the Shift
 key.
 
 The next five tools are the button, text field, web view, image, and
-text label tools. These each let you create that type of object, by
-drawing out the new object's shape on the card on the left. You can
+text label tools. (Note that web-views are not currently supported on
+cardstock.run.) These tools each let you create that type of object, by
+drawing out the new object's shape on the card on the left. You can also
 double-click a text field or text label to edit its text in-place on the
 card. Note that you can set a Button object's style, to make it it
 appear and behave as either a regular button with a Border, a Borderless
@@ -85,28 +87,22 @@ button in the control panel. They are:
 - G for Poly**G**on
 - L for **L**ine
 
-The area in the control panel below the tools changes depending on which
-tool you're using, and which objects are selected in the card. When a
-drawing tool is selected, the control panel offers you settings to
-choose the pen color, pen thickness, and fill color for the shapes you
-draw next. Then click and drag out the shape you want to add to the
-card.
-
-When you select a single object in your card, the control panel will
-show the two main object editing areas: The property editor shows, and
-lets you edit, a list of the selected object's properties, like name,
-size, position on the card, colors, etc. Below the property editor is
-the code editor. The code editor lets you view and edit the code that
-runs when events are triggered for this object. For example, if you
-select a button object, you could edit the code for its **on_click**
-event, which runs when that button is clicked. In between the two
-editors is the Context Help box. This shows information about the most
-recently selected property or event, or the last autocompleted term in
-the code editor. You can resize the Context Help box by dragging the
-bottom-right, blue corner, and can hide it using the command in
-CardStock's Help Menu if you already know the info it's telling you, you
-want the space back, or its incessant helpfulness otherwise offends your
-sensibilities.
+To the right of your card editor is the control panel. When you select a
+single object in your card, the control panel will show the two main
+object editing areas: The property editor shows, and lets you edit, a
+list of the selected object's properties, like name, size, position on
+the card, colors, etc. Below the property editor is the code editor. The
+code editor lets you view and edit the code that runs when events are
+triggered for this object. For example, if you select a button object,
+you could edit the code for its **on_click** event, which runs when that
+button is clicked. In between the two editors is the Context Help box.
+(On cardstock.run, this is actually located on the bottom left of the
+page.) This shows information about the most recently selected property
+or event, or the last autocompleted term in the code editor. You can
+resize the Context Help box by dragging the bottom-right, blue corner,
+and can hide it using the command in CardStock's Help Menu if you
+already know the info it's telling you, you want the space back, or its
+incessant helpfulness otherwise offends your sensibilities.
 
   
   
@@ -118,10 +114,10 @@ shape, group, etc., has properties that you can change in the property
 editor when that object is selected. You can change things like the
 object's position and size. And each type of object also has its own
 specific properties. For example, a card has a **fill_color**, and a
-button has a **title**. Each object also has a name, which is how you
-control it from your python code. CardStock makes sure that these names
-are unique within each card. See the CardStock Reference for a
-description of each property, for each type of object.
+button has a **text** property. Each object also has a name, which is
+how you control it from your python code. CardStock makes sure that
+these names are unique within each card. See the CardStock Reference for
+a description of each property, for each type of object.
 
   
   
@@ -146,21 +142,21 @@ when they each get run.
 In your python event-handling code, you have access to all of the
 objects in your stack, including their properties and methods, and some
 global variables and functions that are always available. So if your
-button is called yes_button, you could write **yes_button.title =
-"Done"** to change your button's title to the string "Done". You can
-also use the variables that are passed into each event function, which
-are listed inside the parentheses after the event name. All events
-receive a variable called self, which refers to the object who's event
-is being run. So in a button's on_click(self) code, self refers to that
-button object. In a card's on_show_card(self) code, self will refer to
-that card object. Some events also receive other relevant information,
-for example, on_key_press(self, key_name) includes key_name, so that
-your code can see which key was pressed, and on_mouse_move(self,
-mouse_pos) includes the current mouse position as a variable called
-mouse_pos. See the CardStock Reference for a list of all variables that
-are automatically provided to your code. You can of course also create
-your own variables as well. It is suggested that when you do, you set up
-the starting value of each variable in one of your objects' on_setup()
+button is called yes_button, you could write **yes_button.text =
+"Done"** to change your button's text to the string "Done". You can also
+use the variables that are passed into each event function, which are
+listed inside the parentheses after the event name. All events receive a
+variable called self, which refers to the object who's event is being
+run. So in a button's on_click(self) code, self refers to that button
+object. In a card's on_show_card(self) code, self will refer to that
+card object. Some events also receive other relevant information, for
+example, on_key_press(self, key_name) includes key_name, so that your
+code can see which key was pressed, and on_mouse_move(self, mouse_pos)
+includes the current mouse position as a variable called mouse_pos. See
+the CardStock Reference for a list of all variables that are
+automatically provided to your code. You can of course also create your
+own variables as well. It is suggested that when you do, you set up the
+starting value of each variable in one of your objects' on_setup()
 events, to make sure that it will always have a value, from the very
 beginning of your stack running.
 
@@ -178,8 +174,9 @@ often. The on_resize() event runs on a card object when the stack window
 is resized while that card is shown, to give your stack a chance to
 re-layout objects based on the new card size. The on_message() event
 runs on an object when any of your other code calls that object's
-object.send_message() method, or calls the broadcast_message() function,
-which sends the message to all objects in the stack.
+object.send_message() method, or calls the broadcast_message() method on
+this object's card, or on the stack, which sends the message to all
+objects on the card or the whole stack, respectively.
 
 The on_key_press() and on_key_release() events of the current card run
 when a keyboard key is pressed down, and released, respectively. And
@@ -283,15 +280,15 @@ by gravity is to give the object a speed, and then add a line like
 ## Web Views
 
 CardStock also allows you to embed web pages into your stacks, using Web
-View objects. But note that currently WebViews only work when your stack
-is run as a program on your computer, and not when uploaded and run
-through the cardstock.run site. You can set the URL property of a Web
-View, and it will load the web page at that URL. Or you can set the HTML
-property of a Web View, and it will display that HTML. You can restrict
-a Web View to only allow loading pages from a specific set of hosts, by
-setting its allowed_hosts property. For example, if you only want to
-allow loading pages from my-fun-game.com, then you can set webview_1.URL
-to https://my-fun-game.com/starting-page.html, and set
+View objects. But note that currently Web Views only work when your
+stack is run as a program on your computer, and not on the cardstock.run
+website. You can set the URL property of a Web View, and it will load
+the web page at that URL. Or you can set the HTML property of a Web
+View, and it will display that HTML. You can restrict a Web View to only
+allow loading pages from a specific set of hosts, by setting its
+allowed_hosts property. For example, if you only want to allow loading
+pages from my-fun-game.com, then you can set webview_1.URL to
+https://my-fun-game.com/starting-page.html, and set
 webview_1.allowed_hosts to \['my-fun-game.com'\]. This way it will not
 allow users to navigate off of the my-fun-game.com site.
 
@@ -338,7 +335,7 @@ current card's properties, and then on the "children" row to see all
 objects on that card. Then on a button's row to see all the properties
 of that button. For rows representing numbers, strings, boolean values,
 etc., you can click on the row's value to edit it live, while your stack
-is running.
+is running. (This feature is not currently available on cardstock.run.)
 
 If any errors occur while running your stack, error messages will be
 written to the console window, and then after you return to the
@@ -350,7 +347,8 @@ editor for that event.
 If you want to look at all of your code at once, instead of only at one
 object's code at a time, you can open the All Code window from the Help
 menu. Clicking a line in the All Code editor will take you to that line
-of that object's event code in the code editor.
+of that object's event code in the code editor. (This feature is not
+currently available on cardstock.run.)
 
 Note that CardStock has a full Find and Replace system, that lets you
 find, and optionally replace, strings in your code and properties
