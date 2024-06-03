@@ -1,4 +1,4 @@
-# CardStock v0.99.1 Tutorial - Dice
+# CardStock v0.99.6 Tutorial - Dice
 
 Here is an example of what it takes to build a simple, but 
 complete stack.  Today's project is a dice roller.  
@@ -22,9 +22,8 @@ end of the fill_color row in the property editor.
 
 Now we'll click the Button tool (next-door to the Hand tool),
 and drag out our Roll button.  We'll set its name to roll, 
-and its title to Roll.  An object's name is what we'll use later in our
-code to refer to this object.  A button's title is the text displayed in 
-the button. 
+and its text to Roll.  An object's name is what we'll use later in our
+code to refer to this object.  A button's text property is the text displayed in the button. 
 
 ![Dice](https://github.com/benjie-git/CardStock/wiki/images/dice_3.png?raw=true)
 
