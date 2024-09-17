@@ -65,8 +65,8 @@ The next six tools are the drawing tools, which let you draw with a pen,
 drag out an oval, a rectangle, a rounded rectangle, a polygon, or a
 line. While creating a shape, you can hold down the Shift key to
 constrain ovals and rectangles to being circles and squares, and to make
-new lines stay perfectly horizontal, vertical, or 45° diagonal. After
-creating an object, CardStock will switch back to the Hand tool.
+new lines stay perfectly horizontal, vertical, or 45 degrees diagonal.
+After creating an object, CardStock will switch back to the Hand tool.
 Pressing Escape in the Designer will also always return you to the Hand
 tool.
 

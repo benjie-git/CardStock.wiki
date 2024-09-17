@@ -21,18 +21,18 @@ use CardStock, see the CardStock Manual in the Help menu.
 These are the data types used by the properties, functions, and events
 in CardStock.
 
-| Type                                                                                              | Description                                                                                                                                                                                                                                   |
-|:--------------------------------------------------------------------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| *bool*                                                                                            | A bool or boolean value holds a simple True or False.                                                                                                                                                                                         |
-| *int*                                                                                             | An int or integer value holds any whole number, positive or negative.                                                                                                                                                                         |
-| *float*                                                                                           | A float or floating point value holds any number, including with a decimal point.                                                                                                                                                             |
-| *string*                                                                                          | A string value holds text.                                                                                                                                                                                                                    |
-| *list*                                                                                            | A list value is a container that holds a list of other values.                                                                                                                                                                                |
-| *dictionary*                                                                                      | A dictionary value is a container that holds named items, as key, value pairs.                                                                                                                                                                |
-| *point*                                                                                           | A point value is like a list of two numbers, x and y, that describes a location in the card. For a point variable p, you can access the x value as p\[0\] or p.x, and the y value as either p\[1\] or p.y.                                    |
-| *size*                                                                                            | A size value is like a list of two numbers, width and height, that describes the size of an object in the card. For a size variable s, you can access the width value as s\[0\] or s.width, and the height value as either s\[1\] or s.height |
-| *object*                                                                                          | An object value can hold any CardStock object, like a button, card, or oval.                                                                                                                                                                  |
-| *stack, card, button, textfield, textlabel, webview, image, oval, rect, roundrect, polygon, line* | A value of any of these types holds a CardStock object of that specific type. (Note that webview objects are not currently available on cardstock.run.)                                                                                       |
+| Type | Description |
+|:---|:---|
+| *bool* | A bool or boolean value holds a simple True or False. |
+| *int* | An int or integer value holds any whole number, positive or negative. |
+| *float* | A float or floating point value holds any number, including with a decimal point. |
+| *string* | A string value holds text. |
+| *list* | A list value is a container that holds a list of other values. |
+| *dictionary* | A dictionary value is a container that holds named items, as key, value pairs. |
+| *point* | A point value is like a list of two numbers, x and y, that describes a location in the card. For a point variable p, you can access the x value as p\[0\] or p.x, and the y value as either p\[1\] or p.y. |
+| *size* | A size value is like a list of two numbers, width and height, that describes the size of an object in the card. For a size variable s, you can access the width value as s\[0\] or s.width, and the height value as either s\[1\] or s.height |
+| *object* | An object value can hold any CardStock object, like a button, card, or oval. |
+| *stack, card, button, textfield, textlabel, webview, image, oval, rect, roundrect, polygon, line* | A value of any of these types holds a CardStock object of that specific type. (Note that webview objects are not currently available on cardstock.run.) |
 
   
   
@@ -47,11 +47,11 @@ These global variables are available in all of your event code. There
 are also variables for each object on the current card. And you can
 access objects on other cards as, for example, stack.card_3.button_1.
 
-| Variable | Type     | Description                                                                                                                                     |
-|:---------|:---------|:------------------------------------------------------------------------------------------------------------------------------------------------|
-| card     | *card*   | The **card** is the object that represents the currently loaded card in your stack. You can access the objects on this card as card.objectName. |
-| self     | *object* | In any object's event code, **self** always refers to the object that contains this code.                                                       |
-| stack    | *stack*  | The **stack** is the object that represents your whole program. You can access cards in this stack as stack.cardName.                           |
+| Variable | Type | Description |
+|:---|:---|:---|
+| card | *card* | The **card** is the object that represents the currently loaded card in your stack. You can access the objects on this card as card.objectName. |
+| self | *object* | In any object's event code, **self** always refers to the object that contains this code. |
+| stack | *stack* | The **stack** is the object that represents your whole program. You can access cards in this stack as stack.cardName. |
 
   
   
@@ -72,7 +72,7 @@ These global functions are available in all of your event code.
 <col style="width: 25%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th style="text-align: left;" data-valign="top">Method</th>
 <th style="text-align: left;" data-valign="top">Arguments</th>
 <th style="text-align: left;" data-valign="top">Return</th>
@@ -80,7 +80,7 @@ These global functions are available in all of your event code.
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">Point(x, y)</th>
 <td style="text-align: left;" data-valign="top"
@@ -94,7 +94,7 @@ data-bgcolor="#CCCCCC"><em>point</em></td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">Returns a point object.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">Size(width, height)</th>
 <td style="text-align: left;" data-valign="top"
@@ -108,7 +108,7 @@ data-bgcolor="#D0DFEE"><em>size</em></td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">Returns a size object.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">alert(message)</th>
 <td style="text-align: left;" data-valign="top"
@@ -121,7 +121,7 @@ data-bgcolor="#CCCCCC"><em></em></td>
 data-bgcolor="#CCCCCC">Shows an alert dialog to the user, with the
 <strong>message</strong> you provide, and offers an OK button.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">angle_from_points(pointA, pointB)</th>
 <td style="text-align: left;" data-valign="top"
@@ -139,7 +139,7 @@ card, and the line from <strong>pointA</strong> to
 the rotation angle to use to point an object at <strong>pointA</strong>
 towards <strong>pointB</strong>.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">ask_text(message, defaultResponse)</th>
 <td style="text-align: left;" data-valign="top"
@@ -157,7 +157,7 @@ response, along with Ok and Cancel buttons. Returns the user-entered
 text in the response field if the Ok button is clicked, or None if
 Cancel is clicked.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">ask_yes_no(message)</th>
 <td style="text-align: left;" data-valign="top"
@@ -171,7 +171,7 @@ data-bgcolor="#D0DFEE">Shows an alert dialog to the user, with the
 <strong>message</strong> you provide, and offers Yes and No buttons.
 Returns True if Yes is clicked, and False if No is clicked.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">clear_focus()</th>
 <td style="text-align: left;" data-valign="top"
@@ -182,7 +182,7 @@ data-bgcolor="#CCCCCC"><em></em></td>
 data-bgcolor="#CCCCCC">If any TextField has focus, unfocus it, so that
 any typing will no longer be entered there.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">color_hsb(hue, saturation, brightness)</th>
 <td style="text-align: left;" data-valign="top"
@@ -202,7 +202,7 @@ data-bgcolor="#D0DFEE">Returns an HTML color string of the form
 '#rrggbb'. For example <strong>color_hsb(0, 1, 1)</strong> returns
 '#FF0000' which is bright red.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">color_rgb(red, green, blue)</th>
 <td style="text-align: left;" data-valign="top"
@@ -221,7 +221,7 @@ data-bgcolor="#CCCCCC">Returns an HTML color string of the form
 <strong>color_rgb(1, 0, 0)</strong> returns '#FF0000' which is bright
 red.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">distance(pointA, pointB)</th>
 <td style="text-align: left;" data-valign="top"
@@ -236,7 +236,7 @@ data-bgcolor="#D0DFEE"><em>float</em></td>
 data-bgcolor="#D0DFEE">Return the distance between
 <strong>pointA</strong> and <strong>pointB</strong>.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">get_mouse_pos()</th>
 <td style="text-align: left;" data-valign="top"
@@ -249,7 +249,7 @@ whether or not it is inside of the stack window. This point's x and y
 values can be negative, if the mouse is to the left or below the bottom
 left corner of the stack window.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">goto_card(card)</th>
 <td style="text-align: left;" data-valign="top"
@@ -267,7 +267,7 @@ data-bgcolor="#D0DFEE">Goes to the card passed in as
 card, and then the on_show_card event for the new card, or does nothing
 if there is no card with that name or number.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">goto_next_card()</th>
 <td style="text-align: left;" data-valign="top"
@@ -280,7 +280,7 @@ already on the last card, then loop back to the first card. This sends
 the on_hide_card event for the current card, and then the on_show_card
 event for the new card.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">goto_previous_card()</th>
 <td style="text-align: left;" data-valign="top"
@@ -293,7 +293,7 @@ already on the first card, then loop back to the last card. This sends
 the on_hide_card event for the current card, and then the on_show_card
 event for the new card.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">is_key_pressed(key_name)</th>
 <td style="text-align: left;" data-valign="top"
@@ -307,7 +307,7 @@ data-bgcolor="#CCCCCC">Returns <strong>True</strong> if the named
 keyboard key is currently pressed down, otherwise returns
 <strong>False</strong>.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">is_mouse_pressed()</th>
 <td style="text-align: left;" data-valign="top"
@@ -319,7 +319,7 @@ data-bgcolor="#D0DFEE">Returns <strong>True</strong> if the main mouse
 button is currently pressed down, or the user is touching a touch
 screen, otherwise returns <strong>False</strong>.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">is_using_touch_screen()</th>
 <td style="text-align: left;" data-valign="top"
@@ -331,7 +331,7 @@ data-bgcolor="#CCCCCC">Returns <strong>True</strong> if the most recent
 'mouse' event came from a touch screen, otherwise returns
 <strong>False</strong>.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">open_url(URL, in_place)</th>
 <td style="text-align: left;" data-valign="top"
@@ -348,7 +348,7 @@ data-bgcolor="#D0DFEE"><em></em></td>
 data-bgcolor="#D0DFEE">Opens the given <strong>URL</strong> in the
 default browser.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">play_sound(file)</th>
 <td style="text-align: left;" data-valign="top"
@@ -362,7 +362,7 @@ data-bgcolor="#CCCCCC"><em></em></td>
 data-bgcolor="#CCCCCC">Starts playing the .wav formatted sound file at
 location <strong>file</strong>.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">quit()</th>
 <td style="text-align: left;" data-valign="top"
@@ -373,7 +373,7 @@ data-bgcolor="#D0DFEE"><em></em></td>
 data-bgcolor="#D0DFEE">Stops running the stack, closes the stack window,
 and exits the stack viewer program.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">request_url(URL, params, headers, method,
 timeout, on_done)</th>
@@ -424,7 +424,7 @@ back<br />
 jokeJson = request_url("https://geek-jokes.sameerkumar.website/api",
 params={"format": "json"})</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">rotate_point(point, angle)</th>
 <td style="text-align: left;" data-valign="top"
@@ -442,7 +442,7 @@ around the point (0,0). This is useful to, for example, set the speed of
 a cannonball that should be moving in the direction that a cannon is
 already pointing.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">run_after_delay(duration, func)</th>
 <td style="text-align: left;" data-valign="top"
@@ -460,7 +460,7 @@ the functions <strong>func</strong>, passing it any additional arguments
 you add after <strong>func</strong>. Movements, animations, and user
 interaction will all continue during this time.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">run_stack(filename, cardNumber, setupValue)</th>
 <td style="text-align: left;" data-valign="top"
@@ -488,7 +488,7 @@ calling <strong>stack.return_from_stack(returnVal)</strong>, and then
 this <strong>run_stack()</strong> call returns that returnVal value, or
 None if no returnValue was given.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">stop_sound()</th>
 <td style="text-align: left;" data-valign="top"
@@ -498,7 +498,7 @@ data-bgcolor="#CCCCCC"><em></em></td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">Stops all currently playing sounds.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">time()</th>
 <td style="text-align: left;" data-valign="top"
@@ -512,7 +512,7 @@ matter, since most often, you'll store the time at one point in your
 program, and then compare it to the new time somewhere else, to
 determine the difference.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">wait(duration)</th>
 <td style="text-align: left;" data-valign="top"
@@ -548,19 +548,19 @@ methods as, for example, object_name.size or object_name.show()
 
 ### Properties
 
-| Property   | Type         | Description                                                                                                                                                                                                                                                                                                                             |
-|:-----------|:-------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| center     | *point*      | The **center** property is a point value that describes where on the card this object's center point is. The first number, **x**, is how many pixels the object's center is from the left edge of the card. The second number, **y**, is how far up from the bottom. This value is not stored, but computed based on position and size. |
-| children   | *list*       | **children** is the list of objects that this object contains. A stack has children that are cards. A card and a group can both have children objects. Other objects have no children.                                                                                                                                                  |
-| data       | *dictionary* | Every object has a **data** property. It is a dictionary that allows you to persistently store arbitrary data in any object within a stack that has **can_save** set to True.                                                                                                                                                           |
-| is_visible | *bool*       | **True** if this object **is_visible**, or **False** if it is hidden. If this object is in a group that has been hidden, this object's **is_visible** property will be **False** as well.                                                                                                                                               |
-| name       | *string*     | Every object has a **name** property. These are forced to be unique within each card, since these become the names of your object variables that you access from your code. From your code, you can get an object's name, but you can not set it.                                                                                       |
-| parent     | *object*     | **parent** is the object that contains this object. For most objects, it is the card, unless this object has been grouped, in which case its **parent** is the group object A card's **parent** is the stack. The stack has no **parent**, so stack.parent is **None**.                                                                 |
-| position   | *point*      | The **position** property is a point value that describes where on the card this object's bottom-left corner is. The first number, **x**, is how many pixels the object is from the left edge of the card. The second number, **y**, is how far up from the bottom.                                                                     |
-| rotation   | *float*      | This is the angle in degrees clockwise to rotate this object around its center. 0 is normal/upright. Note that not all objects can be rotated, for example cards and stacks.                                                                                                                                                            |
-| size       | *size*       | The **size** property is a size value that describes how big this object is on screen. The first number, **width**, is how wide the object is, and the second number, **height**, is how tall.                                                                                                                                          |
-| speed      | *point*      | This is a point value corresponding to the current speed of the object, in pixels/second in both the **x** and **y** directions.                                                                                                                                                                                                        |
-| type       | *string*     | Every object has a **type** property. It will be one of 'button', 'textfield', 'textlabel', 'webview', 'image', 'line', 'oval', 'rect, 'roundrect', 'polygon', 'stack', 'card', 'group'. Your code can get this value, but not set it. (Note that webview objects are not currently available on cardstock.run.)                        |
+| Property | Type | Description |
+|:---|:---|:---|
+| center | *point* | The **center** property is a point value that describes where on the card this object's center point is. The first number, **x**, is how many pixels the object's center is from the left edge of the card. The second number, **y**, is how far up from the bottom. This value is not stored, but computed based on position and size. |
+| children | *list* | **children** is the list of objects that this object contains. A stack has children that are cards. A card and a group can both have children objects. Other objects have no children. |
+| data | *dictionary* | Every object has a **data** property. It is a dictionary that allows you to persistently store arbitrary data in any object within a stack that has **can_save** set to True. |
+| is_visible | *bool* | **True** if this object **is_visible**, or **False** if it is hidden. If this object is in a group that has been hidden, this object's **is_visible** property will be **False** as well. |
+| name | *string* | Every object has a **name** property. These are forced to be unique within each card, since these become the names of your object variables that you access from your code. From your code, you can get an object's name, but you can not set it. |
+| parent | *object* | **parent** is the object that contains this object. For most objects, it is the card, unless this object has been grouped, in which case its **parent** is the group object A card's **parent** is the stack. The stack has no **parent**, so stack.parent is **None**. |
+| position | *point* | The **position** property is a point value that describes where on the card this object's bottom-left corner is. The first number, **x**, is how many pixels the object is from the left edge of the card. The second number, **y**, is how far up from the bottom. |
+| rotation | *float* | This is the angle in degrees clockwise to rotate this object around its center. 0 is normal/upright. Note that not all objects can be rotated, for example cards and stacks. |
+| size | *size* | The **size** property is a size value that describes how big this object is on screen. The first number, **width**, is how wide the object is, and the second number, **height**, is how tall. |
+| speed | *point* | This is a point value corresponding to the current speed of the object, in pixels/second in both the **x** and **y** directions. |
+| type | *string* | Every object has a **type** property. It will be one of 'button', 'textfield', 'textlabel', 'webview', 'image', 'line', 'oval', 'rect, 'roundrect', 'polygon', 'stack', 'card', 'group'. Your code can get this value, but not set it. (Note that webview objects are not currently available on cardstock.run.) |
 
   
   
@@ -576,7 +576,7 @@ methods as, for example, object_name.size or object_name.show()
 <col style="width: 25%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th style="text-align: left;" data-valign="top">Method</th>
 <th style="text-align: left;" data-valign="top">Arguments</th>
 <th style="text-align: left;" data-valign="top">Return</th>
@@ -584,7 +584,7 @@ methods as, for example, object_name.size or object_name.show()
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">animate_center(duration, end_position, easing,
 on_finished)</th>
@@ -613,7 +613,7 @@ from its current position to have its center at
 When the animation completes, runs the <strong>on_finished</strong>
 function, if one was passed in.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">animate_position(duration, end_position, easing,
 on_finished)</th>
@@ -641,7 +641,7 @@ from its current position to <strong>end_position</strong>, over
 <strong>duration</strong> seconds. When the animation completes, runs
 the <strong>on_finished</strong> function, if one was passed in.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">animate_rotation(duration, end_rotation,
 force_direction, easing, on_finished)</th>
@@ -672,7 +672,7 @@ data-bgcolor="#CCCCCC">Visually animates changing this object's
 <strong>duration</strong> seconds. When the animation completes, runs
 the <strong>on_finished</strong> function, if one was passed in.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">animate_size(duration, end_size, easing,
 on_finished)</th>
@@ -700,7 +700,7 @@ this object from its current size to <strong>end_size</strong>, over
 <strong>duration</strong> seconds. When the animation completes, runs
 the <strong>on_finished</strong> function, if one was passed in.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">child_with_base_name(baseName)</th>
 <td style="text-align: left;" data-valign="top"
@@ -717,7 +717,7 @@ button_2, etc.,then you can call each group's
 group.child_with_base_name('button') to get that group's button
 object.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">clone(...)</th>
 <td style="text-align: left;" data-valign="top"
@@ -731,7 +731,7 @@ data-bgcolor="#D0DFEE">Duplicates this object, and updates the new
 object's name to be unique, and then returns the new object for you to
 store into a variable.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">delete()</th>
 <td style="text-align: left;" data-valign="top"
@@ -741,7 +741,7 @@ data-bgcolor="#CCCCCC"><em></em></td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">Deletes this object.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">flip_horizontal()</th>
 <td style="text-align: left;" data-valign="top"
@@ -752,7 +752,7 @@ data-bgcolor="#D0DFEE"><em></em></td>
 data-bgcolor="#D0DFEE">Flips the object horizontally. This only visibly
 changes cards, images, groups, and some shapes.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">flip_vertical()</th>
 <td style="text-align: left;" data-valign="top"
@@ -763,7 +763,7 @@ data-bgcolor="#CCCCCC"><em></em></td>
 data-bgcolor="#CCCCCC">Flips the object vertically. This only visibly
 changes cards, images, groups, and some shapes.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">get_code_for_event(eventName)</th>
 <td style="text-align: left;" data-valign="top"
@@ -778,7 +778,7 @@ code for the given <strong>eventName</strong>. For example,
 button_1.get_code_for_event('on_click') will return the code in the
 object named button_1 for the 'on_click' event.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">hide()</th>
 <td style="text-align: left;" data-valign="top"
@@ -788,7 +788,7 @@ data-bgcolor="#CCCCCC"><em></em></td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">Hides this object if it was visible.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">is_touching(other)</th>
 <td style="text-align: left;" data-valign="top"
@@ -802,7 +802,7 @@ data-bgcolor="#D0DFEE">Returns <strong>True</strong> if this object is
 touching the <strong>other</strong> object passed into this function,
 otherwise returns <strong>False</strong>.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">is_touching_edge(other)</th>
 <td style="text-align: left;" data-valign="top"
@@ -818,7 +818,7 @@ function. If this object is touching any edges of the other object, the
 return value will be a list including one or more of the strings: 'Top',
 'Bottom', 'Left', or 'Right', accordingly.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">is_touching_point(point)</th>
 <td style="text-align: left;" data-valign="top"
@@ -832,7 +832,7 @@ data-bgcolor="#D0DFEE">Returns <strong>True</strong> if this object is
 touching the <strong>point</strong> passed into this function, otherwise
 returns <strong>False</strong>.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">order_backward()</th>
 <td style="text-align: left;" data-valign="top"
@@ -843,7 +843,7 @@ data-bgcolor="#CCCCCC"><em></em></td>
 data-bgcolor="#CCCCCC">Moves this object one position closer to the back
 of the card or group it is contained in.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">order_forward()</th>
 <td style="text-align: left;" data-valign="top"
@@ -854,7 +854,7 @@ data-bgcolor="#D0DFEE"><em></em></td>
 data-bgcolor="#D0DFEE">Moves this object one position closer to the
 front of the card or group it is contained in.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">order_to_back()</th>
 <td style="text-align: left;" data-valign="top"
@@ -865,7 +865,7 @@ data-bgcolor="#CCCCCC"><em></em></td>
 data-bgcolor="#CCCCCC">Moves this object to the back of the card or
 group it is contained in, behind all other objects.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">order_to_front()</th>
 <td style="text-align: left;" data-valign="top"
@@ -876,7 +876,7 @@ data-bgcolor="#D0DFEE"><em></em></td>
 data-bgcolor="#D0DFEE">Moves this object to the front of the card or
 group it is contained in, in front of all other objects.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">order_to_index(toIndex)</th>
 <td style="text-align: left;" data-valign="top"
@@ -890,7 +890,7 @@ data-bgcolor="#CCCCCC"><em></em></td>
 data-bgcolor="#CCCCCC">Moves this object to the given index, in the list
 of its parent's children, with 0 being at the back.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">send_message(message)</th>
 <td style="text-align: left;" data-valign="top"
@@ -906,7 +906,7 @@ you could send the message 'reset' to an object, and in its on_message
 code, it could check for whether <strong>message</strong> == 'reset',
 and then set some variables back to their initial values.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">set_bounce_objects(objects)</th>
 <td style="text-align: left;" data-valign="top"
@@ -921,7 +921,7 @@ bounce off of the given objects, if it intersects with an edge of any of
 the objects in the list, while this object's speed is non-zero. When an
 object bounces, its on_bounce() event will run.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">set_code_for_event(eventName, code)</th>
 <td style="text-align: left;" data-valign="top"
@@ -938,7 +938,7 @@ event named <strong>eventName</strong> triggers for this object. For
 example, button_1.set_code_for_event('on_click', 'alert("Hello")') will
 set up button_1 to show an alert when clicked.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">show()</th>
 <td style="text-align: left;" data-valign="top"
@@ -948,7 +948,7 @@ data-bgcolor="#CCCCCC"><em></em></td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">Shows this object if it was not visible.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">stop_animating(property_name)</th>
 <td style="text-align: left;" data-valign="top"
@@ -966,7 +966,7 @@ data-bgcolor="#D0DFEE">Stops the animation specified by
 animations on this object. Any animated properties are left at their
 current, mid-animation values.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">stop_handling_mouse_event()</th>
 <td style="text-align: left;" data-valign="top"
@@ -998,14 +998,14 @@ self.stop_handling_mouse_event().</td>
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th style="text-align: left;" data-valign="top">Event</th>
 <th style="text-align: left;" data-valign="top">Arguments</th>
 <th style="text-align: left;" data-valign="top">Description</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">on_bounce(self, other_object, edge):</th>
 <td style="text-align: left;" data-valign="top"
@@ -1026,7 +1026,7 @@ negative, so that the ball will start moving downwards, and the
 <strong>on_bounce(other_object, edge)</strong> event will run with
 other_object=card and edge='Top'.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">on_message(self, message):</th>
 <td style="text-align: left;" data-valign="top"
@@ -1040,7 +1040,7 @@ broadcast_message() is called, or send_message() is called on this
 object. The <strong>message</strong> string passed into send_message()
 or broadcast_message() is delivered here.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">on_mouse_enter(self, mouse_pos):</th>
 <td style="text-align: left;" data-valign="top"
@@ -1051,7 +1051,7 @@ is the current position of the mouse pointer on the card.<br />
 data-bgcolor="#CCCCCC">The <strong>on_mouse_enter</strong> event is run
 when the mouse pointer moves onto this object.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">on_mouse_exit(self, mouse_pos):</th>
 <td style="text-align: left;" data-valign="top"
@@ -1062,7 +1062,7 @@ is the current position of the mouse pointer on the card.<br />
 data-bgcolor="#D0DFEE">The <strong>on_mouse_exit</strong> event is run
 when the mouse pointer moves back off of this object.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">on_mouse_move(self, mouse_pos):</th>
 <td style="text-align: left;" data-valign="top"
@@ -1080,7 +1080,7 @@ self.stop_handling_mouse_event() from your code. Note that Mouse events
 are run whether you use a mouse, trackpad, touchscreen, or any other
 pointing device.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">on_mouse_press(self, mouse_pos):</th>
 <td style="text-align: left;" data-valign="top"
@@ -1097,7 +1097,7 @@ propagation is stopped by calling self.stop_handling_mouse_event() from
 your code. Note that Mouse events are run whether you use a mouse,
 trackpad, touchscreen, or any other pointing device.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">on_mouse_release(self, mouse_pos):</th>
 <td style="text-align: left;" data-valign="top"
@@ -1114,7 +1114,7 @@ stopped by calling self.stop_handling_mouse_event() from your code. Note
 that Mouse events are run whether you use a mouse, trackpad,
 touchscreen, or any other pointing device.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">on_periodic(self, elapsed_time):</th>
 <td style="text-align: left;" data-valign="top"
@@ -1128,7 +1128,7 @@ approximately 30 times per second on every object on the current page,
 and gives your object a chance to run periodic checks, for example
 checking for collisions using is_touching().</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">on_setup(self):</th>
 <td style="text-align: left;" data-valign="top"
@@ -1162,12 +1162,12 @@ any of the stack's cards as stack.cardName.
 
 ### Properties
 
-| Property     | Type     | Description                                                                                                                                                                                                                                                                                                                                                     |
-|:-------------|:---------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| can_save     | *bool*   | If **can_save** is **True**, the user can save the stack while running it. If it's **False**, the user can't save, so the stack will always start out in the same state. (Not currently supported on cardstock.run.)                                                                                                                                            |
-| current_card | *object* | This is the card object that is currently visible. stack.**current_card**.number will give you the number of the current card.                                                                                                                                                                                                                                  |
-| info         | *string* | You can enter info about your stack here, for example, instructions, explanation, a Change Log, License information, etc. This **info** is accessible from your code, but not settable. It's also viewable to anyone running this stack via the \[Info\] button when running on cardstock.run, or via the Stack Info menu item when running in the desktop app. |
-| num_cards    | *int*    | This is the number of cards in this stack. You can read this value, but not set it.                                                                                                                                                                                                                                                                             |
+| Property | Type | Description |
+|:---|:---|:---|
+| can_save | *bool* | If **can_save** is **True**, the user can save the stack while running it. If it's **False**, the user can't save, so the stack will always start out in the same state. (Not currently supported on cardstock.run.) |
+| current_card | *object* | This is the card object that is currently visible. stack.**current_card**.number will give you the number of the current card. |
+| info | *string* | You can enter info about your stack here, for example, instructions, explanation, a Change Log, License information, etc. This **info** is accessible from your code, but not settable. It's also viewable to anyone running this stack via the \[Info\] button when running on cardstock.run, or via the Stack Info menu item when running in the desktop app. |
+| num_cards | *int* | This is the number of cards in this stack. You can read this value, but not set it. |
 
   
   
@@ -1183,7 +1183,7 @@ any of the stack's cards as stack.cardName.
 <col style="width: 25%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th style="text-align: left;" data-valign="top">Method</th>
 <th style="text-align: left;" data-valign="top">Arguments</th>
 <th style="text-align: left;" data-valign="top">Return</th>
@@ -1191,7 +1191,7 @@ any of the stack's cards as stack.cardName.
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">add_card(name, atNumber)</th>
 <td style="text-align: left;" data-valign="top"
@@ -1209,7 +1209,7 @@ data-bgcolor="#CCCCCC"><em>card</em></td>
 data-bgcolor="#CCCCCC">Adds a new empty card to the stack, and returns
 the card object.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">broadcast_message(message)</th>
 <td style="text-align: left;" data-valign="top"
@@ -1224,7 +1224,7 @@ on this card, or to all objects on all cards if called on the stack,
 causing each of the objects' on_message events to run with this
 <strong>message</strong>.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">card_with_number(number)</th>
 <td style="text-align: left;" data-valign="top"
@@ -1237,7 +1237,7 @@ data-bgcolor="#CCCCCC"><em>card</em></td>
 data-bgcolor="#CCCCCC">Returns the card at card <strong>number</strong>.
 The first card is <strong>number</strong> 1.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">get_setup_value()</th>
 <td style="text-align: left;" data-valign="top"
@@ -1250,7 +1250,7 @@ calling run_stack() with a setupValue argument, you can call this
 <strong>get_setup_value()</strong> method to get the setupValue that was
 passed in from the calling stack. Otherwise this will return None.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">return_from_stack(returnValue)</th>
 <td style="text-align: left;" data-valign="top"
@@ -1271,7 +1271,7 @@ return. If the current stack was not started by a
 <strong>run_stack()</strong> call, this function does nothing, and
 returns normally.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">show_info()</th>
 <td style="text-align: left;" data-valign="top"
@@ -1290,9 +1290,9 @@ data-bgcolor="#D0DFEE">Shows the stack's info property.</td>
 
 ### Events
 
-| Event                | Arguments | Description                                                                                                                                                                                                                                                                                                                                                                                                      |
-|:---------------------|:----------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| on_exit_stack(self): |           | The **on_exit_stack** event is run when the stack exits, whether from the File Close menu item, the quit() function, the stack.return_from_stack() method, or closing the running stack window. You can use this to clean up any external resources -- for example, closing files. This event needs to run quickly, so it's not able to call functions like alert(), ask_text(), ask_yes_no(), run_stack(), etc. |
+| Event | Arguments | Description |
+|:---|:---|:---|
+| on_exit_stack(self): |  | The **on_exit_stack** event is run when the stack exits, whether from the File Close menu item, the quit() function, the stack.return_from_stack() method, or closing the running stack window. You can use this to clean up any external resources -- for example, closing files. This event needs to run quickly, so it's not able to call functions like alert(), ask_text(), ask_yes_no(), run_stack(), etc. |
 
   
   
@@ -1316,11 +1316,11 @@ object of this card as card.object_name.
 
 ### Properties
 
-| Property   | Type     | Description                                                                                                                                                                                                  |
-|:-----------|:---------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| can_resize | *bool*   | If **can_resize** is **True**, then when running, the card will automatically adjust its size to fill the browser window on cardstock.run, or on desktop, will allow the user to manually resize the window. |
-| fill_color | *string* | The fill_color is used to fill in a shape, or the background of a card. This can be a color word like white, or an HTML color like \#EEEEEE for a light grey.                                                |
-| number     | *int*    | This is the card number of this card. The first card is **number** 1. You can read this value, but not set it.                                                                                               |
+| Property | Type | Description |
+|:---|:---|:---|
+| can_resize | *bool* | If **can_resize** is **True**, then when running, the card will automatically adjust its size to fill the browser window on cardstock.run, or on desktop, will allow the user to manually resize the window. |
+| fill_color | *string* | The fill_color is used to fill in a shape, or the background of a card. This can be a color word like white, or an HTML color like \#EEEEEE for a light grey. |
+| number | *int* | This is the card number of this card. The first card is **number** 1. You can read this value, but not set it. |
 
   
   
@@ -1336,7 +1336,7 @@ object of this card as card.object_name.
 <col style="width: 25%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th style="text-align: left;" data-valign="top">Method</th>
 <th style="text-align: left;" data-valign="top">Arguments</th>
 <th style="text-align: left;" data-valign="top">Return</th>
@@ -1344,7 +1344,7 @@ object of this card as card.object_name.
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">add_button(...)</th>
 <td style="text-align: left;" data-valign="top"
@@ -1358,7 +1358,7 @@ data-bgcolor="#CCCCCC"><em>button</em></td>
 data-bgcolor="#CCCCCC">Adds a new Button to the card, and returns the
 new object.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">add_group(objects, ...)</th>
 <td style="text-align: left;" data-valign="top"
@@ -1374,7 +1374,7 @@ data-bgcolor="#D0DFEE"><em>group</em></td>
 data-bgcolor="#D0DFEE">Adds a new Group to the card, and returns the new
 object.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">add_image(...)</th>
 <td style="text-align: left;" data-valign="top"
@@ -1388,7 +1388,7 @@ data-bgcolor="#CCCCCC"><em>image</em></td>
 data-bgcolor="#CCCCCC">Adds a new Image to the card, and returns the new
 object.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">add_line(points, ...)</th>
 <td style="text-align: left;" data-valign="top"
@@ -1406,7 +1406,7 @@ data-bgcolor="#D0DFEE"><em>line</em></td>
 data-bgcolor="#D0DFEE">Adds a new Line to the card, and returns the new
 object.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">add_oval(...)</th>
 <td style="text-align: left;" data-valign="top"
@@ -1420,7 +1420,7 @@ data-bgcolor="#CCCCCC"><em>oval</em></td>
 data-bgcolor="#CCCCCC">Adds a new Image to the card, and returns the new
 object.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">add_polygon(points, ...)</th>
 <td style="text-align: left;" data-valign="top"
@@ -1437,7 +1437,7 @@ data-bgcolor="#D0DFEE"><em>polygon</em></td>
 data-bgcolor="#D0DFEE">Adds a new Polygon shape to the card, and returns
 the new object.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">add_rectangle(...)</th>
 <td style="text-align: left;" data-valign="top"
@@ -1451,7 +1451,7 @@ data-bgcolor="#CCCCCC"><em>rect</em></td>
 data-bgcolor="#CCCCCC">Adds a new Rectangle to the card, and returns the
 new object.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">add_round_rectangle(...)</th>
 <td style="text-align: left;" data-valign="top"
@@ -1465,7 +1465,7 @@ data-bgcolor="#D0DFEE"><em>roundrect</em></td>
 data-bgcolor="#D0DFEE">Adds a new Round Rectangle to the card, and
 returns the new object.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">add_text_field(...)</th>
 <td style="text-align: left;" data-valign="top"
@@ -1479,7 +1479,7 @@ data-bgcolor="#CCCCCC"><em>textfield</em></td>
 data-bgcolor="#CCCCCC">Adds a new Text Field to the card, and returns
 the new object.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">add_text_label(...)</th>
 <td style="text-align: left;" data-valign="top"
@@ -1493,7 +1493,7 @@ data-bgcolor="#D0DFEE"><em>textlabel</em></td>
 data-bgcolor="#D0DFEE">Adds a new Text Label object to the card, and
 returns the new object.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">animate_fill_color(duration, end_color, easing,
 on_finished)</th>
@@ -1520,7 +1520,7 @@ data-bgcolor="#CCCCCC">Visually animates this card's
 <strong>duration</strong> seconds. When the animation completes, runs
 the <strong>on_finished</strong> function, if one was passed in.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">broadcast_message(message)</th>
 <td style="text-align: left;" data-valign="top"
@@ -1535,7 +1535,7 @@ on this card, or to all objects on all cards if called on the stack,
 causing each of the objects' on_message events to run with this
 <strong>message</strong>.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">stop_all_animating(property_name)</th>
 <td style="text-align: left;" data-valign="top"
@@ -1570,14 +1570,14 @@ mid-animation values.</td>
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th style="text-align: left;" data-valign="top">Event</th>
 <th style="text-align: left;" data-valign="top">Arguments</th>
 <th style="text-align: left;" data-valign="top">Description</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">on_hide_card(self):</th>
 <td style="text-align: left;" data-valign="top"
@@ -1587,7 +1587,7 @@ data-bgcolor="#CCCCCC">The <strong>on_hide_card</strong> event is run
 when a card is hidden, right before the new card's on_show_card event is
 run, when going to another card.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">on_key_hold(self, key_name, elapsed_time):</th>
 <td style="text-align: left;" data-valign="top"
@@ -1604,7 +1604,7 @@ named as capital letters and digits, like 'A' or '1', and other keys
 have keyNames like 'Shift', 'Return', 'Escape', 'Left', and
 'Right'.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">on_key_press(self, key_name):</th>
 <td style="text-align: left;" data-valign="top"
@@ -1617,7 +1617,7 @@ any time a keyboard key is pressed down. Regular keys are named as
 capital letters and digits, like 'A' or '1', and other keys have
 keyNames like 'Shift', 'Return', 'Escape', 'Left', and 'Right'.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">on_key_release(self, key_name):</th>
 <td style="text-align: left;" data-valign="top"
@@ -1630,7 +1630,7 @@ any time a pressed keyboard key is released. Regular keys are named as
 capital letters and digits, like 'A' or '1', and other keys have
 keyNames like 'Shift', 'Return', 'Escape', 'Left', and 'Right'.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">on_resize(self, is_initial):</th>
 <td style="text-align: left;" data-valign="top"
@@ -1646,7 +1646,7 @@ initial layout for the current size. Your code can distinguish between
 these two cases by checking the value of
 <strong>is_initial</strong>.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">on_show_card(self):</th>
 <td style="text-align: left;" data-valign="top"
@@ -1693,11 +1693,11 @@ methods as, for example, object_name.size or object_name.show()
 
 ### Properties
 
-| Property    | Type                                      | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-|:------------|:------------------------------------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| is_selected | *bool*                                    | For Border and Borderless style buttons, this is always False. For Checkbox style buttons, this is True when the Checkbox is checked. For Radio buttons, this is True when this Radio button is the selected button in its group.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| style       | *\[Border, Borderless, Checkbox, Radio\]* | Buttons with style **Border** show a rounded rectangular border, depending on your computer's operating system. This is the most commonly seen style of button. The **Borderless** style behaves the same, but is drawn without a border.You can also set style to be **Checkbox**, which allows users to alternately select and deselect this button, and it is drawn with a checkbox to show the selection state. You can set the style to **Radio**, which allows selecting only one button at a time from a group of Radio buttons, and is drawn with a round selection indicator. All **Radio** buttons with the same immediate parent (the Card, or a Group) are considered to be in the same Radio button group, and selecting any of these will automatically deselect all of the rest in the group. |
-| text        | *string*                                  | The **text** property holds the text content of this button, text label, or text field.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Property | Type | Description |
+|:---|:---|:---|
+| is_selected | *bool* | For Border and Borderless style buttons, this is always False. For Checkbox style buttons, this is True when the Checkbox is checked. For Radio buttons, this is True when this Radio button is the selected button in its group. |
+| style | *\[Border, Borderless, Checkbox, Radio\]* | Buttons with style **Border** show a rounded rectangular border, depending on your computer's operating system. This is the most commonly seen style of button. The **Borderless** style behaves the same, but is drawn without a border.You can also set style to be **Checkbox**, which allows users to alternately select and deselect this button, and it is drawn with a checkbox to show the selection state. You can set the style to **Radio**, which allows selecting only one button at a time from a group of Radio buttons, and is drawn with a round selection indicator. All **Radio** buttons with the same immediate parent (the Card, or a Group) are considered to be in the same Radio button group, and selecting any of these will automatically deselect all of the rest in the group. |
+| text | *string* | The **text** property holds the text content of this button, text label, or text field. |
 
   
   
@@ -1705,11 +1705,11 @@ methods as, for example, object_name.size or object_name.show()
 
 ### Methods
 
-| Method                      | Arguments | Return   | Description                                                                                                                                                                                                                 |
-|:----------------------------|:----------|:---------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| click()                     |           |          | Runs this button's on_click event code.                                                                                                                                                                                     |
-| get_radio_group()           |           | *list*   | If this button is a Radio button, then return a list of all Radio buttons in this button's Radio group, which is defined as all Radio buttons with the same direct parent (Card or Group). Otherwise returns an empty list. |
-| get_radio_group_selection() |           | *button* | If this button is a Radio button, then return the selected Radio button in this button's Radio group. If this button is not a Radio button, or if none of the buttons in the group are selected, returns None.              |
+| Method | Arguments | Return | Description |
+|:---|:---|:---|:---|
+| click() |  |  | Runs this button's on_click event code. |
+| get_radio_group() |  | *list* | If this button is a Radio button, then return a list of all Radio buttons in this button's Radio group, which is defined as all Radio buttons with the same direct parent (Card or Group). Otherwise returns an empty list. |
+| get_radio_group_selection() |  | *button* | If this button is a Radio button, then return the selected Radio button in this button's Radio group. If this button is not a Radio button, or if none of the buttons in the group are selected, returns None. |
 
   
   
@@ -1724,14 +1724,14 @@ methods as, for example, object_name.size or object_name.show()
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th style="text-align: left;" data-valign="top">Event</th>
 <th style="text-align: left;" data-valign="top">Arguments</th>
 <th style="text-align: left;" data-valign="top">Description</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">on_click(self):</th>
 <td style="text-align: left;" data-valign="top"
@@ -1742,7 +1742,7 @@ user clicks down on this button, and releases the mouse, while still
 inside the button. It is also run when the button's click() method is
 called.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">on_selection_changed(self, is_selected):</th>
 <td style="text-align: left;" data-valign="top"
@@ -1783,20 +1783,20 @@ object_name.show()
 
 ### Properties
 
-| Property      | Type                                   | Description                                                                                                                                                                                                                                                                                                      |
-|:--------------|:---------------------------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| alignment     | *\[Left, Center, Right\]*              | By default, text labels and text fields start aligned to the left, but you can change this property to make your text centered, or aligned to the right.                                                                                                                                                         |
-| font          | *\[Default, Serif, Sans-Serif, Mono\]* | The **font** used for the text in this label or field.                                                                                                                                                                                                                                                           |
-| font_size     | *int*                                  | The point size for the font used for the text in this label or field.                                                                                                                                                                                                                                            |
-| has_focus     | *bool*                                 | **True** if this TextField is focused (if it is selected for typing into), otherwise **False**. This value is not settable, but you can call the method focus() to try to focus this Field.                                                                                                                      |
-| is_bold       | *bool*                                 | Set to True if this object's text is bold.                                                                                                                                                                                                                                                                       |
-| is_editable   | *bool*                                 | By default text fields can be edited by the user. But you can set this to **False** so that the text can not be edited.                                                                                                                                                                                          |
-| is_italic     | *bool*                                 | Set to True if this object's text is italic.                                                                                                                                                                                                                                                                     |
-| is_multiline  | *bool*                                 | By default, text fields hold only one line of text. But you can set the **is_multiline** property to **True** to let them hold multiple lines of text.                                                                                                                                                           |
-| selected_text | *string*                               | A text field's **selected_text** value is the string that is currently selected within the field's text. For example, if the text is 'Hello', and the 'He' is selected, then the **selected_text** value would be 'He'.                                                                                          |
-| selection     | *list*                                 | A text field's **selection** value is a list of 2 numbers. The first is the start position of the selection within the field's text, and the second is the position of the end of the selection. For example, if the text is 'Hello', and the 'He' is selected, then the value of **selection** would be (0, 2). |
-| text          | *string*                               | The **text** property holds the text content of this button, text label, or text field.                                                                                                                                                                                                                          |
-| text_color    | *string*                               | The color used for the text in this text label or text field. This can be a color word like red, or an HTML color like \#333333 for dark gray.                                                                                                                                                                   |
+| Property | Type | Description |
+|:---|:---|:---|
+| alignment | *\[Left, Center, Right\]* | By default, text labels and text fields start aligned to the left, but you can change this property to make your text centered, or aligned to the right. |
+| font | *\[Default, Serif, Sans-Serif, Mono\]* | The **font** used for the text in this label or field. |
+| font_size | *int* | The point size for the font used for the text in this label or field. |
+| has_focus | *bool* | **True** if this TextField is focused (if it is selected for typing into), otherwise **False**. This value is not settable, but you can call the method focus() to try to focus this Field. |
+| is_bold | *bool* | Set to True if this object's text is bold. |
+| is_editable | *bool* | By default text fields can be edited by the user. But you can set this to **False** so that the text can not be edited. |
+| is_italic | *bool* | Set to True if this object's text is italic. |
+| is_multiline | *bool* | By default, text fields hold only one line of text. But you can set the **is_multiline** property to **True** to let them hold multiple lines of text. |
+| selected_text | *string* | A text field's **selected_text** value is the string that is currently selected within the field's text. For example, if the text is 'Hello', and the 'He' is selected, then the **selected_text** value would be 'He'. |
+| selection | *list* | A text field's **selection** value is a list of 2 numbers. The first is the start position of the selection within the field's text, and the second is the position of the end of the selection. For example, if the text is 'Hello', and the 'He' is selected, then the value of **selection** would be (0, 2). |
+| text | *string* | The **text** property holds the text content of this button, text label, or text field. |
+| text_color | *string* | The color used for the text in this text label or text field. This can be a color word like red, or an HTML color like \#333333 for dark gray. |
 
   
   
@@ -1812,7 +1812,7 @@ object_name.show()
 <col style="width: 25%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th style="text-align: left;" data-valign="top">Method</th>
 <th style="text-align: left;" data-valign="top">Arguments</th>
 <th style="text-align: left;" data-valign="top">Return</th>
@@ -1820,7 +1820,7 @@ object_name.show()
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">animate_font_size(duration, end_size, easing,
 on_finished)</th>
@@ -1847,7 +1847,7 @@ data-bgcolor="#CCCCCC">Visually animates changing this object's
 <strong>duration</strong> seconds. When the animation completes, runs
 the <strong>on_finished</strong> function, if one was passed in.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">animate_text_color(duration, end_color, easing,
 on_finished)</th>
@@ -1874,7 +1874,7 @@ data-bgcolor="#D0DFEE">Visually animates fading this object's
 <strong>duration</strong> seconds. When the animation completes, runs
 the <strong>on_finished</strong> function, if one was passed in.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">enter()</th>
 <td style="text-align: left;" data-valign="top"
@@ -1885,7 +1885,7 @@ data-bgcolor="#CCCCCC"><em></em></td>
 data-bgcolor="#CCCCCC">Runs this text field's on_text_enter event
 code.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">focus()</th>
 <td style="text-align: left;" data-valign="top"
@@ -1897,7 +1897,7 @@ data-bgcolor="#D0DFEE">Selects this TextField so that it will handle key
 presses. Typed words will get entered into the currently focused
 TextField.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">select_all()</th>
 <td style="text-align: left;" data-valign="top"
@@ -1916,10 +1916,10 @@ data-bgcolor="#CCCCCC">Selects all text in this text field.</td>
 
 ### Events
 
-| Event                  | Arguments | Description                                                                                               |
-|:-----------------------|:----------|:----------------------------------------------------------------------------------------------------------|
-| on_text_changed(self): |           | The **on_text_changed** event is run every time the user makes any change to the text in this text field. |
-| on_text_enter(self):   |           | The **on_text_enter** event is run when the user types the Enter key in this text field.                  |
+| Event | Arguments | Description |
+|:---|:---|:---|
+| on_text_changed(self): |  | The **on_text_changed** event is run every time the user makes any change to the text in this text field. |
+| on_text_enter(self): |  | The **on_text_enter** event is run when the user types the Enter key in this text field. |
 
   
   
@@ -1942,17 +1942,17 @@ object_name.show()
 
 ### Properties
 
-| Property        | Type                                   | Description                                                                                                                                                    |
-|:----------------|:---------------------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| alignment       | *\[Left, Center, Right\]*              | By default, text labels and text fields start aligned to the left, but you can change this property to make your text centered, or aligned to the right.       |
-| can_auto_shrink | *bool*                                 | When the **can_auto_shrink** property is True, the **font_size** of the text in this label will shrink if needed, to fit into the label object's current size. |
-| font            | *\[Default, Serif, Sans-Serif, Mono\]* | The **font** used for the text in this label or field.                                                                                                         |
-| font_size       | *int*                                  | The point size for the font used for the text in this label or field.                                                                                          |
-| is_bold         | *bool*                                 | Set to True if this object's text is bold.                                                                                                                     |
-| is_italic       | *bool*                                 | Set to True if this object's text is italic.                                                                                                                   |
-| is_underlined   | *bool*                                 | Set to True if this object's text is underlined.                                                                                                               |
-| text            | *string*                               | The **text** property holds the text content of this button, text label, or text field.                                                                        |
-| text_color      | *string*                               | The color used for the text in this text label or text field. This can be a color word like red, or an HTML color like \#333333 for dark gray.                 |
+| Property | Type | Description |
+|:---|:---|:---|
+| alignment | *\[Left, Center, Right\]* | By default, text labels and text fields start aligned to the left, but you can change this property to make your text centered, or aligned to the right. |
+| can_auto_shrink | *bool* | When the **can_auto_shrink** property is True, the **font_size** of the text in this label will shrink if needed, to fit into the label object's current size. |
+| font | *\[Default, Serif, Sans-Serif, Mono\]* | The **font** used for the text in this label or field. |
+| font_size | *int* | The point size for the font used for the text in this label or field. |
+| is_bold | *bool* | Set to True if this object's text is bold. |
+| is_italic | *bool* | Set to True if this object's text is italic. |
+| is_underlined | *bool* | Set to True if this object's text is underlined. |
+| text | *string* | The **text** property holds the text content of this button, text label, or text field. |
+| text_color | *string* | The color used for the text in this text label or text field. This can be a color word like red, or an HTML color like \#333333 for dark gray. |
 
   
   
@@ -1968,7 +1968,7 @@ object_name.show()
 <col style="width: 25%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th style="text-align: left;" data-valign="top">Method</th>
 <th style="text-align: left;" data-valign="top">Arguments</th>
 <th style="text-align: left;" data-valign="top">Return</th>
@@ -1976,7 +1976,7 @@ object_name.show()
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">animate_font_size(duration, end_size, easing,
 on_finished)</th>
@@ -2003,7 +2003,7 @@ data-bgcolor="#CCCCCC">Visually animates changing this object's
 <strong>duration</strong> seconds. When the animation completes, runs
 the <strong>on_finished</strong> function, if one was passed in.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">animate_text_color(duration, end_color, easing,
 on_finished)</th>
@@ -2062,13 +2062,13 @@ object_name.show()
 
 ### Properties
 
-| Property       | Type     | Description                                                                                                                                                                                                                                                                                                                                |
-|:---------------|:---------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| HTML           | *string* | This is the current HTML content of the webview.                                                                                                                                                                                                                                                                                           |
-| URL            | *string* | This is the current URL being shown by the Web View. Set this property to go to a web page.                                                                                                                                                                                                                                                |
-| allowed_hosts  | *list*   | If the **allowed_hosts** list is empty, then this WebView will be allowed to load any URL. If this list contains hostnames like 'google.com', then the WebView will only be allowed to load URLs from these web hosts, and attempts to load other URLs, either by setting the **URL** property directly, or by clicking a link, will fail. |
-| can_go_back    | *bool*   | This is True if the webview has pages in its history to go back to, otherwise it is False. This value can be read but not set.                                                                                                                                                                                                             |
-| can_go_forward | *bool*   | This is True if the webview has gone back, and has history pages available to go forward to, otherwise it is False. This value can be read but not set.                                                                                                                                                                                    |
+| Property | Type | Description |
+|:---|:---|:---|
+| HTML | *string* | This is the current HTML content of the webview. |
+| URL | *string* | This is the current URL being shown by the Web View. Set this property to go to a web page. |
+| allowed_hosts | *list* | If the **allowed_hosts** list is empty, then this WebView will be allowed to load any URL. If this list contains hostnames like 'google.com', then the WebView will only be allowed to load URLs from these web hosts, and attempts to load other URLs, either by setting the **URL** property directly, or by clicking a link, will fail. |
+| can_go_back | *bool* | This is True if the webview has pages in its history to go back to, otherwise it is False. This value can be read but not set. |
+| can_go_forward | *bool* | This is True if the webview has gone back, and has history pages available to go forward to, otherwise it is False. This value can be read but not set. |
 
   
   
@@ -2084,7 +2084,7 @@ object_name.show()
 <col style="width: 25%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th style="text-align: left;" data-valign="top">Method</th>
 <th style="text-align: left;" data-valign="top">Arguments</th>
 <th style="text-align: left;" data-valign="top">Return</th>
@@ -2092,7 +2092,7 @@ object_name.show()
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">go_back()</th>
 <td style="text-align: left;" data-valign="top"
@@ -2103,7 +2103,7 @@ data-bgcolor="#CCCCCC"><em></em></td>
 data-bgcolor="#CCCCCC">Make the WebView go back through its history
 list.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">go_forward()</th>
 <td style="text-align: left;" data-valign="top"
@@ -2114,7 +2114,7 @@ data-bgcolor="#D0DFEE"><em></em></td>
 data-bgcolor="#D0DFEE">Make the WebView go forward through its history
 list.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">run_java_script(code)</th>
 <td style="text-align: left;" data-valign="top"
@@ -2143,14 +2143,14 @@ and returns any result.</td>
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th style="text-align: left;" data-valign="top">Event</th>
 <th style="text-align: left;" data-valign="top">Arguments</th>
 <th style="text-align: left;" data-valign="top">Description</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">on_card_stock_link(self, message):</th>
 <td style="text-align: left;" data-valign="top"
@@ -2163,7 +2163,7 @@ run whenever a web page tries to load a URL of the form
 cardstock:message. You can add code in this event to respond to actions
 in a web page that call a cardstock: URL.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">on_done_loading(self, URL, did_load):</th>
 <td style="text-align: left;" data-valign="top"
@@ -2199,10 +2199,10 @@ example, object_name.size or object_name.show()
 
 ### Properties
 
-| Property | Type                                 | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-|:---------|:-------------------------------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| file     | *string*                             | The file path of the image file to display in this image object.                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| fit      | *\[Center, Stretch, Contain, Fill\]* | This property controls how the image is resized to fit into the image object. Center shows the image full size, centered in the image object, and clipped at the image object border. Stretch resizes and stretches the image to fit exactly into the image object. Contain sizes the image to fit inside the image object, while keeping the original image aspect ratio. Fill sizes the image to just barely fill the entire image object, while keeping the original image aspect ratio. |
+| Property | Type | Description |
+|:---|:---|:---|
+| file | *string* | The file path of the image file to display in this image object. |
+| fit | *\[Center, Stretch, Contain, Fill\]* | This property controls how the image is resized to fit into the image object. Center shows the image full size, centered in the image object, and clipped at the image object border. Stretch resizes and stretches the image to fit exactly into the image object. Contain sizes the image to fit inside the image object, while keeping the original image aspect ratio. Fill sizes the image to just barely fill the entire image object, while keeping the original image aspect ratio. |
 
   
   
@@ -2240,12 +2240,12 @@ everything in the All Objects section, apply to these shape objects.
 
 ### Properties
 
-| Property      | Type                                   | Description                                                                                                                         |
-|:--------------|:---------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------|
-| pen_color     | *string*                               | The color used for the line or shape border. This can be a color word like red, or an HTML color like \#FF0000 for pure red.        |
-| pen_style     | *\[Solid, Long-Dashes, Dashes, Dots\]* | The pen style of this line or shape border.                                                                                         |
-| pen_thickness | *int*                                  | The thickness of the line or shape border in pixels.                                                                                |
-| points        | *list*                                 | This is the list of points that define this line, pen, or polygon object. The other shape types do not provide access to this list. |
+| Property | Type | Description |
+|:---|:---|:---|
+| pen_color | *string* | The color used for the line or shape border. This can be a color word like red, or an HTML color like \#FF0000 for pure red. |
+| pen_style | *\[Solid, Long-Dashes, Dashes, Dots\]* | The pen style of this line or shape border. |
+| pen_thickness | *int* | The thickness of the line or shape border in pixels. |
+| points | *list* | This is the list of points that define this line, pen, or polygon object. The other shape types do not provide access to this list. |
 
   
   
@@ -2261,7 +2261,7 @@ everything in the All Objects section, apply to these shape objects.
 <col style="width: 25%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th style="text-align: left;" data-valign="top">Method</th>
 <th style="text-align: left;" data-valign="top">Arguments</th>
 <th style="text-align: left;" data-valign="top">Return</th>
@@ -2269,7 +2269,7 @@ everything in the All Objects section, apply to these shape objects.
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">animate_pen_color(duration, end_color, easing,
 on_finished)</th>
@@ -2296,7 +2296,7 @@ data-bgcolor="#CCCCCC">Visually animates fading this object's
 <strong>duration</strong> seconds. When the animation completes, runs
 the <strong>on_finished</strong> function, if one was passed in.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">animate_pen_thickness(duration, end_thickness,
 easing, on_finished)</th>
@@ -2354,13 +2354,13 @@ section, apply to these shape objects.
 
 ### Properties
 
-| Property      | Type                                   | Description                                                                                                                                     |
-|:--------------|:---------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------|
-| fill_color    | *string*                               | The color used to fill in a shape, or the background of a card. This can be a color word like red, or an HTML color like \#FF0000 for pure red. |
-| pen_color     | *string*                               | The color used for the line or shape border. This can be a color word like red, or an HTML color like \#FF0000 for pure red.                    |
-| pen_style     | *\[Solid, Long-Dashes, Dashes, Dots\]* | The pen style of this line or shape border.                                                                                                     |
-| pen_thickness | *int*                                  | The thickness of the line or shape border in pixels.                                                                                            |
-| points        | *list*                                 | This is the list of points that define this line, pen, or polygon object. The other shape types do not provide access to this list.             |
+| Property | Type | Description |
+|:---|:---|:---|
+| fill_color | *string* | The color used to fill in a shape, or the background of a card. This can be a color word like red, or an HTML color like \#FF0000 for pure red. |
+| pen_color | *string* | The color used for the line or shape border. This can be a color word like red, or an HTML color like \#FF0000 for pure red. |
+| pen_style | *\[Solid, Long-Dashes, Dashes, Dots\]* | The pen style of this line or shape border. |
+| pen_thickness | *int* | The thickness of the line or shape border in pixels. |
+| points | *list* | This is the list of points that define this line, pen, or polygon object. The other shape types do not provide access to this list. |
 
   
   
@@ -2376,7 +2376,7 @@ section, apply to these shape objects.
 <col style="width: 25%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th style="text-align: left;" data-valign="top">Method</th>
 <th style="text-align: left;" data-valign="top">Arguments</th>
 <th style="text-align: left;" data-valign="top">Return</th>
@@ -2384,7 +2384,7 @@ section, apply to these shape objects.
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">animate_fill_color(duration, end_color, easing,
 on_finished)</th>
@@ -2411,7 +2411,7 @@ data-bgcolor="#CCCCCC">Visually animates fading this object's
 <strong>duration</strong> seconds. When the animation completes, runs
 the <strong>on_finished</strong> function, if one was passed in.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">animate_pen_color(duration, end_color, easing,
 on_finished)</th>
@@ -2438,7 +2438,7 @@ data-bgcolor="#D0DFEE">Visually animates fading this object's
 <strong>duration</strong> seconds. When the animation completes, runs
 the <strong>on_finished</strong> function, if one was passed in.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">animate_pen_thickness(duration, end_thickness,
 easing, on_finished)</th>
@@ -2496,14 +2496,14 @@ objects.
 
 ### Properties
 
-| Property      | Type                                   | Description                                                                                                                                     |
-|:--------------|:---------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------|
-| corner_radius | *int*                                  | The radius used to draw this round rectangle's rounded corners.                                                                                 |
-| fill_color    | *string*                               | The color used to fill in a shape, or the background of a card. This can be a color word like red, or an HTML color like \#FF0000 for pure red. |
-| pen_color     | *string*                               | The color used for the line or shape border. This can be a color word like red, or an HTML color like \#FF0000 for pure red.                    |
-| pen_style     | *\[Solid, Long-Dashes, Dashes, Dots\]* | The pen style of this line or shape border.                                                                                                     |
-| pen_thickness | *int*                                  | The thickness of the line or shape border in pixels.                                                                                            |
-| points        | *list*                                 | This is the list of points that define this line, pen, or polygon object. The other shape types do not provide access to this list.             |
+| Property | Type | Description |
+|:---|:---|:---|
+| corner_radius | *int* | The radius used to draw this round rectangle's rounded corners. |
+| fill_color | *string* | The color used to fill in a shape, or the background of a card. This can be a color word like red, or an HTML color like \#FF0000 for pure red. |
+| pen_color | *string* | The color used for the line or shape border. This can be a color word like red, or an HTML color like \#FF0000 for pure red. |
+| pen_style | *\[Solid, Long-Dashes, Dashes, Dots\]* | The pen style of this line or shape border. |
+| pen_thickness | *int* | The thickness of the line or shape border in pixels. |
+| points | *list* | This is the list of points that define this line, pen, or polygon object. The other shape types do not provide access to this list. |
 
   
   
@@ -2519,7 +2519,7 @@ objects.
 <col style="width: 25%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th style="text-align: left;" data-valign="top">Method</th>
 <th style="text-align: left;" data-valign="top">Arguments</th>
 <th style="text-align: left;" data-valign="top">Return</th>
@@ -2527,7 +2527,7 @@ objects.
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">animate_corner_radius(duration,
 end_corner_radius, easing, on_finished)</th>
@@ -2555,7 +2555,7 @@ over <strong>duration</strong> seconds. When the animation completes,
 runs the <strong>on_finished</strong> function, if one was passed
 in.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">animate_fill_color(duration, end_color, easing,
 on_finished)</th>
@@ -2582,7 +2582,7 @@ data-bgcolor="#D0DFEE">Visually animates fading this object's
 <strong>duration</strong> seconds. When the animation completes, runs
 the <strong>on_finished</strong> function, if one was passed in.</td>
 </tr>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">animate_pen_color(duration, end_color, easing,
 on_finished)</th>
@@ -2609,7 +2609,7 @@ data-bgcolor="#CCCCCC">Visually animates fading this object's
 <strong>duration</strong> seconds. When the animation completes, runs
 the <strong>on_finished</strong> function, if one was passed in.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">animate_pen_thickness(duration, end_thickness,
 easing, on_finished)</th>
@@ -2689,7 +2689,7 @@ No additional properties for this object type.
 <col style="width: 25%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th style="text-align: left;" data-valign="top">Method</th>
 <th style="text-align: left;" data-valign="top">Arguments</th>
 <th style="text-align: left;" data-valign="top">Return</th>
@@ -2697,7 +2697,7 @@ No additional properties for this object type.
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC">stop_all_animating(property_name)</th>
 <td style="text-align: left;" data-valign="top"
@@ -2716,7 +2716,7 @@ specified, stops all running animations on this group and on all objects
 in this group. Any animated properties are left at their current,
 mid-animation values.</td>
 </tr>
-<tr class="even">
+<tr>
 <th style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE">ungroup()</th>
 <td style="text-align: left;" data-valign="top"
