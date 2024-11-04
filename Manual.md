@@ -1,4 +1,4 @@
-# CardStock v0.99.6 Manual
+# CardStock v0.99.7 Manual
 
 **CardStock** is a cross-platform tool for quickly and easily building
 and running graphical desktop applications. It provides a
@@ -352,9 +352,7 @@ currently available on cardstock.run.)
 
 Note that CardStock has a full Find and Replace system, that lets you
 find, and optionally replace, strings in your code and properties
-throughout your whole stack. It allows finding using python style
-regular expression syntax, if you want to use that to search for more
-complex expressions.
+throughout your whole stack.
 
   
   

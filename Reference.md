@@ -1,6 +1,6 @@
 <span id="#top"></span>
 
-# CardStock v0.99.6 Reference
+# CardStock v0.99.7 Reference
 
 Below is a full listing of the CardStock-specific variables, functions,
 objects, methods and events available to you in your CardStock code.
@@ -350,11 +350,59 @@ default browser.</td>
 </tr>
 <tr>
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">play_sound(file)</th>
+data-bgcolor="#CCCCCC">play_note(note, duration, wait)</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><strong>note</strong>:<em>string</em> - The name
+of the note to play. Note names use the format: "Note letter", followed
+by an optional # for sharp, followed by an optional octave number. For
+example: "A", "C#", "D2", or "F#3".<br />
+<strong>duration</strong>:<em>float</em> - The number of seconds to play
+this note, or 0 to stop it.<br />
+<strong>wait</strong>:<em>bool</em> - Optional parameter. If set to
+True, this call won't return until the note is done playing. Defaults to
+False, returning immediately.<br />
+</td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><em></em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">Starts playing the tone at the given
+<strong>frequency</strong>, for the given
+<strong>duration</strong>.</td>
+</tr>
+<tr>
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">play_notes(notes, tempo, wait)</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"><strong>notes</strong>:<em>string</em> - notes
+must be a string of note names, separated by spaces, each of the format
+"Note letter" optionally followed by a "#" and optional octave number
+1-6. Each note name can also be followed by an optional note length
+after a "/" character. For example: "A3/8 C#3/2" would play an eighth
+note at A3 followed by a half note at C#3. To include a rest, use the
+non-note name "R", for example "R/4" for a quarter note rest. Notes are
+quarter notes by default.<br />
+<strong>tempo</strong>:<em>float</em> - The tempo to play back these
+notes, in beats per minute, assuming each half note is one beat.<br />
+<strong>wait</strong>:<em>bool</em> - Optional parameter. If set to
+True, this call won't return until the notes are done playing. Defaults
+to False, returning immediately.<br />
+</td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"><em></em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">Starts playing the string of
+<strong>notes</strong>, at the given <strong>tempo</strong>.</td>
+</tr>
+<tr>
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">play_sound(file, wait)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><strong>file</strong>:<em>string</em> - This is
 the filename of the .wav format audio file to play, relative to where
 the stack file lives.<br />
+<strong>wait</strong>:<em>bool</em> - Optional parameter. If set to
+True, this call won't return until the sound is done playing. Defaults
+to False, returning immediately.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><em></em></td>
@@ -364,21 +412,40 @@ location <strong>file</strong>.</td>
 </tr>
 <tr>
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">quit()</th>
+data-bgcolor="#D0DFEE">play_tone(frequency, duration, wait)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"></td>
+data-bgcolor="#D0DFEE"><strong>frequency</strong>:<em>float</em> - The
+frequency of the tone to play in Hz.<br />
+<strong>duration</strong>:<em>float</em> - The number of seconds to play
+this tone, or 0 to stop it.<br />
+<strong>wait</strong>:<em>bool</em> - Optional parameter. If set to
+True, this call won't return until the tone is done playing. Defaults to
+False, returning immediately.<br />
+</td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Stops running the stack, closes the stack window,
+data-bgcolor="#D0DFEE">Starts playing the tone at the given
+<strong>frequency</strong>, for the given
+<strong>duration</strong>.</td>
+</tr>
+<tr>
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">quit()</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><em></em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">Stops running the stack, closes the stack window,
 and exits the stack viewer program.</td>
 </tr>
 <tr>
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">request_url(URL, params, headers, method,
+data-bgcolor="#D0DFEE">request_url(URL, params, headers, method,
 timeout, on_done)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><strong>URL</strong>:<em>string</em> - This is
+data-bgcolor="#D0DFEE"><strong>URL</strong>:<em>string</em> - This is
 the URL to request.<br />
 <strong>params</strong>:<em>dictionary</em> - This optionally holds
 query parameters for your request.<br />
@@ -394,9 +461,9 @@ receives 2 arguments: an HTTP status code as an int, and the response as
 a string, or as binary data if the response is not text.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><em></em></td>
+data-bgcolor="#D0DFEE"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Requests the given <strong>URL</strong>. If an
+data-bgcolor="#D0DFEE">Requests the given <strong>URL</strong>. If an
 <strong>on_done function</strong> is provided, this request_url()
 function will return immediately, and when the response is received, the
 given <strong>on_done(status, result)</strong> function will run. If no
@@ -426,17 +493,17 @@ params={"format": "json"})</td>
 </tr>
 <tr>
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">rotate_point(point, angle)</th>
+data-bgcolor="#CCCCCC">rotate_point(point, angle)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><strong>point</strong>:<em>point</em> - A
+data-bgcolor="#CCCCCC"><strong>point</strong>:<em>point</em> - A
 distance in x and y, from (0,0).<br />
 <strong>angle</strong>:<em>float</em> - An angle in degrees to rotate
 the point around (0,0).<br />
 </td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em>point</em></td>
+data-bgcolor="#CCCCCC"><em>point</em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Returns a new point, calculated by rotating
+data-bgcolor="#CCCCCC">Returns a new point, calculated by rotating
 <strong>point</strong> by <strong>angle</strong> degrees, clockwise
 around the point (0,0). This is useful to, for example, set the speed of
 a cannonball that should be moving in the direction that a cannon is
@@ -444,17 +511,17 @@ already pointing.</td>
 </tr>
 <tr>
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">run_after_delay(duration, func)</th>
+data-bgcolor="#D0DFEE">run_after_delay(duration, func)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><strong>duration</strong>:<em>float</em> - Number
+data-bgcolor="#D0DFEE"><strong>duration</strong>:<em>float</em> - Number
 of seconds to delay.<br />
 <strong>func</strong>:<em>function</em> - A function to call after the
 delay.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><em></em></td>
+data-bgcolor="#D0DFEE"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">This function lets your program continue running
+data-bgcolor="#D0DFEE">This function lets your program continue running
 while a timer waits for <strong>duration</strong> seconds, and then runs
 the functions <strong>func</strong>, passing it any additional arguments
 you add after <strong>func</strong>. Movements, animations, and user
@@ -462,9 +529,9 @@ interaction will all continue during this time.</td>
 </tr>
 <tr>
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">run_stack(filename, cardNumber, setupValue)</th>
+data-bgcolor="#CCCCCC">run_stack(filename, cardNumber, setupValue)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><strong>filename</strong>:<em>string</em> - The
+data-bgcolor="#CCCCCC"><strong>filename</strong>:<em>string</em> - The
 path to a stack file to run. On cardstock.run, a filename can be a stack
 name owned by the same user as the current stack, or a full path
 "username/StackName", like "examples/Pong".<br />
@@ -475,9 +542,9 @@ card.<br />
 into the new stack.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em>any</em></td>
+data-bgcolor="#CCCCCC"><em>any</em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Opens the stack at the path given by the
+data-bgcolor="#CCCCCC">Opens the stack at the path given by the
 <strong>filename</strong> argument. Optionally starts on the card number
 specified by the <strong>cardNumber</strong> argument. If you include a
 <strong>setupValue</strong> argument, this will be passed into the new
@@ -490,23 +557,23 @@ None if no returnValue was given.</td>
 </tr>
 <tr>
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">stop_sound()</th>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><em></em></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Stops all currently playing sounds.</td>
-</tr>
-<tr>
-<th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">time()</th>
+data-bgcolor="#D0DFEE">stop_sound()</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em>float</em></td>
+data-bgcolor="#D0DFEE"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Returns the time in seconds since 'The Unix
+data-bgcolor="#D0DFEE">Stops all currently playing sounds.</td>
+</tr>
+<tr>
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">time()</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><em>float</em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">Returns the time in seconds since 'The Unix
 Epoch', midnight UTC on January 1st, 1970. That date doesn't usually
 matter, since most often, you'll store the time at one point in your
 program, and then compare it to the new time somewhere else, to
@@ -514,15 +581,15 @@ determine the difference.</td>
 </tr>
 <tr>
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">wait(duration)</th>
+data-bgcolor="#D0DFEE">wait(duration)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><strong>duration</strong>:<em>float</em> - Number
+data-bgcolor="#D0DFEE"><strong>duration</strong>:<em>float</em> - Number
 of seconds to delay.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><em></em></td>
+data-bgcolor="#D0DFEE"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Delays the program from running for
+data-bgcolor="#D0DFEE">Delays the program from running for
 <strong>duration</strong> seconds. Object animations that are already in
 progress or queued up will continue during this time.</td>
 </tr>
@@ -1695,9 +1762,12 @@ methods as, for example, object_name.size or object_name.show()
 
 | Property | Type | Description |
 |:---|:---|:---|
+| fill_color | *string* | For buttons with a border, set the button's background color. |
+| is_pressed | *bool* | This is True while the button is actively being pressed by the mouse / touch screen. |
 | is_selected | *bool* | For Border and Borderless style buttons, this is always False. For Checkbox style buttons, this is True when the Checkbox is checked. For Radio buttons, this is True when this Radio button is the selected button in its group. |
 | style | *\[Border, Borderless, Checkbox, Radio\]* | Buttons with style **Border** show a rounded rectangular border, depending on your computer's operating system. This is the most commonly seen style of button. The **Borderless** style behaves the same, but is drawn without a border.You can also set style to be **Checkbox**, which allows users to alternately select and deselect this button, and it is drawn with a checkbox to show the selection state. You can set the style to **Radio**, which allows selecting only one button at a time from a group of Radio buttons, and is drawn with a round selection indicator. All **Radio** buttons with the same immediate parent (the Card, or a Group) are considered to be in the same Radio button group, and selecting any of these will automatically deselect all of the rest in the group. |
 | text | *string* | The **text** property holds the text content of this button, text label, or text field. |
+| text_color | *string* | Set this button's text color. |
 
   
   
@@ -1794,7 +1864,7 @@ object_name.show()
 | is_italic | *bool* | Set to True if this object's text is italic. |
 | is_multiline | *bool* | By default, text fields hold only one line of text. But you can set the **is_multiline** property to **True** to let them hold multiple lines of text. |
 | selected_text | *string* | A text field's **selected_text** value is the string that is currently selected within the field's text. For example, if the text is 'Hello', and the 'He' is selected, then the **selected_text** value would be 'He'. |
-| selection | *list* | A text field's **selection** value is a list of 2 numbers. The first is the start position of the selection within the field's text, and the second is the position of the end of the selection. For example, if the text is 'Hello', and the 'He' is selected, then the value of **selection** would be (0, 2). |
+| selection | *list* | A text field's **selection** value is a list of 2 numbers. The first is the start index of the selection within the field's text, and the second is the index of the end of the selection. For example, if the text is 'Hello', and the 'He' is selected, then the value of **selection** would be (0, 2). |
 | text | *string* | The **text** property holds the text content of this button, text label, or text field. |
 | text_color | *string* | The color used for the text in this text label or text field. This can be a color word like red, or an HTML color like \#333333 for dark gray. |
 
@@ -1896,6 +1966,70 @@ data-bgcolor="#D0DFEE"><em></em></td>
 data-bgcolor="#D0DFEE">Selects this TextField so that it will handle key
 presses. Typed words will get entered into the currently focused
 TextField.</td>
+</tr>
+<tr>
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">index_to_point(index)</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><strong>index</strong>:<em>int</em> - an index,
+or character position within the text of this field. For example, 0 is
+the first character.<br />
+</td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><em>point</em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">Returns the point on the card that lines up with
+the start of the character at the given index within this field's
+text.</td>
+</tr>
+<tr>
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">index_to_row_col(index)</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"><strong>index</strong>:<em>int</em> - an index,
+or character position within the text of this field. For example, 0 is
+the first character.<br />
+</td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"><em>int</em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">Converts from an text position index to a row
+(line number) and column (character within the row) pair. Returns a list
+of two integers, giving the row and column, respectively, of the
+character at the given index in this field's text. For example
+field.index_to_row_col(0) would return (0, 0) to indicate the first
+character on the first line.</td>
+</tr>
+<tr>
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">point_to_index(point)</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><strong>point</strong>:<em>point</em> - a point
+relative to the bottom-left corner of the current card<br />
+</td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><em>int</em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">Returns the index, or character position, of the
+character at the given point on the card. The first character in the
+field is at index 0.</td>
+</tr>
+<tr>
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">row_col_to_index(row, col)</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"><strong>row</strong>:<em>int</em> - the row, or
+line number of the target character. 0 indicates the first line.<br />
+<strong>col</strong>:<em>int</em> - the column, or character position on
+the given row, of the target character. 0 indicates the first character
+on a line.<br />
+</td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"><em>int</em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">Converts from a row and column position to a
+character index. Returns the index of the character at the given row and
+column within this field's text.</td>
 </tr>
 <tr>
 <th style="text-align: left;" data-valign="top"
