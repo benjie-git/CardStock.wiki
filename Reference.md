@@ -1,6 +1,6 @@
 <span id="#top"></span>
 
-# CardStock v0.99.7 Reference
+# CardStock v0.99.8 Reference
 
 Below is a full listing of the CardStock-specific variables, functions,
 objects, methods and events available to you in your CardStock code.
@@ -377,10 +377,10 @@ data-bgcolor="#D0DFEE"><strong>notes</strong>:<em>string</em> - notes
 must be a string of note names, separated by spaces, each of the format
 "Note letter" optionally followed by a "#" and optional octave number
 1-6. Each note name can also be followed by an optional note length
-after a "/" character. For example: "A3/8 C#3/2" would play an eighth
-note at A3 followed by a half note at C#3. To include a rest, use the
-non-note name "R", for example "R/4" for a quarter note rest. Notes are
-quarter notes by default.<br />
+after a "/" character. For example: "A3/8 C#3/2." would play an eighth
+note at A3 followed by a dotted half note at C#3. To include a rest, use
+the non-note name "R", for example "R/4" for a quarter note rest. Notes
+are quarter notes by default.<br />
 <strong>tempo</strong>:<em>float</em> - The tempo to play back these
 notes, in beats per minute, assuming each half note is one beat.<br />
 <strong>wait</strong>:<em>bool</em> - Optional parameter. If set to
@@ -1775,11 +1775,87 @@ methods as, for example, object_name.size or object_name.show()
 
 ### Methods
 
-| Method | Arguments | Return | Description |
-|:---|:---|:---|:---|
-| click() |  |  | Runs this button's on_click event code. |
-| get_radio_group() |  | *list* | If this button is a Radio button, then return a list of all Radio buttons in this button's Radio group, which is defined as all Radio buttons with the same direct parent (Card or Group). Otherwise returns an empty list. |
-| get_radio_group_selection() |  | *button* | If this button is a Radio button, then return the selected Radio button in this button's Radio group. If this button is not a Radio button, or if none of the buttons in the group are selected, returns None. |
+<table data-border="0" data-cellpadding="5" data-cellspacing="0">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;" data-valign="top">Method</th>
+<th style="text-align: left;" data-valign="top">Arguments</th>
+<th style="text-align: left;" data-valign="top">Return</th>
+<th style="text-align: left;" data-valign="top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">animate_fill_color(duration, end_color, easing,
+on_finished)</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><strong>duration</strong>:<em>float</em> - time
+in seconds for the animation to run<br />
+<strong>end_color</strong>:<em>string</em> - the final fill_color at the
+end of the animation<br />
+<strong>easing</strong>:<em>string</em> - an optional argument to allow
+controlling the animation's start and end accelerations. Using "In" or
+"InOut" will ramp up the animation speed smoothly at the start, instead
+of starting the animation at full speed. Using "Out" or "InOut" will
+ramp down the animation speed smoothly at the end. Setting easing to
+None or skipping this argument will use simple, linear animation, which
+can look abrupt, but is sometimes what you want.<br />
+<strong>on_finished</strong>:<em>function</em> - an optional function to
+run when the animation finishes.<br />
+</td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><em></em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">Visually animates fading this object's
+<strong>fill_color</strong> to <strong>end_color</strong>, over
+<strong>duration</strong> seconds. When the animation completes, runs
+the <strong>on_finished</strong> function, if one was passed in.</td>
+</tr>
+<tr>
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">click()</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"><em></em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">Runs this button's on_click event code.</td>
+</tr>
+<tr>
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">get_radio_group()</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><em>list</em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">If this button is a Radio button, then return a
+list of all Radio buttons in this button's Radio group, which is defined
+as all Radio buttons with the same direct parent (Card or Group).
+Otherwise returns an empty list.</td>
+</tr>
+<tr>
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">get_radio_group_selection()</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"><em>button</em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">If this button is a Radio button, then return the
+selected Radio button in this button's Radio group. If this button is
+not a Radio button, or if none of the buttons in the group are selected,
+returns None.</td>
+</tr>
+</tbody>
+</table>
 
   
   
