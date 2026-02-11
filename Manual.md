@@ -6,8 +6,6 @@ drawing-program-like editor for building Graphical User Interfaces, and
 a code editor for adding event-driven python code. It is inspired by the
 simplicity and power of Apple's old HyperCard tool.
 
-\
-\
 
 ## The Basics
 
@@ -19,8 +17,6 @@ on the screen), images, and drawings, using lines, shapes, and a pen
 tool. You can group objects together if you want to be able to move them
 as one piece, and that group becomes a new object itself.
 
-\
-\
 
 ## Designer Layout
 
@@ -104,8 +100,6 @@ and can hide it using the command in CardStock's Help Menu if you
 already know the info it's telling you, you want the space back, or its
 incessant helpfulness otherwise offends your sensibilities.
 
-\
-\
 
 ## Property Editor
 
@@ -119,8 +113,6 @@ how you control it from your python code. CardStock makes sure that
 these names are unique within each card. See the CardStock Reference for
 a description of each property, for each type of object.
 
-\
-\
 
 ## Code Editor
 
@@ -240,8 +232,6 @@ From Current Card from the menu or toolbar. Then when you want to return
 to the Designer to continue building and editing, just close your
 running stack window.
 
-\
-\
 
 ## Moving Objects
 
@@ -274,8 +264,6 @@ An easy way to make an object's movement look like it is being affected
 by gravity is to give the object a speed, and then add a line like
 **self.speed.y -= 30** into the object's on_periodic() event.
 
-\
-\
 
 ## Web Views
 
@@ -310,8 +298,6 @@ your HTML includes a link to 'cardstock:test', then when that link is
 clicked, your Web View's on_card_stock_link(message) will be called with
 message='test'.
 
-\
-\
 
 ## Other Features
 
@@ -354,8 +340,6 @@ Note that CardStock has a full Find and Replace system, that lets you
 find, and optionally replace, strings in your code and properties
 throughout your whole stack.
 
-\
-\
 
 ## Digging In
 

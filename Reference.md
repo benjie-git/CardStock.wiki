@@ -9,8 +9,6 @@ you'd like, to make network connections, control other software or
 hardware, or perform other calculations. For more information on how to
 use CardStock, see the CardStock Manual in the Help menu.
 
-\
-\
 
 ------------------------------------------------------------------------
 
@@ -34,8 +32,6 @@ in CardStock.
 | *object* | An object value can hold any CardStock object, like a button, card, or oval. |
 | *stack, card, button, textfield, textlabel, webview, image, oval, rect, roundrect, polygon, line* | A value of any of these types holds a CardStock object of that specific type. (Note that webview objects are not currently available on cardstock.run.) |
 
-\
-\
 
 ------------------------------------------------------------------------
 
@@ -53,8 +49,6 @@ access objects on other cards as, for example, stack.card_3.button_1.
 | self | *object* | In any object's event code, **self** always refers to the object that contains this code. |
 | stack | *stack* | The **stack** is the object that represents your whole program. You can access cards in this stack as stack.cardName. |
 
-\
-\
 
 ------------------------------------------------------------------------
 
@@ -596,8 +590,6 @@ progress or queued up will continue during this time.</td>
 </tbody>
 </table>
 
-\
-\
 
 ------------------------------------------------------------------------
 
@@ -609,8 +601,6 @@ Many properties, methods, and events apply to objects of all types, so
 we'll list those all here just once. Access an object's properties or
 methods as, for example, object_name.size or object_name.show()
 
-\
-\
 <span id="#object.props"></span>
 
 ### Properties
@@ -629,8 +619,6 @@ methods as, for example, object_name.size or object_name.show()
 | speed | *point* | This is a point value corresponding to the current speed of the object, in pixels/second in both the **x** and **y** directions. |
 | type | *string* | Every object has a **type** property. It will be one of 'button', 'textfield', 'textlabel', 'webview', 'image', 'line', 'oval', 'rect, 'roundrect', 'polygon', 'stack', 'card', 'group'. Your code can get this value, but not set it. (Note that webview objects are not currently available on cardstock.run.) |
 
-\
-\
 <span id="#object.methods"></span>
 
 ### Methods
@@ -1052,8 +1040,6 @@ self.stop_handling_mouse_event().</td>
 </tbody>
 </table>
 
-\
-\
 <span id="#object.events"></span>
 
 ### Events
@@ -1210,8 +1196,6 @@ variables with their initial values.</td>
 </tbody>
 </table>
 
-\
-\
 
 ------------------------------------------------------------------------
 
@@ -1223,8 +1207,6 @@ The stack object represents your whole CardStock program. You can always
 access the stack as the global variable **stack**. And you can access
 any of the stack's cards as stack.cardName.
 
-\
-\
 <span id="#stack.props"></span>
 
 ### Properties
@@ -1236,8 +1218,6 @@ any of the stack's cards as stack.cardName.
 | info | *string* | You can enter info about your stack here, for example, instructions, explanation, a Change Log, License information, etc. This **info** is accessible from your code, but not settable. It's also viewable to anyone running this stack via the \[Info\] button when running on cardstock.run, or via the Stack Info menu item when running in the desktop app. |
 | num_cards | *int* | This is the number of cards in this stack. You can read this value, but not set it. |
 
-\
-\
 <span id="#stack.methods"></span>
 
 ### Methods
@@ -1351,8 +1331,6 @@ data-bgcolor="#D0DFEE">Shows the stack's info property.</td>
 </tbody>
 </table>
 
-\
-\
 <span id="#stack.events"></span>
 
 ### Events
@@ -1361,8 +1339,6 @@ data-bgcolor="#D0DFEE">Shows the stack's info property.</td>
 |:---|:---|:---|
 | on_exit_stack(self): |  | The **on_exit_stack** event is run when the stack exits, whether from the File Close menu item, the quit() function, the stack.return_from_stack() method, or closing the running stack window. You can use this to clean up any external resources -- for example, closing files. This event needs to run quickly, so it's not able to call functions like alert(), ask_text(), ask_yes_no(), run_stack(), etc. |
 
-\
-\
 
 ------------------------------------------------------------------------
 
@@ -1377,8 +1353,6 @@ objects. Access an object's properties or methods as, for example,
 object_name.size or object_name.show(). You can also access a child
 object of this card as card.object_name.
 
-\
-\
 <span id="#card.props"></span>
 
 ### Properties
@@ -1389,8 +1363,6 @@ object of this card as card.object_name.
 | fill_color | *string* | The fill_color is used to fill in a shape, or the background of a card. This can be a color word like white, or an HTML color like \#EEEEEE for a light grey. |
 | number | *int* | This is the card number of this card. The first card is **number** 1. You can read this value, but not set it. |
 
-\
-\
 <span id="#card.methods"></span>
 
 ### Methods
@@ -1624,8 +1596,6 @@ mid-animation values.</td>
 </tbody>
 </table>
 
-\
-\
 <span id="#card.events"></span>
 
 ### Events
@@ -1726,8 +1696,6 @@ shown when the stack starts running.</td>
 </tbody>
 </table>
 
-\
-\
 
 ------------------------------------------------------------------------
 
@@ -1754,8 +1722,6 @@ properties, methods, and events, in addition to those in the All Objects
 section, apply to button objects. Access an object's properties or
 methods as, for example, object_name.size or object_name.show()
 
-\
-\
 <span id="#button.props"></span>
 
 ### Properties
@@ -1769,8 +1735,6 @@ methods as, for example, object_name.size or object_name.show()
 | text | *string* | The **text** property holds the text content of this button, text label, or text field. |
 | text_color | *string* | Set this button's text color. |
 
-\
-\
 <span id="#button.methods"></span>
 
 ### Methods
@@ -1857,8 +1821,6 @@ returns None.</td>
 </tbody>
 </table>
 
-\
-\
 <span id="#button.events"></span>
 
 ### Events
@@ -1908,8 +1870,6 @@ then for this newly selected Radio button with
 </tbody>
 </table>
 
-\
-\
 
 ------------------------------------------------------------------------
 
@@ -1923,8 +1883,6 @@ All Objects section, apply to text field objects. Access an object's
 properties or methods as, for example, object_name.size or
 object_name.show()
 
-\
-\
 <span id="#textfield.props"></span>
 
 ### Properties
@@ -1944,8 +1902,6 @@ object_name.show()
 | text | *string* | The **text** property holds the text content of this button, text label, or text field. |
 | text_color | *string* | The color used for the text in this text label or text field. This can be a color word like red, or an HTML color like \#333333 for dark gray. |
 
-\
-\
 <span id="#textfield.methods"></span>
 
 ### Methods
@@ -2120,8 +2076,6 @@ data-bgcolor="#CCCCCC">Selects all text in this text field.</td>
 </tbody>
 </table>
 
-\
-\
 <span id="#textfield.events"></span>
 
 ### Events
@@ -2131,8 +2085,6 @@ data-bgcolor="#CCCCCC">Selects all text in this text field.</td>
 | on_text_changed(self): |  | The **on_text_changed** event is run every time the user makes any change to the text in this text field. |
 | on_text_enter(self): |  | The **on_text_enter** event is run when the user types the Enter key in this text field. |
 
-\
-\
 
 ------------------------------------------------------------------------
 
@@ -2146,8 +2098,6 @@ those in the All Objects section, apply to text labels. Access an
 object's properties or methods as, for example, object_name.size or
 object_name.show()
 
-\
-\
 <span id="#textlabel.props"></span>
 
 ### Properties
@@ -2164,8 +2114,6 @@ object_name.show()
 | text | *string* | The **text** property holds the text content of this button, text label, or text field. |
 | text_color | *string* | The color used for the text in this text label or text field. This can be a color word like red, or an HTML color like \#333333 for dark gray. |
 
-\
-\
 <span id="#textlabel.methods"></span>
 
 ### Methods
@@ -2243,16 +2191,12 @@ the <strong>on_finished</strong> function, if one was passed in.</td>
 </tbody>
 </table>
 
-\
-\
 <span id="#textlabel.events"></span>
 
 ### Events
 
 No additional events for this object type.
 
-\
-\
 
 ------------------------------------------------------------------------
 
@@ -2266,8 +2210,6 @@ Objects section, apply to web view objects. Access an object's
 properties or methods as, for example, object_name.size or
 object_name.show()
 
-\
-\
 <span id="#webview.props"></span>
 
 ### Properties
@@ -2280,8 +2222,6 @@ object_name.show()
 | can_go_back | *bool* | This is True if the webview has pages in its history to go back to, otherwise it is False. This value can be read but not set. |
 | can_go_forward | *bool* | This is True if the webview has gone back, and has history pages available to go forward to, otherwise it is False. This value can be read but not set. |
 
-\
-\
 <span id="#webview.methods"></span>
 
 ### Methods
@@ -2340,8 +2280,6 @@ and returns any result.</td>
 </tbody>
 </table>
 
-\
-\
 <span id="#webview.events"></span>
 
 ### Events
@@ -2389,8 +2327,6 @@ whenever a web page finishes loading.</td>
 </tbody>
 </table>
 
-\
-\
 
 ------------------------------------------------------------------------
 
@@ -2403,8 +2339,6 @@ methods, and events, in addition to those in the All Objects section,
 apply to image objects. Access an object's properties or methods as, for
 example, object_name.size or object_name.show()
 
-\
-\
 <span id="#image.props"></span>
 
 ### Properties
@@ -2414,24 +2348,18 @@ example, object_name.size or object_name.show()
 | file | *string* | The file path of the image file to display in this image object. |
 | fit | *\[Center, Stretch, Contain, Fill\]* | This property controls how the image is resized to fit into the image object. Center shows the image full size, centered in the image object, and clipped at the image object border. Stretch resizes and stretches the image to fit exactly into the image object. Contain sizes the image to fit inside the image object, while keeping the original image aspect ratio. Fill sizes the image to just barely fill the entire image object, while keeping the original image aspect ratio. |
 
-\
-\
 <span id="#image.methods"></span>
 
 ### Methods
 
 No additional methods for this object type.
 
-\
-\
 <span id="#image.events"></span>
 
 ### Events
 
 No additional events for this object type.
 
-\
-\
 
 ------------------------------------------------------------------------
 
@@ -2444,8 +2372,6 @@ whatever shape you draw out with the pen tool. Both have a pen_color and
 a pen_thickness. The below properties and methods, in addition to
 everything in the All Objects section, apply to these shape objects.
 
-\
-\
 <span id="#line.props"></span>
 
 ### Properties
@@ -2457,8 +2383,6 @@ everything in the All Objects section, apply to these shape objects.
 | pen_thickness | *int* | The thickness of the line or shape border in pixels. |
 | points | *list* | This is the list of points that define this line, pen, or polygon object. The other shape types do not provide access to this list. |
 
-\
-\
 <span id="#line.methods"></span>
 
 ### Methods
@@ -2536,16 +2460,12 @@ the <strong>on_finished</strong> function, if one was passed in.</td>
 </tbody>
 </table>
 
-\
-\
 <span id="#line.events"></span>
 
 ### Events
 
 No additional events for this object type.
 
-\
-\
 
 ------------------------------------------------------------------------
 
@@ -2558,8 +2478,6 @@ like Line and Pen objects, but also have a fill_color. The below
 properties, methods, and events, in addition to those in the All Objects
 section, apply to these shape objects.
 
-\
-\
 <span id="#shape.props"></span>
 
 ### Properties
@@ -2572,8 +2490,6 @@ section, apply to these shape objects.
 | pen_thickness | *int* | The thickness of the line or shape border in pixels. |
 | points | *list* | This is the list of points that define this line, pen, or polygon object. The other shape types do not provide access to this list. |
 
-\
-\
 <span id="#shape.methods"></span>
 
 ### Methods
@@ -2678,16 +2594,12 @@ the <strong>on_finished</strong> function, if one was passed in.</td>
 </tbody>
 </table>
 
-\
-\
 <span id="#shape.events"></span>
 
 ### Events
 
 No additional events for this object type.
 
-\
-\
 
 ------------------------------------------------------------------------
 
@@ -2700,8 +2612,6 @@ additionally has a corner_radius. The below properties and methods, in
 addition to everything in the All Objects section, apply to these shape
 objects.
 
-\
-\
 <span id="#roundrect.props"></span>
 
 ### Properties
@@ -2715,8 +2625,6 @@ objects.
 | pen_thickness | *int* | The thickness of the line or shape border in pixels. |
 | points | *list* | This is the list of points that define this line, pen, or polygon object. The other shape types do not provide access to this list. |
 
-\
-\
 <span id="#roundrect.methods"></span>
 
 ### Methods
@@ -2849,16 +2757,12 @@ the <strong>on_finished</strong> function, if one was passed in.</td>
 </tbody>
 </table>
 
-\
-\
 <span id="#roundrect.events"></span>
 
 ### Events
 
 No additional events for this object type.
 
-\
-\
 
 ------------------------------------------------------------------------
 
@@ -2877,16 +2781,12 @@ properties or methods as, for example, object_name.size or
 object_name.show(). You can also access a child object of this group as
 groupName.object_name
 
-\
-\
 <span id="#group.props"></span>
 
 ### Properties
 
 No additional properties for this object type.
 
-\
-\
 <span id="#group.methods"></span>
 
 ### Methods
@@ -2941,13 +2841,9 @@ individual objects.</td>
 </tbody>
 </table>
 
-\
-\
 <span id="#group.events"></span>
 
 ### Events
 
 No additional events for this object type.
 
-\
-\
