@@ -1,6 +1,6 @@
 <span id="#top"></span>
 
-# CardStock v1.0.0 Reference
+# CardStock v1.0.2 Reference
 
 Below is a full listing of the CardStock-specific variables, functions,
 objects, methods and events available to you in your CardStock code.
@@ -798,76 +798,105 @@ data-bgcolor="#CCCCCC">Deletes this object.</td>
 </tr>
 <tr>
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">flip_horizontal()</th>
+data-bgcolor="#D0DFEE">find_collisions(tag, exact, radius)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"></td>
+data-bgcolor="#D0DFEE"><strong>tag</strong>:<em>string</em> - The prefix
+of the name of the objects to test against. For example, 'ball' matches
+objects named ball, ball_1, ball_2, and so on.<br />
+<strong>exact</strong>:<em>bool</em> - an optional flag. Defaults to
+True, which uses exact shape collisions for accurate results. Pass False
+to use the faster circle approximation.<br />
+<strong>radius</strong>:<em>float</em> - when the <strong>exact</strong>
+arg is <strong>False</strong> optionally use this
+<strong>radius</strong> arg as this object's radius, overriding the
+default of half its diagonal. The other objects always use their own
+half-diagonal radius.<br />
+</td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em></em></td>
+data-bgcolor="#D0DFEE"><em>list</em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Flips the object horizontally. This only visibly
-changes cards, images, groups, and some shapes.</td>
+data-bgcolor="#D0DFEE">Returns the list of objects whose name starts
+with <strong>tag</strong> and that are colliding with this object. This
+is much faster than looping through all the objects and calling
+is_touching() on each one. By default this tests against exact shapes.
+Pass exact=False to treat each object as a circle using its
+half-diagonal (the smallest circle that encloses it) as its radius,
+which is a faster approximation, and will never miss a real overlap, but
+may return some false positives. The <strong>radius</strong> arg can be
+used to override this value.</td>
 </tr>
 <tr>
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">flip_vertical()</th>
+data-bgcolor="#CCCCCC">flip_horizontal()</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"></td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Flips the object vertically. This only visibly
+data-bgcolor="#CCCCCC">Flips the object horizontally. This only visibly
 changes cards, images, groups, and some shapes.</td>
 </tr>
 <tr>
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">get_code_for_event(eventName)</th>
+data-bgcolor="#D0DFEE">flip_vertical()</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><strong>eventName</strong>:<em>string</em> - The
+data-bgcolor="#D0DFEE"></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"><em></em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">Flips the object vertically. This only visibly
+changes cards, images, groups, and some shapes.</td>
+</tr>
+<tr>
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">get_code_for_event(eventName)</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><strong>eventName</strong>:<em>string</em> - The
 name of the event to look up.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em>string</em></td>
+data-bgcolor="#CCCCCC"><em>string</em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Returns a string containing this object's event
+data-bgcolor="#CCCCCC">Returns a string containing this object's event
 code for the given <strong>eventName</strong>. For example,
 button_1.get_code_for_event('on_click') will return the code in the
 object named button_1 for the 'on_click' event.</td>
 </tr>
 <tr>
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">hide()</th>
+data-bgcolor="#D0DFEE">hide()</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"></td>
+data-bgcolor="#D0DFEE"></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><em></em></td>
+data-bgcolor="#D0DFEE"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Hides this object if it was visible.</td>
+data-bgcolor="#D0DFEE">Hides this object if it was visible.</td>
 </tr>
 <tr>
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">is_touching(other)</th>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><strong>other</strong>:<em>object</em> - The
-other object to compare to this one<br />
-</td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em>bool</em></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Returns <strong>True</strong> if this object is
-touching the <strong>other</strong> object passed into this function,
-otherwise returns <strong>False</strong>.</td>
-</tr>
-<tr>
-<th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">is_touching_edge(other)</th>
+data-bgcolor="#CCCCCC">is_touching(other)</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><strong>other</strong>:<em>object</em> - The
 other object to compare to this one<br />
 </td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><em>list</em></td>
+data-bgcolor="#CCCCCC"><em>bool</em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Returns an empty list if this object is not
+data-bgcolor="#CCCCCC">Returns <strong>True</strong> if this object is
+touching the <strong>other</strong> object passed into this function,
+otherwise returns <strong>False</strong>.</td>
+</tr>
+<tr>
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">is_touching_edge(other)</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"><strong>other</strong>:<em>object</em> - The
+other object to compare to this one<br />
+</td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE"><em>list</em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#D0DFEE">Returns an empty list if this object is not
 touching any edges of the <strong>other</strong> object passed into this
 function. If this object is touching any edges of the other object, the
 return value will be a list including one or more of the strings: 'Top',
@@ -875,87 +904,87 @@ return value will be a list including one or more of the strings: 'Top',
 </tr>
 <tr>
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">is_touching_point(point)</th>
+data-bgcolor="#CCCCCC">is_touching_point(point)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><strong>point</strong>:<em>point</em> - Checks
+data-bgcolor="#CCCCCC"><strong>point</strong>:<em>point</em> - Checks
 whether this point is inside the object.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em>bool</em></td>
+data-bgcolor="#CCCCCC"><em>bool</em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Returns <strong>True</strong> if this object is
+data-bgcolor="#CCCCCC">Returns <strong>True</strong> if this object is
 touching the <strong>point</strong> passed into this function, otherwise
 returns <strong>False</strong>.</td>
 </tr>
 <tr>
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">order_backward()</th>
+data-bgcolor="#D0DFEE">order_backward()</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"></td>
+data-bgcolor="#D0DFEE"></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><em></em></td>
+data-bgcolor="#D0DFEE"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Moves this object one position closer to the back
+data-bgcolor="#D0DFEE">Moves this object one position closer to the back
 of the card or group it is contained in.</td>
 </tr>
 <tr>
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">order_forward()</th>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em></em></td>
-<td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Moves this object one position closer to the
-front of the card or group it is contained in.</td>
-</tr>
-<tr>
-<th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">order_to_back()</th>
+data-bgcolor="#CCCCCC">order_forward()</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"></td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#CCCCCC"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Moves this object to the back of the card or
-group it is contained in, behind all other objects.</td>
+data-bgcolor="#CCCCCC">Moves this object one position closer to the
+front of the card or group it is contained in.</td>
 </tr>
 <tr>
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">order_to_front()</th>
+data-bgcolor="#D0DFEE">order_to_back()</th>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"></td>
 <td style="text-align: left;" data-valign="top"
 data-bgcolor="#D0DFEE"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Moves this object to the front of the card or
+data-bgcolor="#D0DFEE">Moves this object to the back of the card or
+group it is contained in, behind all other objects.</td>
+</tr>
+<tr>
+<th style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">order_to_front()</th>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC"><em></em></td>
+<td style="text-align: left;" data-valign="top"
+data-bgcolor="#CCCCCC">Moves this object to the front of the card or
 group it is contained in, in front of all other objects.</td>
 </tr>
 <tr>
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">order_to_index(toIndex)</th>
+data-bgcolor="#D0DFEE">order_to_index(toIndex)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><strong>toIndex</strong>:<em>int</em> - The index
+data-bgcolor="#D0DFEE"><strong>toIndex</strong>:<em>int</em> - The index
 to move this object to, in the list of the card or group's children.
 Index 0 is at the back.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><em></em></td>
+data-bgcolor="#D0DFEE"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Moves this object to the given index, in the list
+data-bgcolor="#D0DFEE">Moves this object to the given index, in the list
 of its parent's children, with 0 being at the back.</td>
 </tr>
 <tr>
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">send_message(message)</th>
+data-bgcolor="#CCCCCC">send_message(message)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><strong>message</strong>:<em>string</em> - The
+data-bgcolor="#CCCCCC"><strong>message</strong>:<em>string</em> - The
 message being sent to this object.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em></em></td>
+data-bgcolor="#CCCCCC"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Sends a <strong>message</strong> to this object,
+data-bgcolor="#CCCCCC">Sends a <strong>message</strong> to this object,
 that the object can handle in its on_message event code. For example,
 you could send the message 'reset' to an object, and in its on_message
 code, it could check for whether <strong>message</strong> == 'reset',
@@ -963,59 +992,59 @@ and then set some variables back to their initial values.</td>
 </tr>
 <tr>
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">set_bounce_objects(objects)</th>
+data-bgcolor="#D0DFEE">set_bounce_objects(objects)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><strong>objects</strong>:<em>list</em> - A list
+data-bgcolor="#D0DFEE"><strong>objects</strong>:<em>list</em> - A list
 of objects that this object should bounce off of<br />
 </td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><em></em></td>
+data-bgcolor="#D0DFEE"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Sets up this object so that it will automatically
+data-bgcolor="#D0DFEE">Sets up this object so that it will automatically
 bounce off of the given objects, if it intersects with an edge of any of
 the objects in the list, while this object's speed is non-zero. When an
 object bounces, its on_bounce() event will run.</td>
 </tr>
 <tr>
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">set_code_for_event(eventName, code)</th>
+data-bgcolor="#CCCCCC">set_code_for_event(eventName, code)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><strong>eventName</strong>:<em>string</em> - The
+data-bgcolor="#CCCCCC"><strong>eventName</strong>:<em>string</em> - The
 name of the event to set.<br />
 <strong>code</strong>:<em>string</em> - The code to run on this
 event.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em></em></td>
+data-bgcolor="#CCCCCC"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Sets the <strong>code</strong> to be run when the
+data-bgcolor="#CCCCCC">Sets the <strong>code</strong> to be run when the
 event named <strong>eventName</strong> triggers for this object. For
 example, button_1.set_code_for_event('on_click', 'alert("Hello")') will
 set up button_1 to show an alert when clicked.</td>
 </tr>
 <tr>
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">show()</th>
+data-bgcolor="#D0DFEE">show()</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"></td>
+data-bgcolor="#D0DFEE"></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><em></em></td>
+data-bgcolor="#D0DFEE"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">Shows this object if it was not visible.</td>
+data-bgcolor="#D0DFEE">Shows this object if it was not visible.</td>
 </tr>
 <tr>
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">stop_animating(property_name)</th>
+data-bgcolor="#CCCCCC">stop_animating(property_name)</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><strong>property_name</strong>:<em>string</em> -
+data-bgcolor="#CCCCCC"><strong>property_name</strong>:<em>string</em> -
 optional name of the property to stop animating, for example: "size" or
 "position". If left blank, stops all animations of properties of this
 object.<br />
 </td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE"><em></em></td>
+data-bgcolor="#CCCCCC"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#D0DFEE">Stops the animation specified by
+data-bgcolor="#CCCCCC">Stops the animation specified by
 <strong>property_name</strong> from running on this object, or if no
 <strong>property_name</strong> is specified, stops all running
 animations on this object. Any animated properties are left at their
@@ -1023,13 +1052,13 @@ current, mid-animation values.</td>
 </tr>
 <tr>
 <th style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">stop_handling_mouse_event()</th>
+data-bgcolor="#D0DFEE">stop_handling_mouse_event()</th>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"></td>
+data-bgcolor="#D0DFEE"></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC"><em></em></td>
+data-bgcolor="#D0DFEE"><em></em></td>
 <td style="text-align: left;" data-valign="top"
-data-bgcolor="#CCCCCC">If you call this method from your event code for
+data-bgcolor="#D0DFEE">If you call this method from your event code for
 any on_mouse_press(), on_mouse_move(), or on_mouse_release() event,
 CardStock will skip running code for this event for any overlapping
 objects underneath this object, which would otherwise be run immediately
